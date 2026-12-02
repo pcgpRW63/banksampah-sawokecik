@@ -1,0 +1,3142 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bank Sampah Sawo Kecik — RW 63 Perum Candi Gebang Permai</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            sawo: {
+              50: '#F2F9F4',
+              100: '#DFF2E5',
+              200: '#BFE4CC',
+              300: '#8FD0A7',
+              400: '#54B67B',
+              500: '#229A52',
+              600: '#157A3F',
+              700: '#116133',
+              800: '#0E4E2A',
+              900: '#0A3E21',
+            },
+          },
+          boxShadow: {
+            card: '0 4px 20px -2px rgba(21, 122, 63, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.04)',
+            nav: '0 -4px 20px rgba(0, 0, 0, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      font-size: 16px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: #F2F9F4;
+      color: #1E293B;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+    mark.search-highlight {
+      background-color: #FEF08A;
+      color: #14532D;
+      padding: 0 3px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    #signatureCanvas {
+      touch-action: none;
+      cursor: crosshair;
+    }
+    @media print {
+      header, nav, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #fff !important;
+      }
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      .print-clean {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== HEADER UTAMA ==================== -->
+  <header class="sticky top-0 z-30 bg-gradient-to-r from-sawo-800 via-sawo-700 to-sawo-600 text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <!-- Identitas Bank Sampah -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center shrink-0 shadow-sm">
+          <svg class="w-6 h-6 text-lime-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.5 0-8-3.2-8-7.5C4 8.5 9.5 4 19 3c-1 9.5-3.5 18-7 18z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c0-5 2-9 6-13" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-lg font-extrabold tracking-tight leading-tight truncate">
+            Bank Sampah "Sawo Kecik"
+          </h1>
+          <p class="text-[11px] sm:text-xs text-emerald-100 font-medium truncate">
+            RW 63 Perum Candi Gebang Permai • Sabtu 09.00 WIB
+          </p>
+        </div>
+      </div>
+
+      <!-- Kontrol Kanan: Woro-Woro, A-/A+, dan Switch Mode Warga/Admin -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Tombol Woro-Woro -->
+        <button
+          id="btnOpenWoro"
+          type="button"
+          class="relative px-2.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-extrabold text-xs flex items-center gap-1 shadow-sm active:scale-95 transition"
+          title="Buka Ruang Woro-Woro Pengurus"
+        >
+          <span>📢</span>
+          <span class="hidden sm:inline">Woro-Woro</span>
+          <span id="woroBadgeCount" class="px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[10px] font-extrabold">2</span>
+        </button>
+
+        <!-- Tombol Pengatur Ukuran Teks -->
+        <div class="flex items-center bg-white/15 backdrop-blur-sm p-0.5 rounded-xl border border-white/20" role="group" aria-label="Ukuran teks">
+          <button id="btnFontDec" type="button" class="px-2 py-1 rounded-lg text-xs font-extrabold hover:bg-white/20 active:scale-95 transition" title="Perkecil tulisan">A-</button>
+          <button id="btnFontInc" type="button" class="px-2 py-1 rounded-lg text-xs font-extrabold hover:bg-white/20 active:scale-95 transition" title="Perbesar tulisan">A+</button>
+        </div>
+
+        <!-- Switcher Mode Warga vs Admin -->
+        <div class="flex items-center bg-sawo-900/50 p-0.5 rounded-xl border border-white/20 text-xs font-extrabold">
+          <button
+            id="btnModeWarga"
+            type="button"
+            class="px-2.5 py-1.5 rounded-lg bg-white text-sawo-800 shadow-xs transition"
+          >
+            👥 Warga
+          </button>
+          <button
+            id="btnModeAdmin"
+            type="button"
+            class="px-2.5 py-1.5 rounded-lg text-emerald-100 hover:text-white transition"
+          >
+            🔐 Admin
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== BANNER WORO-WORO BERJALAN / RINGKAS ==================== -->
+  <div class="bg-amber-50 border-b border-amber-200/90 no-print">
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2 flex items-center justify-between gap-2">
+      <button id="btnBannerWoro" type="button" class="flex items-center gap-2 text-left min-w-0 flex-1 group">
+        <span class="shrink-0 px-2 py-0.5 rounded-md bg-amber-500 text-white text-[10px] font-extrabold uppercase tracking-wider">Woro-Woro</span>
+        <p id="latestWoroTicker" class="text-xs sm:text-sm font-bold text-amber-950 truncate group-hover:underline">
+          Memuat pengumuman pengurus...
+        </p>
+      </button>
+      <button id="btnBannerWoroDetail" type="button" class="shrink-0 text-xs font-extrabold text-amber-800 hover:text-amber-950 underline">
+        Lihat Semua →
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== KONTEN UTAMA ==================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 pt-4 pb-28">
+
+    <!-- ===================================================================== -->
+    <!-- AREA 1: MODE WARGA / NASABAH                                          -->
+    <!-- ===================================================================== -->
+    <div id="wargaWorkspace" class="space-y-4">
+
+      <!-- TAB WARGA 1: PENDAFTARAN SETOR (KUOTA 20 & AUTO-JADWAL WA) -->
+      <section id="warga-tab-daftar" class="warga-panel animate-fade-up space-y-4">
+        <!-- Kartu Status Pendaftaran & Toggle Simulasi H-1 -->
+        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-emerald-100 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="regWindowBadge" class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-sawo-800">
+                Memeriksa jadwal...
+              </span>
+              <span id="nextSaturdayLabel" class="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1 rounded-full">
+                Sesi Sabtu: -
+              </span>
+            </div>
+
+            <!-- Toggle Simulasi Hari Jumat (H-1) -->
+            <label class="inline-flex items-center gap-2 cursor-pointer bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl select-none">
+              <input id="toggleSimulasiJumat" type="checkbox" class="w-4 h-4 accent-sawo-600 rounded cursor-pointer" />
+              <span class="text-xs font-extrabold text-amber-900">Mode Simulasi Hari Jumat (Buka Pendaftaran)</span>
+            </label>
+          </div>
+
+          <!-- Progress Bar Kuota 20 Nasabah -->
+          <div class="bg-sawo-50 rounded-2xl p-3.5 border border-emerald-100 space-y-2">
+            <div class="flex items-center justify-between text-xs sm:text-sm">
+              <span class="font-extrabold text-sawo-900">Kuota Pendaftar Sesi Sabtu Ini</span>
+              <span id="quotaText" class="font-extrabold text-sawo-700">0 / 20 Nasabah (Sisa 20)</span>
+            </div>
+            <div class="w-full h-3 bg-emerald-100 rounded-full overflow-hidden">
+              <div id="quotaProgressBar" class="h-full bg-gradient-to-r from-sawo-600 to-lime-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+            <p class="text-[11px] text-slate-500">
+              Pendaftaran otomatis dibuka setiap hari <b>Jumat (H-1)</b> sebelum jadwal setor hari <b>Sabtu pukul 09.00 WIB</b>. Jeda kedatangan 5 menit per nomor urut agar tidak mengantre lama.
+            </p>
+          </div>
+        </div>
+
+        <!-- Form Pendaftaran Setor -->
+        <div id="regFormCard" class="bg-white rounded-3xl p-4 sm:p-6 shadow-card border border-emerald-100 space-y-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-800">Pendaftaran Setor Bank Sampah</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Pilih nama Anda dari daftar nasabah terdaftar RW 63 untuk mendapatkan nomor urut & jam hadir otomatis.</p>
+          </div>
+
+          <!-- Peringatan jika pendaftaran tutup / kuota penuh -->
+          <div id="regClosedAlert" class="hidden rounded-2xl p-4 bg-rose-50 border border-rose-200 text-rose-900 text-sm space-y-1">
+            <p id="regClosedTitle" class="font-extrabold">Pendaftaran Belum Dibuka</p>
+            <p id="regClosedDesc" class="text-xs leading-relaxed">Pendaftaran otomatis dibuka setiap hari Jumat (H-1 sebelum Sabtu). Aktifkan tombol <b>"Mode Simulasi Hari Jumat"</b> di atas untuk mencoba pendaftaran sekarang.</p>
+          </div>
+
+          <form id="formPendaftaranSetor" class="space-y-4">
+            <div>
+              <label for="regNasabahSelect" class="block text-xs sm:text-sm font-extrabold text-slate-700 mb-1.5">
+                1. Pilih Nama Nasabah (Sinkron Bank Data / Google Sheet) *
+              </label>
+              <select
+                id="regNasabahSelect"
+                required
+                class="w-full px-4 py-3.5 rounded-2xl bg-sawo-50 border-2 border-emerald-200 focus:border-sawo-600 focus:ring-4 focus:ring-emerald-100 text-sm sm:text-base font-bold text-slate-800 outline-none"
+              >
+                <option value="">-- Pilih Nama Anda --</option>
+              </select>
+            </div>
+
+            <!-- Otomatis Terisi dari Bank Data Nasabah -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="regAlamatInput" class="block text-xs font-bold text-slate-500 mb-1">Alamat Rumah</label>
+                <input
+                  id="regAlamatInput"
+                  type="text"
+                  readonly
+                  placeholder="Otomatis terisi..."
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm font-semibold text-slate-700"
+                />
+              </div>
+              <div>
+                <label for="regRwInput" class="block text-xs font-bold text-slate-500 mb-1">RW</label>
+                <input
+                  id="regRwInput"
+                  type="text"
+                  readonly
+                  placeholder="Otomatis..."
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm font-semibold text-slate-700"
+                />
+              </div>
+              <div>
+                <label for="regWaInput" class="block text-xs font-bold text-slate-500 mb-1">No. WhatsApp Terdaftar</label>
+                <input
+                  id="regWaInput"
+                  type="text"
+                  readonly
+                  placeholder="Otomatis terisi..."
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm font-semibold text-slate-700"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="regPerkiraanInput" class="block text-xs font-bold text-slate-600 mb-1">
+                Perkiraan Sampah yang Akan Dibawa (Opsional)
+              </label>
+              <input
+                id="regPerkiraanInput"
+                type="text"
+                placeholder="Contoh: 2 kantong bodong, kardus lipat, 1 botol jelantah"
+                class="w-full px-4 py-3 rounded-2xl bg-white border border-emerald-200 focus:border-sawo-600 focus:ring-2 focus:ring-emerald-100 text-sm font-medium text-slate-800 outline-none"
+              />
+            </div>
+
+            <button
+              id="btnSubmitDaftar"
+              type="submit"
+              class="w-full py-4 px-5 rounded-2xl bg-sawo-600 hover:bg-sawo-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-extrabold text-base shadow-sm active:scale-[0.99] transition flex items-center justify-center gap-2"
+            >
+              <span>🎫</span> Daftar Setor & Dapatkan Jam Hadir
+            </button>
+          </form>
+        </div>
+
+        <!-- Kartu Tiket / Bukti Pendaftaran Terbaru -->
+        <div id="regTicketCard" class="hidden bg-gradient-to-br from-sawo-800 via-sawo-700 to-sawo-600 text-white rounded-3xl p-5 sm:p-6 shadow-card space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider bg-lime-400 text-sawo-900 px-3 py-0.5 rounded-full">
+                ✅ Pendaftaran Berhasil
+              </span>
+              <h3 id="ticketNasabahName" class="text-xl font-extrabold mt-2">Nama Nasabah</h3>
+              <p id="ticketNasabahAddr" class="text-xs sm:text-sm text-emerald-100">Alamat • RW 63</p>
+            </div>
+            <div class="bg-white text-sawo-900 rounded-2xl px-4 py-2.5 text-center shadow-md shrink-0">
+              <span class="block text-[10px] font-extrabold uppercase text-slate-500">No. Urut</span>
+              <span id="ticketQueueNumber" class="text-2xl sm:text-3xl font-black leading-none">01</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-white/10 border border-white/20 rounded-2xl p-3.5">
+            <div>
+              <span class="block text-[11px] text-emerald-200 font-semibold">Hari & Tanggal Setor</span>
+              <span id="ticketSessionDate" class="text-sm font-extrabold">Sabtu, -</span>
+            </div>
+            <div>
+              <span class="block text-[11px] text-emerald-200 font-semibold">Rekomendasi Jam & Menit Hadir</span>
+              <span id="ticketRecommendedTime" class="text-base sm:text-lg font-extrabold text-lime-300">09:00 WIB</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <a
+              id="btnSendTicketWA"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 py-3.5 px-4 rounded-2xl bg-lime-400 hover:bg-lime-300 text-sawo-900 font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm active:scale-95 transition"
+            >
+              <span>📲</span> Kirim Bukti & Jam Hadir ke WhatsApp
+            </a>
+            <button
+              id="btnCopyTicketWA"
+              type="button"
+              class="py-3.5 px-4 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm transition"
+            >
+              📋 Salin Teks
+            </button>
+          </div>
+        </div>
+
+        <!-- Daftar Antrean Terdaftar Sesi Sabtu Ini -->
+        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-emerald-100 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-slate-800">Daftar Antrean Terdaftar Sabtu Ini</h3>
+            <span id="antreanCountBadge" class="text-xs font-extrabold bg-sawo-100 text-sawo-800 px-2.5 py-1 rounded-full">0 Pendaftar</span>
+          </div>
+          <div id="wargaAntreanList" class="divide-y divide-slate-100">
+            <!-- Diisi oleh JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB WARGA 2: IDENTIFIKASI 29 JENIS SAMPAH + BEDA TIPIS -->
+      <section id="warga-tab-katalog" class="warga-panel hidden animate-fade-up space-y-4">
+        <!-- Sub-switcher Katalog 29 Jenis vs Panduan Beda Tipis -->
+        <div class="bg-white rounded-2xl p-1.5 shadow-card border border-emerald-100 grid grid-cols-2 gap-1.5">
+          <button
+            id="subBtnKatalog29"
+            type="button"
+            class="py-2.5 px-3 rounded-xl bg-sawo-600 text-white font-extrabold text-xs sm:text-sm transition"
+          >
+            ♻️ Katalog 29 Jenis Sampah
+          </button>
+          <button
+            id="subBtnBedaTipis"
+            type="button"
+            class="py-2.5 px-3 rounded-xl text-slate-600 hover:bg-sawo-50 font-bold text-xs sm:text-sm transition"
+          >
+            ⚖️ Panduan "Beda Tipis"
+          </button>
+        </div>
+
+        <!-- Sub-panel Katalog 29 -->
+        <div id="subPanelKatalog29" class="space-y-4">
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-emerald-100 space-y-3">
+            <h2 class="text-lg font-extrabold text-slate-800">Ini Masuk Kategori Mana?</h2>
+            <div class="relative">
+              <label for="searchInput" class="sr-only">Cari nama sampah</label>
+              <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-sawo-600">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+                </svg>
+              </div>
+              <input
+                id="searchInput"
+                type="text"
+                autocomplete="off"
+                placeholder="Ketik barang (misal: botol shampo, indomie, ember, kaleng susu)..."
+                class="w-full pl-11 pr-11 py-3.5 rounded-2xl bg-sawo-50 border-2 border-emerald-200 focus:border-sawo-600 focus:bg-white text-sm sm:text-base font-medium text-slate-800 outline-none transition"
+              />
+              <button id="btnClearSearch" type="button" class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-700">
+                <span class="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center font-bold text-xs">✕</span>
+              </button>
+            </div>
+
+            <!-- Chip Pencarian Cepat -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+              <span class="text-xs font-bold text-slate-500 shrink-0">Cepat cari:</span>
+              <div id="quickChipsContainer" class="flex items-center gap-1.5"></div>
+            </div>
+          </div>
+
+          <!-- Filter 5 Kelompok Besar -->
+          <div id="groupFilterContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5"></div>
+
+          <div class="flex items-center justify-between text-xs sm:text-sm">
+            <p id="resultCountText" class="font-semibold text-slate-600">Menampilkan semua 29 kategori</p>
+            <button id="btnResetFilter" type="button" class="hidden text-xs font-bold text-sawo-600 hover:underline">Tampilkan Semua</button>
+          </div>
+
+          <!-- Grid 29 Kategori -->
+          <div id="categoryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+
+          <!-- Empty State -->
+          <div id="emptySearchState" class="hidden bg-white rounded-3xl p-6 text-center shadow-card border border-emerald-100 space-y-2.5">
+            <div class="text-4xl">🔍</div>
+            <h3 class="text-base font-extrabold text-slate-800">Barang belum ketemu</h3>
+            <p class="text-xs sm:text-sm text-slate-600">Coba kata kunci lebih singkat atau cek tab Panduan "Beda Tipis".</p>
+            <button id="btnEmptyReset" type="button" class="px-4 py-2 rounded-xl bg-sawo-600 text-white font-bold text-xs">Tampilkan Semua Kategori</button>
+          </div>
+        </div>
+
+        <!-- Sub-panel Beda Tipis -->
+        <div id="subPanelBedaTipis" class="hidden space-y-4">
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-emerald-100">
+            <span class="inline-block text-xs font-bold text-amber-800 bg-amber-100 px-3 py-1 rounded-full mb-1.5">💡 Anti Tertukar</span>
+            <h2 class="text-lg font-extrabold text-slate-800">Panduan Visual "Beda Tipis"</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Perbandingan kategori Bank Sampah Sawo Kecik yang sering tertukar di rumah.</p>
+          </div>
+          <div id="bedaTipisContainer" class="space-y-3.5"></div>
+        </div>
+      </section>
+
+      <!-- TAB WARGA 3: SALDO SAYA (DILINDUNGI PASSWORD NASABAH) -->
+      <section id="warga-tab-saldo" class="warga-panel hidden animate-fade-up space-y-4">
+        <!-- Form Login Saldo Nasabah -->
+        <div id="saldoLoginBox" class="bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-emerald-100 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-block text-xs font-extrabold text-sawo-700 bg-sawo-100 px-3 py-1 rounded-full mb-1.5">🔒 Privasi Terjaga</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-800">Cek Saldo Tabungan Sampah</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Masukkan nama dan password pribadi Anda untuk melihat saldo rupiah bagian nasabah.</p>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-sawo-50 flex items-center justify-center text-2xl shrink-0">💰</div>
+          </div>
+
+          <form id="formLoginSaldo" class="space-y-3.5">
+            <div>
+              <label for="saldoNasabahSelect" class="block text-xs font-extrabold text-slate-700 mb-1">Pilih Nama Nasabah</label>
+              <select
+                id="saldoNasabahSelect"
+                required
+                class="w-full px-4 py-3.5 rounded-2xl bg-sawo-50 border border-emerald-200 focus:border-sawo-600 text-sm font-bold text-slate-800 outline-none"
+              >
+                <option value="">-- Pilih Nama Nasabah --</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="saldoPasswordInput" class="block text-xs font-extrabold text-slate-700 mb-1">Password Pribadi Nasabah</label>
+              <input
+                id="saldoPasswordInput"
+                type="password"
+                required
+                placeholder="Masukkan password Anda..."
+                class="w-full px-4 py-3.5 rounded-2xl bg-white border border-emerald-200 focus:border-sawo-600 text-sm font-bold text-slate-800 outline-none"
+              />
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+              <button
+                type="submit"
+                class="flex-1 py-3.5 px-5 rounded-2xl bg-sawo-600 hover:bg-sawo-700 text-white font-extrabold text-sm shadow-sm active:scale-95 transition"
+              >
+                🔓 Buka Saldo Saya
+              </button>
+              <button
+                id="btnFillDemoNasabah"
+                type="button"
+                class="py-3.5 px-4 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold text-xs transition"
+              >
+                ⚡ Isi Akun Demo
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Dashboard Saldo Pribadi (Muncul setelah password cocok) -->
+        <div id="saldoDashboardBox" class="hidden space-y-4">
+          <div class="bg-gradient-to-br from-sawo-800 via-sawo-700 to-sawo-600 text-white rounded-3xl p-5 sm:p-6 shadow-card space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <p class="text-xs font-bold text-emerald-200 uppercase tracking-wider">Buku Tabungan Digital</p>
+                <h3 id="saldoUserName" class="text-xl font-extrabold mt-0.5">Nama Nasabah</h3>
+                <p id="saldoUserMeta" class="text-xs text-emerald-100">Alamat • RW 63</p>
+              </div>
+              <button
+                id="btnLogoutSaldo"
+                type="button"
+                class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold transition"
+              >
+                Keluar 🔒
+              </button>
+            </div>
+
+            <div class="bg-white/10 border border-white/20 rounded-2xl p-4">
+              <span class="block text-xs text-emerald-100 font-semibold">Total Saldo Rupiah Bagian Anda</span>
+              <div id="saldoTotalRupiah" class="text-3xl sm:text-4xl font-black text-lime-300 mt-1">Rp 0</div>
+              <p id="saldoShareInfo" class="text-xs text-emerald-100 mt-1.5">
+                Dihitung berdasarkan bagi hasil resmi: 80% Bagian Nasabah • 20% Kas Kelompok
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-center">
+              <div class="bg-white/10 rounded-2xl p-3">
+                <span class="block text-[11px] text-emerald-200">Total Berat Setor</span>
+                <span id="saldoTotalBerat" class="text-base sm:text-lg font-extrabold">0 gram (0 kg)</span>
+              </div>
+              <div class="bg-white/10 rounded-2xl p-3">
+                <span class="block text-[11px] text-emerald-200">Jumlah Kali Setor</span>
+                <span id="saldoTotalTransaksi" class="text-base sm:text-lg font-extrabold">0 Kali</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rincian Riwayat Setoran Pribadi -->
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-emerald-100 space-y-3">
+            <h4 class="text-base font-extrabold text-slate-800">Rincian Riwayat Setoran Anda</h4>
+            <div id="saldoHistoryList" class="space-y-2.5">
+              <!-- Diisi oleh JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- AREA 2: MODE ADMIN / PENGURUS (DILINDUNGI PASSWORD ADMIN)             -->
+    <!-- ===================================================================== -->
+    <div id="adminWorkspace" class="hidden space-y-4">
+
+      <!-- Layar Login Admin -->
+      <div id="adminLoginCard" class="max-w-md mx-auto bg-white rounded-3xl p-6 shadow-card border border-emerald-100 space-y-4 mt-4">
+        <div class="text-center space-y-1.5">
+          <div class="w-14 h-14 rounded-2xl bg-sawo-100 text-sawo-700 flex items-center justify-center text-3xl mx-auto">🔐</div>
+          <h2 class="text-xl font-extrabold text-slate-800">Login Pengurus / Admin</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Khusus petugas Bank Sampah Sawo Kecik RW 63 untuk presensi, timbangan, data nasabah, & laporan.</p>
+        </div>
+
+        <form id="formAdminLogin" class="space-y-3.5">
+          <div>
+            <label for="adminPasswordInput" class="block text-xs font-extrabold text-slate-700 mb-1">Password Admin</label>
+            <input
+              id="adminPasswordInput"
+              type="password"
+              required
+              placeholder="Masukkan password pengurus..."
+              class="w-full px-4 py-3.5 rounded-2xl bg-sawo-50 border border-emerald-200 focus:border-sawo-600 text-sm font-bold text-slate-800 outline-none"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 rounded-2xl bg-sawo-700 hover:bg-sawo-800 text-white font-extrabold text-sm shadow-sm active:scale-95 transition"
+          >
+            Masuk Panel Pengurus
+          </button>
+
+          <button
+            id="btnFillDemoAdmin"
+            type="button"
+            class="w-full py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold text-xs transition"
+          >
+            ⚡ Isi Password Demo Otomatis (admin63)
+          </button>
+        </form>
+      </div>
+
+      <!-- Dashboard Panel Admin (Setelah Login) -->
+      <div id="adminDashboardPanel" class="hidden space-y-4">
+        <!-- Header Status Admin + Navigasi Sub-Menu Admin -->
+        <div class="bg-white rounded-3xl p-3.5 sm:p-4 shadow-card border border-emerald-100 space-y-3 no-print">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-sawo-700 text-white text-xs font-extrabold">MODE PENGURUS</span>
+              <span id="gsSyncIndicator" class="text-xs font-bold text-slate-500">💾 Penyimpanan Lokal Aktif</span>
+            </div>
+            <button id="btnAdminLogout" type="button" class="text-xs font-extrabold text-rose-600 hover:bg-rose-50 px-3 py-1.5 rounded-xl transition">
+              Keluar Admin
+            </button>
+          </div>
+
+          <!-- 5 Menu Utama Admin -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+            <button type="button" data-admin-tab="presensi" class="admin-nav-btn py-2.5 px-2 rounded-xl bg-sawo-600 text-white font-extrabold text-xs text-center transition">
+              ✍️ 1. Presensi & TTD
+            </button>
+            <button type="button" data-admin-tab="timbang" class="admin-nav-btn py-2.5 px-2 rounded-xl bg-sawo-50 text-slate-700 hover:bg-sawo-100 font-bold text-xs text-center transition">
+              ⚖️ 2. Catat Timbang
+            </button>
+            <button type="button" data-admin-tab="nasabah" class="admin-nav-btn py-2.5 px-2 rounded-xl bg-sawo-50 text-slate-700 hover:bg-sawo-100 font-bold text-xs text-center transition">
+              👥 3. Data & Harga
+            </button>
+            <button type="button" data-admin-tab="woro" class="admin-nav-btn py-2.5 px-2 rounded-xl bg-sawo-50 text-slate-700 hover:bg-sawo-100 font-bold text-xs text-center transition">
+              📢 4. Woro-Woro
+            </button>
+            <button type="button" data-admin-tab="laporan" class="admin-nav-btn col-span-2 sm:col-span-1 py-2.5 px-2 rounded-xl bg-sawo-50 text-slate-700 hover:bg-sawo-100 font-bold text-xs text-center transition">
+              📊 5. Laporan
+            </button>
+          </div>
+        </div>
+
+        <!-- ADMIN TAB 1: PRESENSI KEHADIRAN & CANVAS TANDA TANGAN -->
+        <section id="admin-tab-presensi" class="admin-panel animate-fade-up space-y-4">
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-emerald-100 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-lg font-extrabold text-slate-800">Presensi Kehadiran Nasabah (Canvas TTD)</h2>
+                <p id="adminPresensiSubtitle" class="text-xs text-slate-500">Otomatis mengambil daftar nasabah yang sudah mendaftar untuk sesi Sabtu.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="presensiStatsBadge" class="text-xs font-extrabold bg-sawo-100 text-sawo-800 px-3 py-1.5 rounded-xl">
+                  Hadir: 0 / 0
+                </span>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-sawo-50 text-sawo-900 border-b border-emerald-200">
+                    <th class="py-3 px-3 font-extrabold rounded-tl-xl">No</th>
+                    <th class="py-3 px-3 font-extrabold">Nama & Alamat</th>
+                    <th class="py-3 px-3 font-extrabold">Jam Rek.</th>
+                    <th class="py-3 px-3 font-extrabold">Status</th>
+                    <th class="py-3 px-3 font-extrabold">Tanda Tangan</th>
+                    <th class="py-3 px-3 font-extrabold text-right rounded-tr-xl">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="adminPresensiTableBody" class="divide-y divide-slate-100">
+                  <!-- Diisi oleh JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ADMIN TAB 2: PENCATATAN PENYETORAN TIMBANGAN (SATUAN GRAM) -->
+        <section id="admin-tab-timbang" class="admin-panel hidden animate-fade-up space-y-4">
+          <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-card border border-emerald-100 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-lg font-extrabold text-slate-800">Input Penyetoran Timbangan (Satuan Gram)</h2>
+                <p class="text-xs text-slate-500">Pilih nasabah yang sudah hadir, masukkan berat dalam <b>gram</b>, sistem otomatis menghitung bagi hasil.</p>
+              </div>
+              <span id="timbangShareBadge" class="text-xs font-extrabold bg-lime-100 text-sawo-900 px-3 py-1 rounded-full">
+                Bagi Hasil: 80% Nasabah / 20% Kas
+              </span>
+            </div>
+
+            <!-- Pilih Nasabah & Tanggal -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="timbangNasabahSelect" class="block text-xs font-extrabold text-slate-700 mb-1">Pilih Nasabah Penyetor *</label>
+                <select
+                  id="timbangNasabahSelect"
+                  class="w-full px-3.5 py-3 rounded-2xl bg-sawo-50 border border-emerald-200 focus:border-sawo-600 text-sm font-bold text-slate-800 outline-none"
+                >
+                  <option value="">-- Pilih Nasabah Hadir / Terdaftar --</option>
+                </select>
+              </div>
+              <div>
+                <label for="timbangTanggalInput" class="block text-xs font-extrabold text-slate-700 mb-1">Tanggal Setor *</label>
+                <input
+                  id="timbangTanggalInput"
+                  type="date"
+                  class="w-full px-3.5 py-3 rounded-2xl bg-white border border-emerald-200 focus:border-sawo-600 text-sm font-bold text-slate-800 outline-none"
+                />
+              </div>
+            </div>
+
+            <!-- Form Tambah Baris Item Sampah (Gram) -->
+            <div class="bg-sawo-50/80 rounded-2xl p-3.5 border border-emerald-100 space-y-3">
+              <p class="text-xs font-extrabold text-sawo-800">+ Tambah Item Sampah Hasil Timbangan</p>
+              <div class="grid grid-cols-1 sm:grid-cols-[1fr_160px_auto] gap-2.5">
+                <select
+                  id="timbangCategorySelect"
+                  class="w-full px-3.5 py-3 rounded-xl bg-white border border-emerald-200 text-xs sm:text-sm font-bold text-slate-800 outline-none"
+                ></select>
+                <div class="relative">
+                  <input
+                    id="timbangGramInput"
+                    type="number"
+                    min="1"
+                    step="1"
+                    placeholder="Berat (gram)"
+                    class="w-full pl-3.5 pr-12 py-3 rounded-xl bg-white border border-emerald-200 text-sm font-extrabold text-slate-800 outline-none"
+                  />
+                  <span class="absolute inset-y-0 right-3 flex items-center text-xs font-extrabold text-slate-400">gram</span>
+                </div>
+                <button
+                  id="btnAddTimbangItem"
+                  type="button"
+                  class="px-4 py-3 rounded-xl bg-sawo-600 hover:bg-sawo-700 text-white font-extrabold text-xs sm:text-sm active:scale-95 transition"
+                >
+                  + Tambah Item
+                </button>
+              </div>
+            </div>
+
+            <!-- Daftar Item Keranjang Timbangan Saat Ini -->
+            <div id="timbangCartContainer" class="space-y-2">
+              <!-- Diisi oleh JS -->
+            </div>
+
+            <!-- Ringkasan Kalkulasi Otomatis -->
+            <div class="bg-slate-900 text-white rounded-2xl p-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div>
+                <span class="block text-[11px] text-slate-400">Total Berat</span>
+                <span id="cartTotalBerat" class="text-sm sm:text-base font-extrabold">0 g (0 kg)</span>
+              </div>
+              <div>
+                <span class="block text-[11px] text-slate-400">Nilai Kotor</span>
+                <span id="cartTotalKotor" class="text-sm sm:text-base font-extrabold">Rp 0</span>
+              </div>
+              <div>
+                <span id="cartNasabahLabel" class="block text-[11px] text-lime-300">Bagian Nasabah (80%)</span>
+                <span id="cartTotalNasabah" class="text-base sm:text-lg font-black text-lime-300">Rp 0</span>
+              </div>
+              <div>
+                <span id="cartKasLabel" class="block text-[11px] text-amber-300">Kas Kelompok (20%)</span>
+                <span id="cartTotalKas" class="text-sm sm:text-base font-extrabold text-amber-300">Rp 0</span>
+              </div>
+            </div>
+
+            <button
+              id="btnSaveTimbangTransaksi"
+              type="button"
+              class="w-full py-4 rounded-2xl bg-sawo-600 hover:bg-sawo-700 text-white font-extrabold text-sm sm:text-base shadow-sm active:scale-[0.99] transition"
+            >
+              💾 Simpan Setoran & Tambahkan ke Saldo Nasabah
+            </button>
+          </div>
+        </section>
+
+        <!-- ADMIN TAB 3: BANK DATA NASABAH, HARGA, BAGI HASIL & GOOGLE SPREADSHEET -->
+        <section id="admin-tab-nasabah" class="admin-panel hidden animate-fade-up space-y-4">
+          <!-- Sub-navigasi Tab 3 -->
+          <div class="bg-white rounded-2xl p-1.5 shadow-card border border-emerald-100 grid grid-cols-3 gap-1">
+            <button type="button" data-master-sub="nasabah" class="master-sub-btn py-2 px-2 rounded-xl bg-sawo-600 text-white font-extrabold text-xs transition">
+              👥 Bank Data Nasabah
+            </button>
+            <button type="button" data-master-sub="harga" class="master-sub-btn py-2 px-2 rounded-xl text-slate-600 hover:bg-sawo-50 font-bold text-xs transition">
+              🏷️ Harga & Bagi Hasil
+            </button>
+            <button type="button" data-master-sub="gsheet" class="master-sub-btn py-2 px-2 rounded-xl text-slate-600 hover:bg-sawo-50 font-bold text-xs transition">
+              📗 Google Sheet
+            </button>
+          </div>
+
+          <!-- Sub 3A: Bank Data Nasabah -->
+          <div id="master-sub-nasabah" class="master-sub-panel bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-emerald-100 space-y-4">
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-800">Bank Data Nasabah RW 63</h3>
+              <p class="text-xs text-slate-500">Data ini otomatis muncul pada dropdown Pendaftaran Setor dan Cek Saldo.</p>
+            </div>
+
+            <!-- Form Tambah / Edit Nasabah -->
+            <form id="formNasabahCRUD" class="bg-sawo-50 rounded-2xl p-3.5 border border-emerald-100 space-y-3">
+              <input id="nasabahEditId" type="hidden" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+                <input id="nasabahNamaInput" type="text" required placeholder="Nama Lengkap *" class="px-3 py-2.5 rounded-xl bg-white border border-emerald-200 text-xs sm:text-sm font-bold outline-none" />
+                <input id="nasabahAlamatInput" type="text" required placeholder="Alamat / Blok Rumah *" class="px-3 py-2.5 rounded-xl bg-white border border-emerald-200 text-xs sm:text-sm font-medium outline-none" />
+                <input id="nasabahRwInput" type="text" required value="RW 63" placeholder="RW *" class="px-3 py-2.5 rounded-xl bg-white border border-emerald-200 text-xs sm:text-sm font-bold outline-none" />
+                <input id="nasabahWaInput" type="text" required placeholder="No. WA (62812...) *" class="px-3 py-2.5 rounded-xl bg-white border border-emerald-200 text-xs sm:text-sm font-medium outline-none" />
+                <input id="nasabahPassInput" type="text" required placeholder="Password Nasabah *" class="px-3 py-2.5 rounded-xl bg-white border border-emerald-200 text-xs sm:text-sm font-bold outline-none" />
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="btnSaveNasabah" type="submit" class="px-4 py-2.5 rounded-xl bg-sawo-600 hover:bg-sawo-700 text-white font-extrabold text-xs transition">
+                  + Simpan Nasabah
+                </button>
+                <button id="btnCancelEditNasabah" type="button" class="hidden px-3 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-bold text-xs">
+                  Batal Edit
+                </button>
+              </div>
+            </form>
+
+            <!-- Pencarian Nasabah -->
+            <input
+              id="searchNasabahInput"
+              type="text"
+              placeholder="Cari nama, alamat, atau nomor WA nasabah..."
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-emerald-200 text-xs sm:text-sm font-medium outline-none"
+            />
+
+            <!-- Tabel Nasabah -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-sawo-50 text-sawo-900 border-b border-emerald-200">
+                    <th class="py-2.5 px-3 font-extrabold">Nama</th>
+                    <th class="py-2.5 px-3 font-extrabold">Alamat & RW</th>
+                    <th class="py-2.5 px-3 font-extrabold">No. WA</th>
+                    <th class="py-2.5 px-3 font-extrabold">Password</th>
+                    <th class="py-2.5 px-3 font-extrabold text-right">Saldo Nasabah</th>
+                    <th class="py-2.5 px-3 font-extrabold text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="nasabahTableBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Sub 3B: Pengaturan Bagi Hasil & Harga Satuan 29 Jenis -->
+          <div id="master-sub-harga" class="master-sub-panel hidden bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-emerald-100 space-y-4">
+            <div class="bg-sawo-50 rounded-2xl p-4 border border-emerald-100 space-y-3">
+              <h3 class="text-base font-extrabold text-sawo-900">Pengaturan Persentase Bagi Hasil</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                <div>
+                  <label for="settingPersenNasabah" class="block text-xs font-extrabold text-slate-700 mb-1">Bagian Nasabah (%)</label>
+                  <input id="settingPersenNasabah" type="number" min="1" max="100" value="80" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-emerald-200 text-sm font-extrabold" />
+                </div>
+                <div>
+                  <label for="settingPersenKas" class="block text-xs font-extrabold text-slate-700 mb-1">Bagian Kas Kelompok (%)</label>
+                  <input id="settingPersenKas" type="number" readonly value="20" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm font-extrabold text-slate-600" />
+                </div>
+                <button id="btnSavePersentase" type="button" class="py-2.5 px-4 rounded-xl bg-sawo-600 hover:bg-sawo-700 text-white font-extrabold text-xs sm:text-sm">
+                  Simpan Persentase
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-base font-extrabold text-slate-800">Daftar Harga Satuan per Kg (29 Jenis Sampah)</h3>
+                <p class="text-xs text-slate-500">Digunakan saat menghitung setoran timbangan dalam gram.</p>
+              </div>
+              <button id="btnSaveAllHarga" type="button" class="px-4 py-2.5 rounded-xl bg-sawo-600 hover:bg-sawo-700 text-white font-extrabold text-xs">
+                💾 Simpan Semua Harga
+              </button>
+            </div>
+
+            <div id="masterHargaList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <!-- Sub 3C: Koneksi Google Spreadsheet (Apps Script Web App) -->
+          <div id="master-sub-gsheet" class="master-sub-panel hidden bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-emerald-100 space-y-4">
+            <div>
+              <span class="inline-block text-xs font-extrabold bg-emerald-100 text-sawo-800 px-3 py-1 rounded-full mb-1">📗 Cloud Database</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-800">Integrasi Google Spreadsheet (Apps Script)</h3>
+              <p class="text-xs text-slate-600 mt-1">
+                Tempel URL Web App Google Apps Script di bawah untuk menyinkronkan data Nasabah, Pendaftaran, Transaksi, Harga, dan Woro-Woro ke Google Spreadsheet secara langsung.
+              </p>
+            </div>
+
+            <div class="space-y-2.5">
+              <label for="gsWebAppUrlInput" class="block text-xs font-extrabold text-slate-700">URL Web App Google Apps Script (https://script.google.com/macros/s/.../exec)</label>
+              <input
+                id="gsWebAppUrlInput"
+                type="url"
+                placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+                class="w-full px-4 py-3 rounded-2xl bg-sawo-50 border border-emerald-200 text-xs sm:text-sm font-medium outline-none"
+              />
+              <div class="flex flex-wrap gap-2">
+                <button id="btnSaveGsUrl" type="button" class="px-4 py-2.5 rounded-xl bg-sawo-600 text-white font-extrabold text-xs">
+                  Simpan URL
+                </button>
+                <button id="btnPushToGs" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-100 text-sawo-900 font-extrabold text-xs">
+                  ⬆️ Kirim Data ke Google Sheet
+                </button>
+                <button id="btnPullFromGs" type="button" class="px-4 py-2.5 rounded-xl bg-amber-100 text-amber-950 font-extrabold text-xs">
+                  ⬇️ Tarik Data dari Google Sheet
+                </button>
+              </div>
+            </div>
+
+            <!-- Panduan Nama Sheet & Salin Code.gs -->
+            <div class="bg-slate-900 text-slate-100 rounded-2xl p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-xs font-extrabold text-lime-300">Struktur Sheet: Nasabah, Pendaftaran, Transaksi, MasterHarga, WoroWoro, Pengaturan</p>
+                <button id="btnCopyGasCode" type="button" class="px-3 py-1.5 rounded-lg bg-lime-400 text-sawo-900 font-extrabold text-xs">
+                  📋 Salin Kode Google Apps Script (Code.gs)
+                </button>
+              </div>
+              <pre id="gasCodePreview" class="text-[11px] text-emerald-200 overflow-x-auto max-h-48 leading-relaxed">function doGet(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheets = ['Nasabah', 'Pendaftaran', 'Transaksi', 'MasterHarga', 'WoroWoro', 'Pengaturan'];
+  const result = {};
+  sheets.forEach(name => {
+    const sh = ss.getSheetByName(name);
+    if (sh) {
+      const rows = sh.getDataRange().getValues();
+      const headers = rows.shift() || [];
+      result[name] = rows.map(r => Object.fromEntries(headers.map((h, i) => [h, r[i]])));
+    }
+  });
+  return ContentService.createTextOutput(JSON.stringify({ status: 'ok', data: result }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const payload = JSON.parse(e.postData.contents);
+  Object.keys(payload).forEach(sheetName => {
+    let sh = ss.getSheetByName(sheetName) || ss.insertSheet(sheetName);
+    const items = payload[sheetName];
+    if (Array.isArray(items) && items.length > 0) {
+      sh.clearContents();
+      const headers = Object.keys(items[0]);
+      sh.appendRow(headers);
+      items.forEach(obj => sh.appendRow(headers.map(h => obj[h] ?? '')));
+    }
+  });
+  return ContentService.createTextOutput(JSON.stringify({ status: 'saved' }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- ADMIN TAB 4: KELOLA WORO-WORO PENGURUS -->
+        <section id="admin-tab-woro" class="admin-panel hidden animate-fade-up space-y-4">
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-emerald-100 space-y-4">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-800">Kelola Ruang Woro-Woro Pengurus</h2>
+              <p class="text-xs text-slate-500">Pengumuman yang dibuat di sini langsung tampil di Ruang Woro-Woro warga RW 63.</p>
+            </div>
+
+            <form id="formWoroCRUD" class="bg-amber-50/80 rounded-2xl p-4 border border-amber-200 space-y-3">
+              <input id="woroEditId" type="hidden" />
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <input id="woroJudulInput" type="text" required placeholder="Judul Woro-Woro *" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-white border border-amber-300 text-xs sm:text-sm font-bold outline-none" />
+                <select id="woroKategoriInput" class="px-3.5 py-2.5 rounded-xl bg-white border border-amber-300 text-xs sm:text-sm font-bold outline-none">
+                  <option value="Jadwal">📅 Info Jadwal</option>
+                  <option value="Harga & Ketentuan">🏷️ Harga & Ketentuan</option>
+                  <option value="Kegiatan RW 63">🌱 Kegiatan RW 63</option>
+                </select>
+              </div>
+              <textarea
+                id="woroIsiInput"
+                rows="3"
+                required
+                placeholder="Tulis isi pengumuman lengkap untuk warga RW 63..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-amber-300 text-xs sm:text-sm font-medium outline-none"
+              ></textarea>
+              <div class="flex items-center gap-2">
+                <button type="submit" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs">
+                  📢 Terbitkan Woro-Woro
+                </button>
+                <button id="btnCancelEditWoro" type="button" class="hidden px-3 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-bold text-xs">
+                  Batal Edit
+                </button>
+              </div>
+            </form>
+
+            <div id="adminWoroList" class="space-y-2.5"></div>
+          </div>
+        </section>
+
+        <!-- ADMIN TAB 5: LAPORAN HARIAN, BULANAN, DAN TAHUNAN -->
+        <section id="admin-tab-laporan" class="admin-panel hidden animate-fade-up space-y-4">
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-emerald-100 space-y-4 print-clean">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-lg font-extrabold text-slate-800">Laporan Aktivitas & Rekap Hasil Usaha</h2>
+                <p id="laporanPeriodeLabel" class="text-xs text-slate-500">Bank Sampah Sawo Kecik RW 63 Perum Candi Gebang Permai</p>
+              </div>
+              <div class="flex items-center gap-2 no-print">
+                <button id="btnExportCsv" type="button" class="px-3.5 py-2 rounded-xl bg-sawo-600 hover:bg-sawo-700 text-white font-extrabold text-xs">
+                  📥 Ekspor CSV / Excel
+                </button>
+                <button id="btnPrintLaporan" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-extrabold text-xs">
+                  🖨️ Cetak
+                </button>
+              </div>
+            </div>
+
+            <!-- Filter Periode: Harian / Bulanan / Tahunan -->
+            <div class="bg-sawo-50 rounded-2xl p-3.5 border border-emerald-100 flex flex-wrap items-end gap-3 no-print">
+              <div>
+                <label for="laporanModeSelect" class="block text-xs font-extrabold text-slate-700 mb-1">Jenis Periode</label>
+                <select id="laporanModeSelect" class="px-3.5 py-2.5 rounded-xl bg-white border border-emerald-200 text-xs sm:text-sm font-extrabold text-slate-800">
+                  <option value="harian">Laporan Harian</option>
+                  <option value="bulanan" selected>Laporan Bulanan</option>
+                  <option value="tahunan">Laporan Tahunan</option>
+                </select>
+              </div>
+
+              <div id="filterHarianWrap" class="hidden">
+                <label for="laporanTanggalInput" class="block text-xs font-extrabold text-slate-700 mb-1">Pilih Tanggal</label>
+                <input id="laporanTanggalInput" type="date" class="px-3.5 py-2 rounded-xl bg-white border border-emerald-200 text-xs sm:text-sm font-bold" />
+              </div>
+
+              <div id="filterBulananWrap">
+                <label for="laporanBulanInput" class="block text-xs font-extrabold text-slate-700 mb-1">Pilih Bulan & Tahun</label>
+                <input id="laporanBulanInput" type="month" class="px-3.5 py-2 rounded-xl bg-white border border-emerald-200 text-xs sm:text-sm font-bold" />
+              </div>
+
+              <div id="filterTahunanWrap" class="hidden">
+                <label for="laporanTahunSelect" class="block text-xs font-extrabold text-slate-700 mb-1">Pilih Tahun</label>
+                <select id="laporanTahunSelect" class="px-3.5 py-2.5 rounded-xl bg-white border border-emerald-200 text-xs sm:text-sm font-extrabold">
+                  <option value="2026" selected>2026</option>
+                  <option value="2025">2025</option>
+                  <option value="2027">2027</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Bagian A: Rekap Hasil Usaha -->
+            <div class="space-y-3">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-sawo-800">A. Rekapitulasi Hasil Usaha</h3>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                <div class="p-3.5 rounded-2xl bg-sawo-50 border border-emerald-100">
+                  <span class="block text-[11px] font-bold text-slate-500">Total Transaksi</span>
+                  <span id="repTotalTrx" class="text-lg font-black text-slate-800">0</span>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-sawo-50 border border-emerald-100">
+                  <span class="block text-[11px] font-bold text-slate-500">Total Berat Sampah</span>
+                  <span id="repTotalBerat" class="text-sm sm:text-base font-black text-slate-800">0 g (0 kg)</span>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-sawo-50 border border-emerald-100">
+                  <span class="block text-[11px] font-bold text-slate-500">Omzet Kotor</span>
+                  <span id="repTotalKotor" class="text-sm sm:text-base font-black text-slate-800">Rp 0</span>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-emerald-100/80 border border-emerald-200">
+                  <span class="block text-[11px] font-bold text-sawo-800">Hak Saldo Nasabah</span>
+                  <span id="repTotalNasabah" class="text-sm sm:text-base font-black text-sawo-800">Rp 0</span>
+                </div>
+                <div class="col-span-2 sm:col-span-1 p-3.5 rounded-2xl bg-amber-100/80 border border-amber-200">
+                  <span class="block text-[11px] font-bold text-amber-900">Kas / Laba Kelompok</span>
+                  <span id="repTotalKas" class="text-sm sm:text-base font-black text-amber-900">Rp 0</span>
+                </div>
+              </div>
+
+              <!-- Rekap Per Jenis Sampah -->
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                      <th class="py-2 px-3 font-extrabold">Jenis Sampah</th>
+                      <th class="py-2 px-3 font-extrabold text-right">Total Berat (Gram)</th>
+                      <th class="py-2 px-3 font-extrabold text-right">Total Berat (Kg)</th>
+                      <th class="py-2 px-3 font-extrabold text-right">Nilai Rupiah</th>
+                    </tr>
+                  </thead>
+                  <tbody id="repPerJenisBody" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Bagian B: Daftar Nama Aktivitas Nasabah -->
+            <div class="space-y-3 pt-2">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-sawo-800">B. Daftar Nama Aktivitas Penyetoran Nasabah</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-sawo-50 text-sawo-900 border-b border-emerald-200">
+                      <th class="py-2.5 px-3 font-extrabold">Tanggal</th>
+                      <th class="py-2.5 px-3 font-extrabold">Nama Nasabah (RW)</th>
+                      <th class="py-2.5 px-3 font-extrabold">Rincian Sampah (Gram)</th>
+                      <th class="py-2.5 px-3 font-extrabold text-right">Nilai Kotor</th>
+                      <th class="py-2.5 px-3 font-extrabold text-right">Bagian Nasabah</th>
+                      <th class="py-2.5 px-3 font-extrabold text-right">Bagian Kas</th>
+                    </tr>
+                  </thead>
+                  <tbody id="repAktivitasBody" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Footer Alamat Resmi -->
+    <footer class="mt-8 pt-4 border-t border-emerald-200/70 text-center space-y-1">
+      <p class="text-xs font-extrabold text-sawo-800">
+        Bank Sampah "SAWO KECIK" RW 63 • Jadwal Setor: Setiap Sabtu Mulai Pukul 09.00 WIB
+      </p>
+      <p class="text-[11px] sm:text-xs text-slate-500">
+        Perumahan Candi Gebang Permai RW 63, Jetis, Wedomartani, Ngemplak, Sleman, 55584, D.I. Yogyakarta
+      </p>
+    </footer>
+  </main>
+
+  <!-- ==================== BOTTOM NAVIGATION BAR (MODE WARGA) ==================== -->
+  <nav id="wargaBottomNav" class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-emerald-100 shadow-nav no-print" aria-label="Navigasi warga">
+    <div class="max-w-5xl mx-auto px-2 py-2 grid grid-cols-3 gap-1.5">
+      <button type="button" data-warga-tab="daftar" class="warga-nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-sawo-700 bg-sawo-50 font-extrabold transition">
+        <span class="text-xl leading-none mb-1">🎫</span>
+        <span class="text-[11px] sm:text-xs">Daftar Setor</span>
+      </button>
+      <button type="button" data-warga-tab="katalog" class="warga-nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-slate-500 hover:bg-slate-50 font-semibold transition">
+        <span class="text-xl leading-none mb-1">♻️</span>
+        <span class="text-[11px] sm:text-xs">Jenis Sampah</span>
+      </button>
+      <button type="button" data-warga-tab="saldo" class="warga-nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-slate-500 hover:bg-slate-50 font-semibold transition">
+        <span class="text-xl leading-none mb-1">💰</span>
+        <span class="text-[11px] sm:text-xs">Saldo Saya</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODAL 1: RUANG WORO-WORO PENGURUS ==================== -->
+  <div id="woroModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/55 backdrop-blur-xs p-0 sm:p-4" role="dialog" aria-modal="true">
+    <div class="bg-white w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden animate-fade-up">
+      <div class="px-5 py-4 bg-gradient-to-r from-amber-500 to-amber-400 text-amber-950 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">📢</span>
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold leading-tight">Ruang Woro-Woro Pengurus</h3>
+            <p class="text-xs font-semibold text-amber-900">Info Resmi Bank Sampah Sawo Kecik RW 63</p>
+          </div>
+        </div>
+        <button id="btnCloseWoroModal" type="button" class="w-9 h-9 rounded-full bg-white/80 hover:bg-white text-slate-800 font-extrabold flex items-center justify-center">✕</button>
+      </div>
+      <div id="woroModalList" class="p-4 sm:p-5 overflow-y-auto space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: DETAIL KATEGORI SAMPAH ==================== -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/55 backdrop-blur-xs p-0 sm:p-4" role="dialog" aria-modal="true">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden animate-fade-up">
+      <div class="px-5 py-4 bg-sawo-50 border-b border-emerald-100 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="modalEmoji" class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-2xl shrink-0">♻️</div>
+          <div class="min-w-0">
+            <span id="modalGroupBadge" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sawo-100 text-sawo-700 mb-0.5">Grup</span>
+            <h3 id="modalTitle" class="text-base sm:text-lg font-extrabold text-slate-800 truncate">Nama Kategori</h3>
+          </div>
+        </div>
+        <button id="btnCloseModal" type="button" class="w-9 h-9 rounded-full bg-white hover:bg-slate-100 text-slate-600 font-bold flex items-center justify-center shadow-sm shrink-0">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-2xl px-4 py-2.5">
+          <span class="text-xs font-bold text-sawo-800">Acuan Harga Beli / Kg</span>
+          <span id="modalHargaKg" class="text-sm font-black text-sawo-800">Rp 0 / kg</span>
+        </div>
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-1">Penjelasan Selebaran</h4>
+          <p id="modalDesc" class="text-sm text-slate-700 leading-relaxed font-medium"></p>
+        </div>
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Contoh Barang / Kata Kunci</h4>
+          <div id="modalTags" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-800 mb-1">💡 Tips Pemilahan</h4>
+          <p id="modalTips" class="text-xs sm:text-sm text-amber-950 leading-relaxed"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: CANVAS TANDA TANGAN PRESENSI ==================== -->
+  <div id="signatureModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-xs p-0 sm:p-4" role="dialog" aria-modal="true">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-fade-up">
+      <div class="px-5 py-4 bg-sawo-700 text-white flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold text-lime-300 uppercase">Presensi Kehadiran</span>
+          <h3 id="sigNasabahTitle" class="text-base sm:text-lg font-extrabold">Tanda Tangan Nasabah</h3>
+        </div>
+        <button id="btnCloseSigModal" type="button" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-3">
+        <p class="text-xs text-slate-600">Silakan nasabah membubuhkan tanda tangan di kotak bawah ini menggunakan jari atau stylus:</p>
+        <div class="border-2 border-dashed border-sawo-400 rounded-2xl bg-sawo-50/50 overflow-hidden relative">
+          <canvas id="signatureCanvas" class="w-full h-48 block"></canvas>
+          <span class="pointer-events-none absolute bottom-2 right-3 text-[11px] font-semibold text-slate-400">Area Tanda Tangan</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button id="btnClearSignature" type="button" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm">
+            🔄 Hapus / Ulangi
+          </button>
+          <button id="btnSaveSignature" type="button" class="flex-1 py-3 px-5 rounded-xl bg-sawo-600 hover:bg-sawo-700 text-white font-extrabold text-xs sm:text-sm shadow-sm">
+            ✅ Simpan Presensi Hadir
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white px-4 py-2.5 rounded-2xl shadow-lg text-xs sm:text-sm font-bold flex items-center gap-2 max-w-[92vw]">
+    <span id="toastIcon">✅</span>
+    <span id="toastMessage">Berhasil!</span>
+  </div>
+
+  <!-- ==================== LOGIKA APLIKASI JAVASCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. MASTER 29 KATEGORI SAMPAH BANK SAMPAH "SAWO KECIK" RW 63
+      // =========================================================================
+      const GROUPS = [
+        { id: 'all', name: 'Semua', icon: '♻️', count: 29 },
+        { id: 'plastik', name: 'Plastik & Kemasan', icon: '🧴', count: 12 },
+        { id: 'kertas', name: 'Kertas & Kardus', icon: '📦', count: 6 },
+        { id: 'logam', name: 'Logam & Kaleng', icon: '🥫', count: 7 },
+        { id: 'kaca', name: 'Kaca & Beling', icon: '🍾', count: 2 },
+        { id: 'khusus', name: 'Khusus', icon: '🛢️', count: 2 },
+      ];
+
+      const MASTER_CATEGORIES = [
+        { id: 'pe', group: 'plastik', groupLabel: 'Plastik & Kemasan', name: 'PE (Poly-ethylene)', emoji: '🛍️', defaultPrice: 3000, desc: 'Plastik bening tanpa label: plastik bening bekas bungkus belanja (sayur-sayuran, lauk, bumbu, baju, laundry), dan sejenisnya.', keywords: ['kresek bening', 'plastik sayur', 'plastik laundry', 'polos', 'bungkus lauk', 'bungkus bumbu', 'plastik baju'], tips: 'Pastikan bersih, kering, dan bening polos tanpa cap/label.' },
+        { id: 'hd', group: 'plastik', groupLabel: 'Plastik & Kemasan', name: 'HD (High-Density Poly-ethylene)', emoji: '🛒', defaultPrice: 2000, desc: 'Kantong-kantong kresek segala warna, bungkus gula, bungkus beras, plastik bening dengan cap/label, dan sejenisnya.', keywords: ['tas kresek', 'kresek', 'plastik merah hitam putih', 'bungkus gula', 'bungkus beras', 'plastik berlabel'], tips: 'Lipat atau satukan dalam satu kantong agar rapi.' },
+        { id: 'kerasan', group: 'plastik', groupLabel: 'Plastik & Kemasan', name: 'KERASAN', emoji: '🪣', defaultPrice: 2200, desc: 'Bekas odol, sikat plastik, sikat gigi, deodorant, sisir, spidol, pulpen/pena, penggaris, hanger, toples bekas kue lebaran, pot tanaman plastik, garpu/sendok plastik, kemasan yakult, ember, paralon, helm, CD, rice cooker, kipas angin, TV, AC, mesin cuci, laptop, printer dan sejenisnya.', keywords: ['odol', 'sikat gigi', 'deodorant', 'sisir', 'spidol', 'pulpen', 'hanger', 'toples kue', 'pot tanaman', 'yakult', 'ember', 'paralon', 'helm', 'cd', 'rice cooker', 'kipas angin', 'tv', 'ac', 'mesin cuci', 'laptop', 'printer'], tips: 'Ember plastik rumah tangga (ember mandi/cucian) masuk KERASAN, bukan kategori Ember!' },
+        { id: 'putihan', group: 'plastik', groupLabel: 'Plastik & Kemasan', name: 'PUTIHAN', emoji: '🧴', defaultPrice: 2800, desc: 'Botol plastik kecap/sambal, botol shampo, sabun cair, sendok bebek, sedotan, botol susu kemasan plastik (milku, indomilk, dll), baby oil, kosmetik, pengharum/pembersih lantai kamar mandi, dan sejenisnya.', keywords: ['botol kecap plastik', 'botol sambal', 'botol shampo', 'shampo', 'sabun cair', 'sendok bebek', 'sedotan', 'botol susu', 'milku', 'indomilk', 'baby oil', 'kosmetik', 'pembersih lantai'], tips: 'Kosongkan isinya dan bilas sebentar agar tidak bau.' },
+        { id: 'parasit', group: 'plastik', groupLabel: 'Plastik & Kemasan', name: 'BAHAN PARASIT', emoji: '🧥', defaultPrice: 1200, desc: 'Plastik-plastik bekas mantel/jas hujan, dan sejenisnya.', keywords: ['mantel', 'jas hujan', 'ponco', 'parasit'], tips: 'Keringkan terlebih dahulu sebelum disetor.' },
+        { id: 'bodong', group: 'plastik', groupLabel: 'Plastik & Kemasan', name: 'BODONG', emoji: '🥤', defaultPrice: 3500, desc: 'Botol minuman kemasan plastik (Aqua, Vit, Cleo, Le Mineral, Amanah, dll), galon air mineral.', keywords: ['botol aqua', 'aqua', 'vit', 'cleo', 'le minerale', 'amanah', 'galon', 'botol air mineral'], tips: 'Lepas tutup botol ke kategori Tutup Botol, lalu remas botol agar hemat tempat.' },
+        { id: 'gelas-plastik', group: 'plastik', groupLabel: 'Plastik & Kemasan', name: 'GELAS PLASTIK', emoji: '🥛', defaultPrice: 3200, desc: 'Macam-macam gelas minuman plastik yang bening, seperti: gelas es krim, gelas jus, gelas puding, dll.', keywords: ['gelas bening', 'gelas jus', 'gelas puding', 'cup bening polos'], tips: 'Khusus gelas plastik bening polos tanpa gambar atau label.' },
+        { id: 'ember', group: 'plastik', groupLabel: 'Plastik & Kemasan', name: 'EMBER', emoji: '🍨', defaultPrice: 2000, desc: 'Cup es krim bergambar/berlabel, dan gelas-gelas plastik yang bergambar/berlabel.', keywords: ['cup es krim', 'gelas bergambar', 'gelas berlabel', 'cup pop ice'], tips: 'Khusus cup/gelas plastik bergambar atau berlabel.' },
+        { id: 'tutup-botol', group: 'plastik', groupLabel: 'Plastik & Kemasan', name: 'TUTUP BOTOL', emoji: '🔵', defaultPrice: 3000, desc: 'Aneka tutup botol plastik.', keywords: ['tutup botol', 'tutup aqua', 'tutup galon'], tips: 'Pisahkan dari botol dan kumpulkan dalam satu wadah.' },
+        { id: 'kerajinan', group: 'plastik', groupLabel: 'Plastik & Kemasan', name: 'KERAJINAN', emoji: '🍜', defaultPrice: 800, desc: 'Bungkus mie instant, tepung, bumbu dan lainnya (yang bagian dalamnya tidak mengkilat).', keywords: ['indomie', 'mie sedaap', 'bungkus mie', 'masako', 'royco', 'bungkus tepung', 'bungkus bumbu'], tips: 'Bagian dalam tidak mengkilat. Jika mengkilat masuk MELING.' },
+        { id: 'meling', group: 'plastik', groupLabel: 'Plastik & Kemasan', name: 'MELING', emoji: '✨', defaultPrice: 600, desc: 'Bungkus kue, bungkus deterjen, bungkus tepung yang pada bagian dalamnya mengkilat (seperti alumunium dan plastik multilayer).', keywords: ['rinso', 'molto', 'chiki', 'snack', 'kopi sachet', 'aluminium foil', 'bungkus kue', 'bungkus deterjen'], tips: 'Bagian dalam kemasan mengkilat seperti perak/aluminium.' },
+        { id: 'karung-bagor', group: 'plastik', groupLabel: 'Plastik & Kemasan', name: 'KARUNG BAGOR', emoji: '🌾', defaultPrice: 1500, desc: 'Khusus ukuran 25 kg ke atas.', keywords: ['karung beras besar', 'karung 25kg', 'karung 50kg', 'bagor'], tips: 'Khusus ukuran 25 kg ke atas, bersihkan dari sisa debu.' },
+        { id: 'kertas-arsip', group: 'kertas', groupLabel: 'Kertas & Kardus', name: 'KERTAS ARSIP', emoji: '📄', defaultPrice: 2500, desc: 'Kertas HVS putih/kertas fotokopi, skripsi/makalah/buku tulis tanpa cover, kalender, laporan-laporan, dan sejenisnya.', keywords: ['hvs', 'fotokopi', 'kertas putih', 'skripsi', 'makalah', 'buku tulis', 'kalender', 'laporan'], tips: 'Lepas cover buku tulis — cover masuk Kertas Duplek.' },
+        { id: 'kertas-buram', group: 'kertas', groupLabel: 'Kertas & Kardus', name: 'KERTAS BURAM', emoji: '🧾', defaultPrice: 1400, desc: 'Kertas-kertas berwarna/coklat dan potongan-potongan kertas, nota, kwitansi, potongan koran, dan sejenisnya.', keywords: ['kertas warna', 'kertas coklat', 'nota', 'kwitansi', 'potongan kertas', 'potongan koran'], tips: 'Kumpulkan potongan kertas dalam satu kantong/amplop.' },
+        { id: 'kertas-duplek', group: 'kertas', groupLabel: 'Kertas & Kardus', name: 'KERTAS DUPLEK', emoji: '🍰', defaultPrice: 1000, desc: 'Kotak-kotak kue/nasi, cover buku tulis, susu/teh kotak, gelas kertas, bungkus kosmetik, bungkus pasta gigi dan sejenisnya.', keywords: ['dus nasi', 'kotak kue', 'cover buku', 'susu kotak', 'teh kotak', 'gelas kertas', 'bungkus pasta gigi'], tips: 'Lipat pipih kotak-kotaknya dan kosongkan sisa minuman.' },
+        { id: 'kardus', group: 'kertas', groupLabel: 'Kertas & Kardus', name: 'KARDUS', emoji: '📦', defaultPrice: 1800, desc: 'Karton tebal berwarna coklat.', keywords: ['karton coklat', 'kardus paket', 'kardus mie', 'dus tebal'], tips: 'Lipat pipih agar rapi dan mudah ditimbang.' },
+        { id: 'zak-semen', group: 'kertas', groupLabel: 'Kertas & Kardus', name: 'ZAK SEMEN', emoji: '🧱', defaultPrice: 2200, desc: 'Kertas pembungkus semen.', keywords: ['sak semen', 'zak semen', 'kantong semen'], tips: 'Kebaskan sisa debu semen dan lipat rapi.' },
+        { id: 'koran-majalah', group: 'kertas', groupLabel: 'Kertas & Kardus', name: 'KORAN, TABLOID, MAJALAH, BUKU PELAJARAN', emoji: '📰', defaultPrice: 2000, desc: 'Koran utuh, tabloid, majalah, dan buku pelajaran.', keywords: ['koran', 'tabloid', 'majalah', 'buku pelajaran', 'buku paket'], tips: 'Tumpuk rapi dan ikat dengan tali rafia.' },
+        { id: 'kaleng', group: 'logam', groupLabel: 'Logam & Kaleng', name: 'KALENG', emoji: '🥫', defaultPrice: 2500, desc: 'Bekas biskuit, sarden, kornet, cocktail, obat nyamuk, hair spray, pengharum ruangan, kaleng susu, cat dan sejenisnya.', keywords: ['kaleng biskuit', 'kaleng susu', 'sarden', 'kornet', 'obat nyamuk', 'hair spray', 'pengharum ruangan', 'kaleng cat'], tips: 'Khusus kaleng keras/tebal. Pastikan kaleng semprot sudah kosong.' },
+        { id: 'sari', group: 'logam', groupLabel: 'Logam & Kaleng', name: 'SARI', emoji: '🥤', defaultPrice: 11000, desc: 'Kaleng tipis yang bisa diremukkan, seperti: kaleng minuman, kaleng larutan penyegar dan tutup-tutup botol sirup/obat.', keywords: ['kaleng minuman', 'pocari', 'coca cola', 'lasegar', 'larutan penyegar', 'tutup botol sirup', 'tutup botol obat'], tips: 'Kaleng tipis aluminium yang mudah diremukkan dengan tangan.' },
+        { id: 'besi', group: 'logam', groupLabel: 'Logam & Kaleng', name: 'BESI', emoji: '⛓️', defaultPrice: 4000, desc: 'Segala jenis benda yang terbuat dari besi/logam (jemuran, kursi, rantai motor, gear motor dan sejenisnya).', keywords: ['besi', 'logam', 'jemuran', 'kursi besi', 'rantai motor', 'gear motor'], tips: 'Pisahkan dari bagian plastik atau kayu.' },
+        { id: 'aluminium', group: 'logam', groupLabel: 'Logam & Kaleng', name: 'ALUMINIUM', emoji: '🍳', defaultPrice: 13000, desc: 'Semua benda yang terbuat dari aluminium.', keywords: ['panci', 'wajan aluminium', 'kusen aluminium', 'aluminium'], tips: 'Ringan, berwarna perak, tidak menempel magnet.' },
+        { id: 'tembaga', group: 'logam', groupLabel: 'Logam & Kaleng', name: 'TEMBAGA', emoji: '🥉', defaultPrice: 65000, desc: 'Semua benda terbuat dari tembaga (biasanya berwarna kekuning-kuningan).', keywords: ['tembaga', 'kuningan', 'dinamo', 'isi kabel tembaga'], tips: 'Biasanya berwarna kekuningan atau kemerahan.' },
+        { id: 'seng', group: 'logam', groupLabel: 'Logam & Kaleng', name: 'SENG', emoji: '🪧', defaultPrice: 2200, desc: 'Seng plat nomor motor/mobil.', keywords: ['seng', 'plat nomor', 'plat motor', 'plat mobil'], tips: 'Hati-hati bagian tepi yang tajam.' },
+        { id: 'kabel-kawat', group: 'logam', groupLabel: 'Logam & Kaleng', name: 'KABEL, KAWAT', emoji: '🔌', defaultPrice: 8000, desc: 'Segala jenis kabel dan kawat.', keywords: ['kabel', 'kawat', 'kabel listrik', 'kawat jemuran'], tips: 'Gulung rapi dan ikat.' },
+        { id: 'beling', group: 'kaca', groupLabel: 'Kaca & Beling', name: 'BELING', emoji: '🪞', defaultPrice: 500, desc: 'Tempat/botol yang terbuat dari kaca, pecahan gelas, piring, toples, parfum dan sejenisnya.', keywords: ['beling', 'pecahan gelas', 'piring pecah', 'toples kaca', 'botol parfum'], tips: 'Bungkus aman dengan koran/kardus jika pecah.' },
+        { id: 'botol-kaca', group: 'kaca', groupLabel: 'Kaca & Beling', name: 'BOTOL KACA', emoji: '🍾', defaultPrice: 800, desc: 'Botol sirup, botol kecap, botol minuman kaca dan sejenisnya.', keywords: ['marjan', 'bango', 'kecap abc', 'botol sirup', 'botol kecap'], tips: 'Usahakan utuh, kosong, dan dibilas bersih.' },
+        { id: 'aki', group: 'khusus', groupLabel: 'Khusus', name: 'AKI', emoji: '🔋', defaultPrice: 12000, desc: 'Aki motor, aki mobil.', keywords: ['aki', 'accu', 'aki motor', 'aki mobil'], tips: 'Simpan posisi tegak agar cairan tidak tumpah.' },
+        { id: 'minyak-jelantah', group: 'khusus', groupLabel: 'Khusus', name: 'MINYAK JELANTAH', emoji: '🛢️', defaultPrice: 5500, desc: 'Minyak goreng bekas pakai.', keywords: ['minyak jelantah', 'minyak bekas', 'minyak goreng bekas'], tips: 'Saring remahan dan simpan di botol tertutup rapat.' },
+      ];
+
+      const QUICK_CHIPS = ['Botol Aqua', 'Bungkus Mie', 'Ember', 'Botol Shampo', 'Kotak Kue', 'Kaleng Minuman', 'Minyak Jelantah'];
+
+      const BEDA_TIPIS_DATA = [
+        {
+          note: 'Paling sering bikin warga terkecoh karena namanya!',
+          items: [
+            { id: 'kerasan', emoji: '🪣', title: 'KERASAN', desc: 'Ember plastik rumah tangga (mandi/cucian), pot tanaman, hanger, toples kue, paralon, kemasan Yakult, hingga elektronik rusak.', style: 'bg-sawo-50 border-emerald-200 text-sawo-800' },
+            { id: 'ember', emoji: '🍨', title: 'EMBER', desc: 'Bukan ember cucian! Kategori ini khusus cup es krim bergambar/berlabel dan gelas plastik bergambar/berlabel.', style: 'bg-lime-50 border-lime-300 text-lime-950' },
+          ],
+        },
+        {
+          note: 'Cek apakah gelas plastiknya polos bening atau ada gambar/label.',
+          items: [
+            { id: 'gelas-plastik', emoji: '🥛', title: 'GELAS PLASTIK', desc: 'Gelas minuman plastik yang BENING POLOS tanpa gambar/sablon/label.', style: 'bg-sawo-50 border-emerald-200 text-sawo-800' },
+            { id: 'ember', emoji: '🍨', title: 'EMBER', desc: 'Cup es krim atau gelas plastik yang BERGAMBAR, bersablon, atau berlabel tempel.', style: 'bg-lime-50 border-lime-300 text-lime-950' },
+          ],
+        },
+        {
+          note: 'Cukup intip bagian dalam bungkus plastiknya!',
+          items: [
+            { id: 'kerajinan', emoji: '🍜', title: 'KERAJINAN', desc: 'Bungkus mie instan, tepung, bumbu yang bagian dalamnya TIDAK mengkilat.', style: 'bg-sawo-50 border-emerald-200 text-sawo-800' },
+            { id: 'meling', emoji: '✨', title: 'MELING', desc: 'Bungkus kue/snack, deterjen, atau kopi sachet yang bagian dalamnya MENGKILAT (aluminium / multilayer).', style: 'bg-lime-50 border-lime-300 text-lime-950' },
+          ],
+        },
+        {
+          note: 'Perhatikan warna dan ada tidaknya cap/label.',
+          items: [
+            { id: 'pe', emoji: '🛍️', title: 'PE', desc: 'Plastik bening POLOS TANPA cap/label, seperti bungkus sayur, lauk, bumbu, baju, atau laundry.', style: 'bg-sawo-50 border-emerald-200 text-sawo-800' },
+            { id: 'hd', emoji: '🛒', title: 'HD', desc: 'Kantong kresek segala warna, bungkus gula/beras, serta plastik bening yang ADA cap/labelnya.', style: 'bg-lime-50 border-lime-300 text-lime-950' },
+          ],
+        },
+        {
+          note: 'Tes dengan tangan: keras atau bisa diremukkan?',
+          items: [
+            { id: 'kaleng', emoji: '🥫', title: 'KALENG', desc: 'Kaleng tebal/keras: bekas biskuit, sarden, kornet, obat nyamuk, kaleng susu, dan cat.', style: 'bg-sawo-50 border-emerald-200 text-sawo-800' },
+            { id: 'sari', emoji: '🥤', title: 'SARI', desc: 'Kaleng tipis yang BISA diremukkan: kaleng minuman, larutan penyegar, dan tutup botol sirup/obat.', style: 'bg-lime-50 border-lime-300 text-lime-950' },
+          ],
+        },
+        {
+          note: '3 jenis kertas yang sering tercampur saat membereskan rumah:',
+          items: [
+            { id: 'kertas-arsip', emoji: '📄', title: 'KERTAS ARSIP', desc: 'HVS putih, fotokopi, skripsi, dan isi buku tulis TANPA cover.', style: 'bg-sawo-50 border-emerald-200 text-sawo-800' },
+            { id: 'kertas-duplek', emoji: '🍰', title: 'KERTAS DUPLEK', desc: 'Kotak kue/nasi, cover buku tulis, susu/teh kotak, gelas kertas, bungkus pasta gigi.', style: 'bg-lime-50 border-lime-300 text-lime-950' },
+            { id: 'kertas-buram', emoji: '🧾', title: 'KERTAS BURAM', desc: 'Kertas berwarna/coklat, potongan kertas, nota, kwitansi, potongan koran.', style: 'bg-amber-50 border-amber-200 text-amber-950' },
+          ],
+        },
+      ];
+
+      // =========================================================================
+      // 2. UTILITAS TANGGAL, FORMAT RUPIAH & PENYIMPANAN LOCALSTORAGE
+      // =========================================================================
+      const STORAGE_KEY = 'sawo_kecik_rw63_app_v3';
+
+      function getNextSaturdayISO(refDate = new Date()) {
+        const d = new Date(refDate.getFullYear(), refDate.getMonth(), refDate.getDate());
+        const day = d.getDay(); // 0=Min ... 5=Jum, 6=Sab
+        const diff = (6 - day + 7) % 7;
+        d.setDate(d.getDate() + diff);
+        return formatDateISO(d);
+      }
+
+      function formatDateISO(d) {
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      function formatDateIndo(isoStr) {
+        if (!isoStr) return '-';
+        const [y, m, d] = isoStr.split('-').map(Number);
+        const dateObj = new Date(y, m - 1, d);
+        return dateObj.toLocaleDateString('id-ID', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+        });
+      }
+
+      function formatRupiah(num) {
+        return 'Rp ' + Math.round(num || 0).toLocaleString('id-ID');
+      }
+
+      function calculateRecommendedTime(queueNum) {
+        // No. 1 = 09:00, No. 2 = 09:05, ..., No. 20 = 10:35
+        const totalMinutes = 9 * 60 + (queueNum - 1) * 5;
+        const hh = String(Math.floor(totalMinutes / 60)).padStart(2, '0');
+        const mm = String(totalMinutes % 60).padStart(2, '0');
+        return `${hh}:${mm} WIB`;
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function highlightText(text, query) {
+        const safeText = escapeHtml(text);
+        if (!query || query.trim().length < 2) return safeText;
+        const cleanQuery = query.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const regex = new RegExp(`(${cleanQuery})`, 'gi');
+        return safeText.replace(regex, '<mark class="search-highlight">$1</mark>');
+      }
+
+      function createSeedData() {
+        const nextSat = getNextSaturdayISO();
+        const todayIso = formatDateISO(new Date());
+        const currentMonth = todayIso.slice(0, 7);
+
+        const prices = {};
+        MASTER_CATEGORIES.forEach((c) => {
+          prices[c.id] = c.defaultPrice;
+        });
+
+        const nasabah = [
+          { id: 'N01', nama: 'Ibu Siti Aminah', alamat: 'Blok A-12 Candi Gebang Permai', rw: 'RW 63', wa: '628122711001', password: '123' },
+          { id: 'N02', nama: 'Bapak Bambang Sutrisno', alamat: 'Blok B-04 Candi Gebang Permai', rw: 'RW 63', wa: '628122711002', password: '123' },
+          { id: 'N03', nama: 'Ibu Sri Wahyuni', alamat: 'Blok C-09 Candi Gebang Permai', rw: 'RW 63', wa: '628122711003', password: '123' },
+          { id: 'N04', nama: 'Bapak Hendro Wibowo', alamat: 'Blok D-15 Candi Gebang Permai', rw: 'RW 63', wa: '628122711004', password: '123' },
+          { id: 'N05', nama: 'Ibu Rina Kusumawardani', alamat: 'Blok E-02 Candi Gebang Permai', rw: 'RW 63', wa: '628122711005', password: '123' },
+          { id: 'N06', nama: 'Ibu Endang Lestari', alamat: 'Blok F-08 Candi Gebang Permai', rw: 'RW 63', wa: '628122711006', password: '123' },
+        ];
+
+        const pendaftaran = [
+          {
+            id: 'REG-1',
+            sessionDate: nextSat,
+            queueNumber: 1,
+            nasabahId: 'N01',
+            nama: 'Ibu Siti Aminah',
+            alamat: 'Blok A-12 Candi Gebang Permai',
+            rw: 'RW 63',
+            wa: '628122711001',
+            perkiraan: 'Bodong 1 kantong & kardus lipat',
+            recommendedTime: calculateRecommendedTime(1),
+            status: 'Belum Hadir',
+            checkinTime: '',
+            signatureDataUrl: '',
+          },
+          {
+            id: 'REG-2',
+            sessionDate: nextSat,
+            queueNumber: 2,
+            nasabahId: 'N02',
+            nama: 'Bapak Bambang Sutrisno',
+            alamat: 'Blok B-04 Candi Gebang Permai',
+            rw: 'RW 63',
+            wa: '628122711002',
+            perkiraan: 'Kertas arsip & botol jelantah',
+            recommendedTime: calculateRecommendedTime(2),
+            status: 'Belum Hadir',
+            checkinTime: '',
+            signatureDataUrl: '',
+          },
+        ];
+
+        const transaksi = [
+          {
+            id: 'TRX-101',
+            tanggal: `${currentMonth}-01`,
+            nasabahId: 'N01',
+            nama: 'Ibu Siti Aminah',
+            rw: 'RW 63',
+            items: [
+              { catId: 'bodong', catName: 'BODONG', gram: 2500, hargaKg: 3500, nilaiKotor: 8750 },
+              { catId: 'kardus', catName: 'KARDUS', gram: 4000, hargaKg: 1800, nilaiKotor: 7200 },
+              { catId: 'minyak-jelantah', catName: 'MINYAK JELANTAH', gram: 1800, hargaKg: 5500, nilaiKotor: 9900 },
+            ],
+            totalGram: 8300,
+            nilaiKotor: 25850,
+            persenNasabah: 80,
+            bagianNasabah: 20680,
+            bagianKas: 5170,
+          },
+          {
+            id: 'TRX-102',
+            tanggal: `${currentMonth}-01`,
+            nasabahId: 'N02',
+            nama: 'Bapak Bambang Sutrisno',
+            rw: 'RW 63',
+            items: [
+              { catId: 'kertas-arsip', catName: 'KERTAS ARSIP', gram: 3200, hargaKg: 2500, nilaiKotor: 8000 },
+              { catId: 'sari', catName: 'SARI', gram: 1200, hargaKg: 11000, nilaiKotor: 13200 },
+            ],
+            totalGram: 4400,
+            nilaiKotor: 21200,
+            persenNasabah: 80,
+            bagianNasabah: 16960,
+            bagianKas: 4240,
+          },
+          {
+            id: 'TRX-103',
+            tanggal: todayIso,
+            nasabahId: 'N03',
+            nama: 'Ibu Sri Wahyuni',
+            rw: 'RW 63',
+            items: [
+              { catId: 'putihan', catName: 'PUTIHAN', gram: 1500, hargaKg: 2800, nilaiKotor: 4200 },
+              { catId: 'kerasan', catName: 'KERASAN', gram: 3000, hargaKg: 2200, nilaiKotor: 6600 },
+            ],
+            totalGram: 4500,
+            nilaiKotor: 10800,
+            persenNasabah: 80,
+            bagianNasabah: 8640,
+            bagianKas: 2160,
+          },
+        ];
+
+        const woroWoro = [
+          {
+            id: 'WORO-1',
+            tanggal: todayIso,
+            kategori: 'Jadwal',
+            judul: 'Pendaftaran Setor Sabtu Dibuka Setiap Jumat (Kuota 20 Nasabah)',
+            isi: 'Assalamualaikum warga RW 63 Perum Candi Gebang Permai. Mulai minggu ini pendaftaran setor sampah dibuka otomatis setiap hari Jumat (H-1) dengan kuota 20 nasabah agar pelayanan hari Sabtu pukul 09.00 WIB tertib tanpa antre panjang.',
+          },
+          {
+            id: 'WORO-2',
+            tanggal: todayIso,
+            kategori: 'Harga & Ketentuan',
+            judul: 'Pisahkan Tutup Botol & Pastikan Sampah Dalam Kondisi Kering',
+            isi: 'Mohon bantuan Bapak/Ibu untuk melepas tutup botol plastik (masuk kategori Tutup Botol) dan menyaring minyak jelantah ke dalam botol tertutup rapat sebelum disetor.',
+          },
+        ];
+
+        return {
+          fontScale: 100,
+          simulasiJumat: true, // Default aktif agar langsung bisa diuji coba kapan saja
+          persenNasabah: 80,
+          gsWebAppUrl: '',
+          prices,
+          nasabah,
+          pendaftaran,
+          transaksi,
+          woroWoro,
+        };
+      }
+
+      function loadAppData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            const seed = createSeedData();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+            return seed;
+          }
+          const parsed = JSON.parse(raw);
+          const seed = createSeedData();
+          return { ...seed, ...parsed };
+        } catch (e) {
+          return createSeedData();
+        }
+      }
+
+      function saveAppData() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+        } catch (e) {
+          // Abaikan jika storage penuh
+        }
+      }
+
+      let db = loadAppData();
+
+      // Runtime UI state
+      const uiState = {
+        mode: 'warga', // 'warga' | 'admin'
+        wargaTab: 'daftar', // 'daftar' | 'katalog' | 'saldo'
+        katalogSub: '29', // '29' | 'beda'
+        searchQuery: '',
+        activeGroup: 'all',
+        loggedInNasabahId: null,
+        isAdminLoggedIn: false,
+        adminTab: 'presensi', // 'presensi' | 'timbang' | 'nasabah' | 'woro' | 'laporan'
+        masterSub: 'nasabah', // 'nasabah' | 'harga' | 'gsheet'
+        activeSignatureRegId: null,
+        timbangCart: [], // [{ uid, catId, catName, gram, hargaKg, nilaiKotor }]
+      };
+
+      let toastTimer = null;
+      function showToast(msg, icon = '✅') {
+        const el = document.getElementById('toast');
+        document.getElementById('toastIcon').textContent = icon;
+        document.getElementById('toastMessage').textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+      }
+
+      // =========================================================================
+      // 3. PENGATUR UKURAN HURUF (A- / A+)
+      // =========================================================================
+      function applyFontScale(scale, notify = false) {
+        const clamped = Math.min(130, Math.max(90, scale));
+        db.fontScale = clamped;
+        document.documentElement.style.fontSize = 16 * (clamped / 100) + 'px';
+        saveAppData();
+        if (notify) showToast(`Ukuran tulisan: ${clamped}%`, '🔠');
+      }
+
+      document.getElementById('btnFontInc').addEventListener('click', () => applyFontScale(db.fontScale + 10, true));
+      document.getElementById('btnFontDec').addEventListener('click', () => applyFontScale(db.fontScale - 10, true));
+
+      // =========================================================================
+      // 4. SWITCH MODE WARGA VS MODE ADMIN
+      // =========================================================================
+      function setAppMode(mode) {
+        uiState.mode = mode;
+        const isWarga = mode === 'warga';
+
+        document.getElementById('wargaWorkspace').classList.toggle('hidden', !isWarga);
+        document.getElementById('wargaBottomNav').classList.toggle('hidden', !isWarga);
+        document.getElementById('adminWorkspace').classList.toggle('hidden', isWarga);
+
+        const btnWarga = document.getElementById('btnModeWarga');
+        const btnAdmin = document.getElementById('btnModeAdmin');
+        if (isWarga) {
+          btnWarga.className = 'px-2.5 py-1.5 rounded-lg bg-white text-sawo-800 shadow-xs transition';
+          btnAdmin.className = 'px-2.5 py-1.5 rounded-lg text-emerald-100 hover:text-white transition';
+          refreshAllWargaViews();
+        } else {
+          btnAdmin.className = 'px-2.5 py-1.5 rounded-lg bg-amber-400 text-amber-950 shadow-xs transition';
+          btnWarga.className = 'px-2.5 py-1.5 rounded-lg text-emerald-100 hover:text-white transition';
+          refreshAdminViews();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.getElementById('btnModeWarga').addEventListener('click', () => setAppMode('warga'));
+      document.getElementById('btnModeAdmin').addEventListener('click', () => setAppMode('admin'));
+
+      // Navigasi Bottom Tab Warga
+      function switchWargaTab(tab) {
+        uiState.wargaTab = tab;
+        document.querySelectorAll('.warga-panel').forEach((p) => p.classList.add('hidden'));
+        document.getElementById(`warga-tab-${tab}`).classList.remove('hidden');
+
+        document.querySelectorAll('.warga-nav-btn').forEach((btn) => {
+          const active = btn.dataset.wargaTab === tab;
+          btn.classList.toggle('text-sawo-700', active);
+          btn.classList.toggle('bg-sawo-50', active);
+          btn.classList.toggle('font-extrabold', active);
+          btn.classList.toggle('text-slate-500', !active);
+          btn.classList.toggle('font-semibold', !active);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('.warga-nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchWargaTab(btn.dataset.wargaTab));
+      });
+
+      // =========================================================================
+      // 5. FITUR 4: RUANG WORO-WORO PENGURUS
+      // =========================================================================
+      function renderWoroWoro() {
+        const list = db.woroWoro || [];
+        document.getElementById('woroBadgeCount').textContent = list.length;
+        const ticker = document.getElementById('latestWoroTicker');
+        ticker.textContent = list.length > 0 ? list[0].judul : 'Belum ada pengumuman terbaru dari pengurus.';
+
+        const modalList = document.getElementById('woroModalList');
+        if (list.length === 0) {
+          modalList.innerHTML = `<p class="text-center text-sm text-slate-500 py-6">Belum ada woro-woro dari pengurus.</p>`;
+        } else {
+          modalList.innerHTML = list
+            .map(
+              (w) => `
+              <article class="rounded-2xl p-4 bg-amber-50/70 border border-amber-200 space-y-1.5">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span class="font-extrabold px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950">${escapeHtml(w.kategori)}</span>
+                  <span class="text-slate-500 font-semibold">${escapeHtml(formatDateIndo(w.tanggal))}</span>
+                </div>
+                <h4 class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(w.judul)}</h4>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(w.isi)}</p>
+              </article>
+            `
+            )
+            .join('');
+        }
+      }
+
+      function openWoroModal() {
+        renderWoroWoro();
+        const modal = document.getElementById('woroModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeWoroModal() {
+        const modal = document.getElementById('woroModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      document.getElementById('btnOpenWoro').addEventListener('click', openWoroModal);
+      document.getElementById('btnBannerWoro').addEventListener('click', openWoroModal);
+      document.getElementById('btnBannerWoroDetail').addEventListener('click', openWoroModal);
+      document.getElementById('btnCloseWoroModal').addEventListener('click', closeWoroModal);
+      document.getElementById('woroModal').addEventListener('click', (e) => {
+        if (e.target.id === 'woroModal') closeWoroModal();
+      });
+
+      // =========================================================================
+      // 6. FITUR 1: PENDAFTARAN SETOR (H-1 JUMAT, KUOTA 20, AUTO-JAM & WA)
+      // =========================================================================
+      function isRegistrationWindowOpen() {
+        const now = new Date();
+        const day = now.getDay(); // 5 = Jumat, 6 = Sabtu
+        const isRealWindow = day === 5 || day === 6;
+        return Boolean(db.simulasiJumat || isRealWindow);
+      }
+
+      function renderRegistrationSection() {
+        const nextSat = getNextSaturdayISO();
+        const sessionRegs = db.pendaftaran
+          .filter((r) => r.sessionDate === nextSat)
+          .sort((a, b) => a.queueNumber - b.queueNumber);
+
+        const count = sessionRegs.length;
+        const maxQuota = 20;
+        const remaining = Math.max(0, maxQuota - count);
+        const isOpen = isRegistrationWindowOpen();
+        const canRegister = isOpen && count < maxQuota;
+
+        document.getElementById('toggleSimulasiJumat').checked = Boolean(db.simulasiJumat);
+        document.getElementById('nextSaturdayLabel').textContent = `Sesi: ${formatDateIndo(nextSat)}`;
+        document.getElementById('quotaText').textContent = `${count} / ${maxQuota} Nasabah (Sisa ${remaining})`;
+        document.getElementById('quotaProgressBar').style.width = `${Math.min(100, (count / maxQuota) * 100)}%`;
+
+        const windowBadge = document.getElementById('regWindowBadge');
+        if (count >= maxQuota) {
+          windowBadge.textContent = '🔴 Kuota Penuh (20/20 Nasabah)';
+          windowBadge.className = 'inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full bg-rose-100 text-rose-800';
+        } else if (isOpen) {
+          windowBadge.textContent = '🟢 Pendaftaran Dibuka';
+          windowBadge.className = 'inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-sawo-800';
+        } else {
+          windowBadge.textContent = '🔒 Belum Dibuka (Buka Hari Jumat)';
+          windowBadge.className = 'inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-900';
+        }
+
+        // Kontrol form aktif/terkunci
+        const closedAlert = document.getElementById('regClosedAlert');
+        const selectEl = document.getElementById('regNasabahSelect');
+        const submitBtn = document.getElementById('btnSubmitDaftar');
+
+        if (!canRegister) {
+          closedAlert.classList.remove('hidden');
+          if (count >= maxQuota) {
+            document.getElementById('regClosedTitle').textContent = 'Kuota Pendaftaran Sesi Sabtu Ini Sudah Penuh (20 Nasabah)';
+            document.getElementById('regClosedDesc').textContent = 'Silakan mendaftar kembali pada hari Jumat minggu depan untuk sesi Sabtu berikutnya.';
+          } else {
+            document.getElementById('regClosedTitle').textContent = 'Pendaftaran Setor Belum Dibuka';
+            document.getElementById('regClosedDesc').textContent = 'Pendaftaran otomatis terbuka H-1 (hari Jumat mulai pukul 00.00 WIB). Centang "Mode Simulasi Hari Jumat" di atas untuk mencoba pendaftaran sekarang.';
+          }
+          selectEl.disabled = true;
+          submitBtn.disabled = true;
+        } else {
+          closedAlert.classList.add('hidden');
+          selectEl.disabled = false;
+          submitBtn.disabled = false;
+        }
+
+        // Isi dropdown nama nasabah dari Bank Data
+        const currentSelected = selectEl.value;
+        selectEl.innerHTML =
+          `<option value="">-- Pilih Nama Nasabah (${db.nasabah.length} Terdaftar) --</option>` +
+          db.nasabah
+            .map((n) => `<option value="${n.id}">${escapeHtml(n.nama)} — ${escapeHtml(n.alamat)}</option>`)
+            .join('');
+        if (currentSelected) selectEl.value = currentSelected;
+
+        // Render daftar antrean warga
+        document.getElementById('antreanCountBadge').textContent = `${count} / 20 Pendaftar`;
+        const listEl = document.getElementById('wargaAntreanList');
+        if (sessionRegs.length === 0) {
+          listEl.innerHTML = `<p class="text-xs sm:text-sm text-slate-500 py-4 text-center">Belum ada pendaftar untuk sesi Sabtu ini. Jadilah pendaftar pertama!</p>`;
+        } else {
+          listEl.innerHTML = sessionRegs
+            .map(
+              (r) => `
+              <div class="py-3 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-9 h-9 rounded-xl bg-sawo-100 text-sawo-800 font-black text-sm flex items-center justify-center shrink-0">
+                    ${String(r.queueNumber).padStart(2, '0')}
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-sm font-extrabold text-slate-800 truncate">${escapeHtml(r.nama)}</p>
+                    <p class="text-xs text-slate-500 truncate">${escapeHtml(r.alamat)} • ${escapeHtml(r.rw)}</p>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="inline-block text-xs font-extrabold text-sawo-700 bg-sawo-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
+                    ⏰ ${escapeHtml(r.recommendedTime)}
+                  </span>
+                  <span class="block text-[10px] font-bold mt-0.5 ${r.status === 'Hadir' ? 'text-emerald-600' : 'text-slate-400'}">
+                    ${r.status === 'Hadir' ? '✅ Sudah Hadir' : 'Terdaftar'}
+                  </span>
+                </div>
+              </div>
+            `
+            )
+            .join('');
+        }
+      }
+
+      document.getElementById('toggleSimulasiJumat').addEventListener('change', (e) => {
+        db.simulasiJumat = e.target.checked;
+        saveAppData();
+        renderRegistrationSection();
+        showToast(db.simulasiJumat ? 'Simulasi Hari Jumat aktif: Pendaftaran dibuka!' : 'Simulasi dimatikan (mengikuti hari nyata)', '📅');
+      });
+
+      document.getElementById('regNasabahSelect').addEventListener('change', (e) => {
+        const n = db.nasabah.find((item) => item.id === e.target.value);
+        document.getElementById('regAlamatInput').value = n ? n.alamat : '';
+        document.getElementById('regRwInput').value = n ? n.rw : '';
+        document.getElementById('regWaInput').value = n ? n.wa : '';
+      });
+
+      document.getElementById('formPendaftaranSetor').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!isRegistrationWindowOpen()) {
+          showToast('Pendaftaran belum dibuka!', '⚠️');
+          return;
+        }
+        const nasabahId = document.getElementById('regNasabahSelect').value;
+        const nasabah = db.nasabah.find((n) => n.id === nasabahId);
+        if (!nasabah) {
+          showToast('Silakan pilih nama nasabah terlebih dahulu.', '⚠️');
+          return;
+        }
+
+        const nextSat = getNextSaturdayISO();
+        const sessionRegs = db.pendaftaran.filter((r) => r.sessionDate === nextSat);
+
+        if (sessionRegs.length >= 20) {
+          showToast('Maaf, kuota 20 nasabah sudah penuh!', '🔴');
+          renderRegistrationSection();
+          return;
+        }
+
+        // Cek apakah nasabah sudah terdaftar di sesi Sabtu ini
+        const existing = sessionRegs.find((r) => r.nasabahId === nasabah.id);
+        if (existing) {
+          showTicketCard(existing, false);
+          showToast(`${nasabah.nama} sudah terdaftar di No. Urut ${String(existing.queueNumber).padStart(2, '0')}!`, 'ℹ️');
+          return;
+        }
+
+        const queueNumber = sessionRegs.length + 1;
+        const recommendedTime = calculateRecommendedTime(queueNumber);
+        const perkiraan = document.getElementById('regPerkiraanInput').value.trim();
+
+        const newReg = {
+          id: 'REG-' + Date.now(),
+          sessionDate: nextSat,
+          queueNumber,
+          nasabahId: nasabah.id,
+          nama: nasabah.nama,
+          alamat: nasabah.alamat,
+          rw: nasabah.rw,
+          wa: nasabah.wa,
+          perkiraan,
+          recommendedTime,
+          status: 'Belum Hadir',
+          checkinTime: '',
+          signatureDataUrl: '',
+        };
+
+        db.pendaftaran.push(newReg);
+        saveAppData();
+        syncIfConfigured();
+
+        document.getElementById('regPerkiraanInput').value = '';
+        renderRegistrationSection();
+        showTicketCard(newReg, true);
+      });
+
+      function buildWhatsAppTicketMessage(reg) {
+        const qStr = String(reg.queueNumber).padStart(2, '0');
+        return (
+          `*BUKTI PENDAFTARAN SETOR BANK SAMPAH "SAWO KECIK" RW 63*\n` +
+          `----------------------------------------\n` +
+          `No. Urut Antrean : *${qStr}*\n` +
+          `Nama Nasabah : *${reg.nama}*\n` +
+          `Alamat / RW : ${reg.alamat} (${reg.rw})\n` +
+          `Hari / Tanggal : *${formatDateIndo(reg.sessionDate)}*\n` +
+          `Rekomendasi Hadir : *${reg.recommendedTime}*\n` +
+          (reg.perkiraan ? `Perkiraan Setor : ${reg.perkiraan}\n` : '') +
+          `----------------------------------------\n` +
+          `Mohon hadir sesuai jam rekomendasi agar penimbangan tertib. Terima kasih!`
+        );
+      }
+
+      function showTicketCard(reg, autoOpenWa = false) {
+        const card = document.getElementById('regTicketCard');
+        card.classList.remove('hidden');
+        document.getElementById('ticketNasabahName').textContent = reg.nama;
+        document.getElementById('ticketNasabahAddr').textContent = `${reg.alamat} • ${reg.rw} • WA: ${reg.wa}`;
+        document.getElementById('ticketQueueNumber').textContent = String(reg.queueNumber).padStart(2, '0');
+        document.getElementById('ticketSessionDate').textContent = formatDateIndo(reg.sessionDate);
+        document.getElementById('ticketRecommendedTime').textContent = reg.recommendedTime;
+
+        const waMsg = buildWhatsAppTicketMessage(reg);
+        const cleanWa = String(reg.wa).replace(/\D/g, '');
+        const waUrl = `https://wa.me/${cleanWa}?text=${encodeURIComponent(waMsg)}`;
+
+        const btnWa = document.getElementById('btnSendTicketWA');
+        btnWa.href = waUrl;
+
+        document.getElementById('btnCopyTicketWA').onclick = () => {
+          copyToClipboard(waMsg, 'Teks bukti pendaftaran disalin!');
+        };
+
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast(`Terdaftar! No. Urut ${String(reg.queueNumber).padStart(2, '0')} (${reg.recommendedTime})`, '🎫');
+
+        if (autoOpenWa && cleanWa) {
+          setTimeout(() => {
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+          }, 450);
+        }
+      }
+
+      // =========================================================================
+      // 7. FITUR 5: KATALOG IDENTIFIKASI 29 JENIS SAMPAH + BEDA TIPIS
+      // =========================================================================
+      document.getElementById('subBtnKatalog29').addEventListener('click', () => {
+        uiState.katalogSub = '29';
+        document.getElementById('subPanelKatalog29').classList.remove('hidden');
+        document.getElementById('subPanelBedaTipis').classList.add('hidden');
+        document.getElementById('subBtnKatalog29').className = 'py-2.5 px-3 rounded-xl bg-sawo-600 text-white font-extrabold text-xs sm:text-sm transition';
+        document.getElementById('subBtnBedaTipis').className = 'py-2.5 px-3 rounded-xl text-slate-600 hover:bg-sawo-50 font-bold text-xs sm:text-sm transition';
+      });
+
+      document.getElementById('subBtnBedaTipis').addEventListener('click', () => {
+        uiState.katalogSub = 'beda';
+        document.getElementById('subPanelKatalog29').classList.add('hidden');
+        document.getElementById('subPanelBedaTipis').classList.remove('hidden');
+        document.getElementById('subBtnBedaTipis').className = 'py-2.5 px-3 rounded-xl bg-sawo-600 text-white font-extrabold text-xs sm:text-sm transition';
+        document.getElementById('subBtnKatalog29').className = 'py-2.5 px-3 rounded-xl text-slate-600 hover:bg-sawo-50 font-bold text-xs sm:text-sm transition';
+      });
+
+      function renderQuickChips() {
+        const container = document.getElementById('quickChipsContainer');
+        container.innerHTML = QUICK_CHIPS.map(
+          (chip) => `
+          <button type="button" data-chip="${escapeHtml(chip)}" class="quick-chip shrink-0 px-3 py-1 rounded-full bg-sawo-50 border border-emerald-200 text-xs font-bold text-sawo-800 hover:bg-sawo-100 transition">
+            ${escapeHtml(chip)}
+          </button>
+        `
+        ).join('');
+
+        container.querySelectorAll('.quick-chip').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            uiState.searchQuery = btn.dataset.chip;
+            uiState.activeGroup = 'all';
+            document.getElementById('searchInput').value = uiState.searchQuery;
+            document.getElementById('btnClearSearch').classList.remove('hidden');
+            renderGroupFilters();
+            renderCategoryGrid();
+          });
+        });
+      }
+
+      function renderGroupFilters() {
+        const container = document.getElementById('groupFilterContainer');
+        container.innerHTML = GROUPS.map((g) => {
+          const active = uiState.activeGroup === g.id;
+          return `
+            <button type="button" data-group="${g.id}" class="group-pill shrink-0 px-3 py-2 rounded-2xl text-xs font-bold flex items-center gap-1.5 transition ${
+              active ? 'bg-sawo-600 text-white shadow-xs' : 'bg-white text-slate-700 border border-emerald-100 hover:bg-sawo-50'
+            }">
+              <span>${g.icon}</span>
+              <span>${g.name}</span>
+              <span class="px-1.5 py-0.2 rounded-full text-[10px] ${active ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'}">${g.count}</span>
+            </button>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.group-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            uiState.activeGroup = btn.dataset.group;
+            renderGroupFilters();
+            renderCategoryGrid();
+          });
+        });
+      }
+
+      function renderCategoryGrid() {
+        const q = uiState.searchQuery.trim();
+        const qLow = q.toLowerCase();
+        const filtered = MASTER_CATEGORIES.filter((cat) => {
+          const matchGroup = uiState.activeGroup === 'all' || cat.group === uiState.activeGroup;
+          if (!matchGroup) return false;
+          if (!qLow) return true;
+          return (
+            cat.name.toLowerCase().includes(qLow) ||
+            cat.desc.toLowerCase().includes(qLow) ||
+            cat.groupLabel.toLowerCase().includes(qLow) ||
+            cat.keywords.some((kw) => kw.toLowerCase().includes(qLow))
+          );
+        });
+
+        const grid = document.getElementById('categoryGrid');
+        const empty = document.getElementById('emptySearchState');
+        const countText = document.getElementById('resultCountText');
+        const btnReset = document.getElementById('btnResetFilter');
+
+        if (q || uiState.activeGroup !== 'all') {
+          countText.textContent = `Ditemukan ${filtered.length} kategori cocok`;
+          btnReset.classList.remove('hidden');
+        } else {
+          countText.textContent = `Menampilkan semua ${filtered.length} kategori`;
+          btnReset.classList.add('hidden');
+        }
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        grid.innerHTML = filtered
+          .map((cat) => {
+            const priceKg = db.prices[cat.id] ?? cat.defaultPrice;
+            return `
+            <article data-cat-id="${cat.id}" class="cat-card bg-white rounded-3xl p-4 shadow-card border border-emerald-100 hover:border-sawo-500 cursor-pointer transition flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2.5">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-11 h-11 rounded-2xl bg-sawo-50 border border-emerald-100 flex items-center justify-center text-2xl shrink-0">${cat.emoji}</div>
+                    <div class="min-w-0">
+                      <span class="inline-block text-[10px] font-bold text-sawo-700 bg-sawo-100 px-2 py-0.5 rounded-full mb-0.5">${escapeHtml(cat.groupLabel)}</span>
+                      <h3 class="text-sm sm:text-base font-extrabold text-slate-800 leading-snug">${highlightText(cat.name, q)}</h3>
+                    </div>
+                  </div>
+                  <span class="shrink-0 text-[11px] font-extrabold text-sawo-700 bg-emerald-50 px-2 py-1 rounded-lg">${formatRupiah(priceKg)}/kg</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2.5 line-clamp-2 leading-relaxed">${highlightText(cat.desc, q)}</p>
+              </div>
+              <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+                <span class="text-sawo-600 font-bold">Lihat detail & tips pilah →</span>
+              </div>
+            </article>
+          `;
+          })
+          .join('');
+
+        grid.querySelectorAll('.cat-card').forEach((card) => {
+          card.addEventListener('click', () => openCategoryModal(card.dataset.catId));
+        });
+      }
+
+      function renderBedaTipis() {
+        const container = document.getElementById('bedaTipisContainer');
+        container.innerHTML = BEDA_TIPIS_DATA.map(
+          (g, idx) => `
+          <div class="bg-white rounded-3xl p-4 shadow-card border border-emerald-100 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-sawo-700 bg-sawo-100 px-2.5 py-0.5 rounded-full">Perbandingan #${idx + 1}</span>
+              <span class="text-xs text-slate-500 font-medium">${escapeHtml(g.note)}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-${g.items.length} gap-2.5">
+              ${g.items
+                .map(
+                  (it) => `
+                  <button type="button" data-open-cat="${it.id}" class="text-left p-3.5 rounded-2xl border hover:border-sawo-500 transition ${it.style}">
+                    <div class="flex items-center gap-2 mb-1">
+                      <span class="text-xl">${it.emoji}</span>
+                      <h4 class="font-extrabold text-sm">${escapeHtml(it.title)}</h4>
+                    </div>
+                    <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(it.desc)}</p>
+                  </button>
+                `
+                )
+                .join('')}
+            </div>
+          </div>
+        `
+        ).join('');
+
+        container.querySelectorAll('[data-open-cat]').forEach((btn) => {
+          btn.addEventListener('click', () => openCategoryModal(btn.dataset.openCat));
+        });
+      }
+
+      function openCategoryModal(catId) {
+        const cat = MASTER_CATEGORIES.find((c) => c.id === catId);
+        if (!cat) return;
+        const priceKg = db.prices[cat.id] ?? cat.defaultPrice;
+        document.getElementById('modalEmoji').textContent = cat.emoji;
+        document.getElementById('modalGroupBadge').textContent = cat.groupLabel;
+        document.getElementById('modalTitle').textContent = cat.name;
+        document.getElementById('modalHargaKg').textContent = `${formatRupiah(priceKg)} / kg`;
+        document.getElementById('modalDesc').textContent = cat.desc;
+        document.getElementById('modalTips').textContent = cat.tips;
+        document.getElementById('modalTags').innerHTML = cat.keywords
+          .map((kw) => `<span class="px-2.5 py-1 rounded-xl bg-sawo-50 border border-emerald-100 text-xs font-semibold text-sawo-800">${escapeHtml(kw)}</span>`)
+          .join('');
+
+        const modal = document.getElementById('detailModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      document.getElementById('btnCloseModal').addEventListener('click', () => {
+        const modal = document.getElementById('detailModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+      document.getElementById('detailModal').addEventListener('click', (e) => {
+        if (e.target.id === 'detailModal') {
+          e.currentTarget.classList.add('hidden');
+          e.currentTarget.classList.remove('flex');
+        }
+      });
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        uiState.searchQuery = e.target.value;
+        document.getElementById('btnClearSearch').classList.toggle('hidden', !uiState.searchQuery.trim());
+        renderCategoryGrid();
+      });
+      document.getElementById('btnClearSearch').addEventListener('click', () => {
+        uiState.searchQuery = '';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('btnClearSearch').classList.add('hidden');
+        renderCategoryGrid();
+      });
+      const resetAllCat = () => {
+        uiState.searchQuery = '';
+        uiState.activeGroup = 'all';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('btnClearSearch').classList.add('hidden');
+        renderGroupFilters();
+        renderCategoryGrid();
+      };
+      document.getElementById('btnResetFilter').addEventListener('click', resetAllCat);
+      document.getElementById('btnEmptyReset').addEventListener('click', resetAllCat);
+
+      // =========================================================================
+      // 8. FITUR 6: CEK SALDO SAMPAH RUPIAH NASABAH (BERPASSWORD)
+      // =========================================================================
+      function renderSaldoSection() {
+        const select = document.getElementById('saldoNasabahSelect');
+        const prev = select.value;
+        select.innerHTML =
+          `<option value="">-- Pilih Nama Nasabah --</option>` +
+          db.nasabah.map((n) => `<option value="${n.id}">${escapeHtml(n.nama)} (${escapeHtml(n.alamat)})</option>`).join('');
+        if (prev) select.value = prev;
+
+        const loginBox = document.getElementById('saldoLoginBox');
+        const dashBox = document.getElementById('saldoDashboardBox');
+
+        if (!uiState.loggedInNasabahId) {
+          loginBox.classList.remove('hidden');
+          dashBox.classList.add('hidden');
+          return;
+        }
+
+        const nasabah = db.nasabah.find((n) => n.id === uiState.loggedInNasabahId);
+        if (!nasabah) {
+          uiState.loggedInNasabahId = null;
+          loginBox.classList.remove('hidden');
+          dashBox.classList.add('hidden');
+          return;
+        }
+
+        loginBox.classList.add('hidden');
+        dashBox.classList.remove('hidden');
+
+        const userTrx = db.transaksi
+          .filter((t) => t.nasabahId === nasabah.id)
+          .sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+
+        const totalSaldo = userTrx.reduce((sum, t) => sum + (t.bagianNasabah || 0), 0);
+        const totalGram = userTrx.reduce((sum, t) => sum + (t.totalGram || 0), 0);
+        const persenN = db.persenNasabah;
+        const persenK = 100 - persenN;
+
+        document.getElementById('saldoUserName').textContent = nasabah.nama;
+        document.getElementById('saldoUserMeta').textContent = `${nasabah.alamat} • ${nasabah.rw}`;
+        document.getElementById('saldoTotalRupiah').textContent = formatRupiah(totalSaldo);
+        document.getElementById('saldoShareInfo').textContent = `Dihitung berdasarkan persentase berlaku: ${persenN}% Bagian Nasabah • ${persenK}% Kas Kelompok`;
+        document.getElementById('saldoTotalBerat').textContent = `${totalGram.toLocaleString('id-ID')} g (${(totalGram / 1000).toFixed(2)} kg)`;
+        document.getElementById('saldoTotalTransaksi').textContent = `${userTrx.length} Kali`;
+
+        const historyEl = document.getElementById('saldoHistoryList');
+        if (userTrx.length === 0) {
+          historyEl.innerHTML = `<p class="text-xs sm:text-sm text-slate-500 text-center py-4">Belum ada riwayat setoran sampah untuk akun ini.</p>`;
+        } else {
+          historyEl.innerHTML = userTrx
+            .map(
+              (t) => `
+              <div class="p-3.5 rounded-2xl bg-sawo-50 border border-emerald-100 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-slate-700">📅 ${escapeHtml(formatDateIndo(t.tanggal))}</span>
+                  <span class="text-sm font-black text-sawo-700">+ ${formatRupiah(t.bagianNasabah)}</span>
+                </div>
+                <div class="text-xs text-slate-600 space-y-1">
+                  ${t.items
+                    .map(
+                      (it) =>
+                        `<div class="flex justify-between">
+                          <span>• ${escapeHtml(it.catName)} (${it.gram.toLocaleString('id-ID')} g)</span>
+                          <span class="font-semibold">${formatRupiah(it.nilaiKotor)}</span>
+                        </div>`
+                    )
+                    .join('')}
+                </div>
+                <div class="pt-1.5 border-t border-emerald-200/70 flex justify-between text-[11px] text-slate-500">
+                  <span>Nilai kotor: ${formatRupiah(t.nilaiKotor)}</span>
+                  <span>Bagian Anda (${t.persenNasabah}%): <b class="text-sawo-800">${formatRupiah(t.bagianNasabah)}</b></span>
+                </div>
+              </div>
+            `
+            )
+            .join('');
+        }
+      }
+
+      document.getElementById('btnFillDemoNasabah').addEventListener('click', () => {
+        if (db.nasabah.length > 0) {
+          document.getElementById('saldoNasabahSelect').value = db.nasabah[0].id;
+          document.getElementById('saldoPasswordInput').value = db.nasabah[0].password;
+          showToast(`Akun demo ${db.nasabah[0].nama} terisi! Klik "Buka Saldo Saya".`, '⚡');
+        }
+      });
+
+      document.getElementById('formLoginSaldo').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('saldoNasabahSelect').value;
+        const pass = document.getElementById('saldoPasswordInput').value;
+        const nasabah = db.nasabah.find((n) => n.id === id);
+
+        if (!nasabah) {
+          showToast('Pilih nama nasabah terlebih dahulu.', '⚠️');
+          return;
+        }
+        if (nasabah.password !== pass) {
+          showToast('Password salah! Silakan cek kembali password pribadi Anda.', '❌');
+          return;
+        }
+
+        uiState.loggedInNasabahId = nasabah.id;
+        document.getElementById('saldoPasswordInput').value = '';
+        renderSaldoSection();
+        showToast(`Selamat datang, ${nasabah.nama}!`, '💰');
+      });
+
+      document.getElementById('btnLogoutSaldo').addEventListener('click', () => {
+        uiState.loggedInNasabahId = null;
+        renderSaldoSection();
+        showToast('Anda keluar dari tampilan saldo.', '🔒');
+      });
+
+      // =========================================================================
+      // 9. PANEL ADMIN: LOGIN, NAVIGASI, PRESENSI CANVAS TTD, TIMBANGAN, CRUD, LAPORAN
+      // =========================================================================
+      document.getElementById('btnFillDemoAdmin').addEventListener('click', () => {
+        document.getElementById('adminPasswordInput').value = 'admin63';
+        showToast('Password admin demo terisi (admin63)', '⚡');
+      });
+
+      document.getElementById('formAdminLogin').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const pass = document.getElementById('adminPasswordInput').value.trim();
+        if (pass === 'admin63') {
+          uiState.isAdminLoggedIn = true;
+          document.getElementById('adminPasswordInput').value = '';
+          refreshAdminViews();
+          showToast('Login Pengurus Bank Sampah Sawo Kecik berhasil!', '🔐');
+        } else {
+          showToast('Password Admin salah! Gunakan "admin63" untuk demo.', '❌');
+        }
+      });
+
+      document.getElementById('btnAdminLogout').addEventListener('click', () => {
+        uiState.isAdminLoggedIn = false;
+        refreshAdminViews();
+        showToast('Keluar dari Mode Admin.', '🔒');
+      });
+
+      function switchAdminTab(tab) {
+        uiState.adminTab = tab;
+        document.querySelectorAll('.admin-panel').forEach((p) => p.classList.add('hidden'));
+        document.getElementById(`admin-tab-${tab}`).classList.remove('hidden');
+
+        document.querySelectorAll('.admin-nav-btn').forEach((btn) => {
+          const active = btn.dataset.adminTab === tab;
+          btn.className = active
+            ? 'admin-nav-btn py-2.5 px-2 rounded-xl bg-sawo-600 text-white font-extrabold text-xs text-center transition'
+            : 'admin-nav-btn py-2.5 px-2 rounded-xl bg-sawo-50 text-slate-700 hover:bg-sawo-100 font-bold text-xs text-center transition';
+        });
+
+        if (tab === 'presensi') renderAdminPresensi();
+        if (tab === 'timbang') renderAdminTimbang();
+        if (tab === 'nasabah') renderAdminMasterData();
+        if (tab === 'woro') renderAdminWoro();
+        if (tab === 'laporan') renderAdminLaporan();
+      }
+
+      document.querySelectorAll('.admin-nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchAdminTab(btn.dataset.adminTab));
+      });
+
+      function refreshAdminViews() {
+        const loginCard = document.getElementById('adminLoginCard');
+        const dashPanel = document.getElementById('adminDashboardPanel');
+
+        if (!uiState.isAdminLoggedIn) {
+          loginCard.classList.remove('hidden');
+          dashPanel.classList.add('hidden');
+          return;
+        }
+        loginCard.classList.add('hidden');
+        dashPanel.classList.remove('hidden');
+
+        document.getElementById('gsSyncIndicator').textContent = db.gsWebAppUrl
+          ? '🟢 Terhubung Google Sheet'
+          : '💾 Penyimpanan Lokal Aktif';
+
+        switchAdminTab(uiState.adminTab);
+      }
+
+      // --- FITUR 2: PRESENSI KEHADIRAN DENGAN CANVAS TANDA TANGAN SUPER RESPONSIF ---
+      function renderAdminPresensi() {
+        const nextSat = getNextSaturdayISO();
+        const regs = db.pendaftaran
+          .filter((r) => r.sessionDate === nextSat)
+          .sort((a, b) => a.queueNumber - b.queueNumber);
+
+        const hadirCount = regs.filter((r) => r.status === 'Hadir').length;
+        document.getElementById('adminPresensiSubtitle').textContent = `Sesi Setor: ${formatDateIndo(nextSat)} (Mulai 09.00 WIB)`;
+        document.getElementById('presensiStatsBadge').textContent = `Hadir: ${hadirCount} / ${regs.length} Pendaftar`;
+
+        const tbody = document.getElementById('adminPresensiTableBody');
+        if (regs.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-500">Belum ada nasabah yang mendaftar pada sesi Sabtu ini.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = regs
+          .map(
+            (r) => `
+            <tr class="hover:bg-sawo-50/40">
+              <td class="py-3 px-3 font-black text-sawo-800">${String(r.queueNumber).padStart(2, '0')}</td>
+              <td class="py-3 px-3">
+                <div class="font-extrabold text-slate-800">${escapeHtml(r.nama)}</div>
+                <div class="text-[11px] text-slate-500">${escapeHtml(r.alamat)} (${escapeHtml(r.rw)})</div>
+              </td>
+              <td class="py-3 px-3 font-bold text-slate-700">${escapeHtml(r.recommendedTime)}</td>
+              <td class="py-3 px-3">
+                ${
+                  r.status === 'Hadir'
+                    ? `<span class="inline-block px-2.5 py-1 rounded-full bg-emerald-100 text-sawo-800 font-extrabold text-[11px]">✅ Hadir (${escapeHtml(r.checkinTime)})</span>`
+                    : `<span class="inline-block px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-bold text-[11px]">Menunggu</span>`
+                }
+              </td>
+              <td class="py-3 px-3">
+                ${
+                  r.signatureDataUrl
+                    ? `<img src="${r.signatureDataUrl}" alt="TTD ${escapeHtml(r.nama)}" class="h-10 w-24 object-contain bg-white border border-slate-200 rounded-lg p-0.5" />`
+                    : `<span class="text-[11px] text-slate-400 italic">Belum TTD</span>`
+                }
+              </td>
+              <td class="py-3 px-3 text-right">
+                <button
+                  type="button"
+                  data-open-sig="${r.id}"
+                  class="px-3 py-2 rounded-xl ${r.status === 'Hadir' ? 'bg-slate-100 text-slate-700 hover:bg-slate-200' : 'bg-sawo-600 text-white hover:bg-sawo-700'} font-extrabold text-xs transition"
+                >
+                  ✍️ ${r.status === 'Hadir' ? 'Ulangi TTD' : 'Presensi & TTD'}
+                </button>
+              </td>
+            </tr>
+          `
+          )
+          .join('');
+
+        tbody.querySelectorAll('[data-open-sig]').forEach((btn) => {
+          btn.addEventListener('click', () => openSignatureModal(btn.dataset.openSig));
+        });
+      }
+
+      // Inisialisasi HTML5 Canvas Tanda Tangan High-DPI & Touch/Pointer
+      const sigCanvas = document.getElementById('signatureCanvas');
+      const sigCtx = sigCanvas.getContext('2d');
+      let isDrawingSig = false;
+      let hasSigStroke = false;
+
+      function resizeSignatureCanvas() {
+        const rect = sigCanvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        sigCanvas.width = Math.max(280, rect.width) * dpr;
+        sigCanvas.height = Math.max(180, rect.height) * dpr;
+        sigCtx.scale(dpr, dpr);
+        sigCtx.lineCap = 'round';
+        sigCtx.lineJoin = 'round';
+        sigCtx.lineWidth = 2.8;
+        sigCtx.strokeStyle = '#0F172A';
+        hasSigStroke = false;
+      }
+
+      function getCanvasCoords(e) {
+        const rect = sigCanvas.getBoundingClientRect();
+        return {
+          x: e.clientX - rect.left,
+          y: e.clientY - rect.top,
+        };
+      }
+
+      sigCanvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        sigCanvas.setPointerCapture(e.pointerId);
+        isDrawingSig = true;
+        hasSigStroke = true;
+        const { x, y } = getCanvasCoords(e);
+        sigCtx.beginPath();
+        sigCtx.moveTo(x, y);
+      });
+
+      sigCanvas.addEventListener('pointermove', (e) => {
+        if (!isDrawingSig) return;
+        e.preventDefault();
+        const { x, y } = getCanvasCoords(e);
+        sigCtx.lineTo(x, y);
+        sigCtx.stroke();
+      });
+
+      const endSigStroke = (e) => {
+        if (!isDrawingSig) return;
+        isDrawingSig = false;
+        try {
+          sigCanvas.releasePointerCapture(e.pointerId);
+        } catch (err) {}
+      };
+      sigCanvas.addEventListener('pointerup', endSigStroke);
+      sigCanvas.addEventListener('pointercancel', endSigStroke);
+
+      function openSignatureModal(regId) {
+        const reg = db.pendaftaran.find((r) => r.id === regId);
+        if (!reg) return;
+        uiState.activeSignatureRegId = regId;
+        document.getElementById('sigNasabahTitle').textContent = `No. ${String(reg.queueNumber).padStart(2, '0')} — ${reg.nama}`;
+        const modal = document.getElementById('signatureModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        requestAnimationFrame(() => resizeSignatureCanvas());
+      }
+
+      function closeSignatureModal() {
+        const modal = document.getElementById('signatureModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        uiState.activeSignatureRegId = null;
+      }
+
+      document.getElementById('btnCloseSigModal').addEventListener('click', closeSignatureModal);
+      document.getElementById('btnClearSignature').addEventListener('click', () => {
+        resizeSignatureCanvas();
+      });
+
+      document.getElementById('btnSaveSignature').addEventListener('click', () => {
+        if (!uiState.activeSignatureRegId) return;
+        if (!hasSigStroke) {
+          showToast('Silakan bubuhkan tanda tangan terlebih dahulu!', '⚠️');
+          return;
+        }
+        const reg = db.pendaftaran.find((r) => r.id === uiState.activeSignatureRegId);
+        if (reg) {
+          const now = new Date();
+          reg.status = 'Hadir';
+          reg.checkinTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} WIB`;
+          reg.signatureDataUrl = sigCanvas.toDataURL('image/png');
+          saveAppData();
+          syncIfConfigured();
+          renderAdminPresensi();
+          showToast(`Presensi & TTD ${reg.nama} berhasil disimpan!`, '✅');
+        }
+        closeSignatureModal();
+      });
+
+      // --- FITUR 3: PENCATATAN PENYETORAN TIMBANGAN (SATUAN GRAM) ---
+      function renderAdminTimbang() {
+        const persenN = db.persenNasabah;
+        const persenK = 100 - persenN;
+        document.getElementById('timbangShareBadge').textContent = `Bagi Hasil: ${persenN}% Nasabah / ${persenK}% Kas`;
+        document.getElementById('cartNasabahLabel').textContent = `Bagian Nasabah (${persenN}%)`;
+        document.getElementById('cartKasLabel').textContent = `Kas Kelompok (${persenK}%)`;
+
+        const dateInput = document.getElementById('timbangTanggalInput');
+        if (!dateInput.value) dateInput.value = formatDateISO(new Date());
+
+        // Prioritaskan nasabah yang sudah hadir hari ini di atas daftar
+        const nextSat = getNextSaturdayISO();
+        const hadirIds = new Set(
+          db.pendaftaran.filter((r) => r.sessionDate === nextSat && r.status === 'Hadir').map((r) => r.nasabahId)
+        );
+
+        const sortedNasabah = [...db.nasabah].sort((a, b) => {
+          const aH = hadirIds.has(a.id) ? 0 : 1;
+          const bH = hadirIds.has(b.id) ? 0 : 1;
+          return aH - bH || a.nama.localeCompare(b.nama);
+        });
+
+        const nasSelect = document.getElementById('timbangNasabahSelect');
+        const prevNas = nasSelect.value;
+        nasSelect.innerHTML =
+          `<option value="">-- Pilih Nasabah Penyetor --</option>` +
+          sortedNasabah
+            .map((n) => {
+              const badge = hadirIds.has(n.id) ? '✅ [HADIR] ' : '';
+              return `<option value="${n.id}">${badge}${escapeHtml(n.nama)} (${escapeHtml(n.alamat)})</option>`;
+            })
+            .join('');
+        if (prevNas) nasSelect.value = prevNas;
+
+        // Dropdown 29 jenis sampah
+        const catSelect = document.getElementById('timbangCategorySelect');
+        catSelect.innerHTML = MASTER_CATEGORIES.map((c) => {
+          const hKg = db.prices[c.id] ?? c.defaultPrice;
+          return `<option value="${c.id}">${c.emoji} ${escapeHtml(c.name)} — ${formatRupiah(hKg)}/kg</option>`;
+        }).join('');
+
+        renderTimbangCart();
+      }
+
+      function renderTimbangCart() {
+        const container = document.getElementById('timbangCartContainer');
+        const persenN = db.persenNasabah;
+
+        if (uiState.timbangCart.length === 0) {
+          container.innerHTML = `<p class="text-xs text-slate-500 text-center py-4 bg-slate-50 rounded-2xl border border-dashed border-slate-200">Belum ada item sampah ditambahkan ke timbangan.</p>`;
+        } else {
+          container.innerHTML = uiState.timbangCart
+            .map(
+              (item) => `
+              <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-white border border-emerald-200 text-xs sm:text-sm">
+                <div>
+                  <span class="font-extrabold text-slate-800">${escapeHtml(item.catName)}</span>
+                  <span class="block text-xs text-slate-500">
+                    Berat: <b>${item.gram.toLocaleString('id-ID')} gram</b> (${(item.gram / 1000).toFixed(3)} kg) × ${formatRupiah(item.hargaKg)}/kg
+                  </span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="font-extrabold text-sawo-700">${formatRupiah(item.nilaiKotor)}</span>
+                  <button type="button" data-del-cart="${item.uid}" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 font-bold hover:bg-rose-100">✕</button>
+                </div>
+              </div>
+            `
+            )
+            .join('');
+
+          container.querySelectorAll('[data-del-cart]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              uiState.timbangCart = uiState.timbangCart.filter((i) => i.uid !== btn.dataset.delCart);
+              renderTimbangCart();
+            });
+          });
+        }
+
+        const totalGram = uiState.timbangCart.reduce((s, i) => s + i.gram, 0);
+        const totalKotor = uiState.timbangCart.reduce((s, i) => s + i.nilaiKotor, 0);
+        const bagianNasabah = Math.round((totalKotor * persenN) / 100);
+        const bagianKas = totalKotor - bagianNasabah;
+
+        document.getElementById('cartTotalBerat').textContent = `${totalGram.toLocaleString('id-ID')} g (${(totalGram / 1000).toFixed(2)} kg)`;
+        document.getElementById('cartTotalKotor').textContent = formatRupiah(totalKotor);
+        document.getElementById('cartTotalNasabah').textContent = formatRupiah(bagianNasabah);
+        document.getElementById('cartTotalKas').textContent = formatRupiah(bagianKas);
+      }
+
+      document.getElementById('btnAddTimbangItem').addEventListener('click', () => {
+        const catId = document.getElementById('timbangCategorySelect').value;
+        const gramVal = Number(document.getElementById('timbangGramInput').value);
+        const cat = MASTER_CATEGORIES.find((c) => c.id === catId);
+
+        if (!cat || !gramVal || gramVal <= 0) {
+          showToast('Masukkan berat sampah dalam gram (lebih dari 0)!', '⚠️');
+          return;
+        }
+
+        const hargaKg = db.prices[cat.id] ?? cat.defaultPrice;
+        const nilaiKotor = Math.round((gramVal / 1000) * hargaKg);
+
+        uiState.timbangCart.push({
+          uid: 'C-' + Date.now() + Math.random().toString(36).slice(2, 5),
+          catId: cat.id,
+          catName: cat.name,
+          gram: gramVal,
+          hargaKg,
+          nilaiKotor,
+        });
+
+        document.getElementById('timbangGramInput').value = '';
+        renderTimbangCart();
+      });
+
+      document.getElementById('btnSaveTimbangTransaksi').addEventListener('click', () => {
+        const nasabahId = document.getElementById('timbangNasabahSelect').value;
+        const tanggal = document.getElementById('timbangTanggalInput').value || formatDateISO(new Date());
+        const nasabah = db.nasabah.find((n) => n.id === nasabahId);
+
+        if (!nasabah) {
+          showToast('Pilih nasabah penyetor terlebih dahulu!', '⚠️');
+          return;
+        }
+        if (uiState.timbangCart.length === 0) {
+          showToast('Tambahkan minimal 1 jenis sampah hasil timbangan!', '⚠️');
+          return;
+        }
+
+        const totalGram = uiState.timbangCart.reduce((s, i) => s + i.gram, 0);
+        const nilaiKotor = uiState.timbangCart.reduce((s, i) => s + i.nilaiKotor, 0);
+        const persenNasabah = db.persenNasabah;
+        const bagianNasabah = Math.round((nilaiKotor * persenNasabah) / 100);
+        const bagianKas = nilaiKotor - bagianNasabah;
+
+        const trx = {
+          id: 'TRX-' + Date.now(),
+          tanggal,
+          nasabahId: nasabah.id,
+          nama: nasabah.nama,
+          rw: nasabah.rw,
+          items: uiState.timbangCart.map(({ catId, catName, gram, hargaKg, nilaiKotor: nk }) => ({
+            catId,
+            catName,
+            gram,
+            hargaKg,
+            nilaiKotor: nk,
+          })),
+          totalGram,
+          nilaiKotor,
+          persenNasabah,
+          bagianNasabah,
+          bagianKas,
+        };
+
+        db.transaksi.push(trx);
+        saveAppData();
+        syncIfConfigured();
+
+        uiState.timbangCart = [];
+        renderTimbangCart();
+        showToast(`Setoran ${nasabah.nama} (${formatRupiah(bagianNasabah)}) tersimpan!`, '💾');
+      });
+
+      // --- FITUR 7: BANK DATA NASABAH, HARGA, BAGI HASIL & GOOGLE SHEET ---
+      document.querySelectorAll('.master-sub-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          uiState.masterSub = btn.dataset.masterSub;
+          document.querySelectorAll('.master-sub-panel').forEach((p) => p.classList.add('hidden'));
+          document.getElementById(`master-sub-${uiState.masterSub}`).classList.remove('hidden');
+
+          document.querySelectorAll('.master-sub-btn').forEach((b) => {
+            const active = b.dataset.masterSub === uiState.masterSub;
+            b.className = active
+              ? 'master-sub-btn py-2 px-2 rounded-xl bg-sawo-600 text-white font-extrabold text-xs transition'
+              : 'master-sub-btn py-2 px-2 rounded-xl text-slate-600 hover:bg-sawo-50 font-bold text-xs transition';
+          });
+        });
+      });
+
+      function renderAdminMasterData() {
+        // Render Tabel Nasabah
+        const q = (document.getElementById('searchNasabahInput').value || '').toLowerCase();
+        const filteredNas = db.nasabah.filter(
+          (n) =>
+            n.nama.toLowerCase().includes(q) ||
+            n.alamat.toLowerCase().includes(q) ||
+            n.wa.toLowerCase().includes(q)
+        );
+
+        const tbody = document.getElementById('nasabahTableBody');
+        tbody.innerHTML = filteredNas
+          .map((n) => {
+            const saldo = db.transaksi
+              .filter((t) => t.nasabahId === n.id)
+              .reduce((s, t) => s + (t.bagianNasabah || 0), 0);
+            return `
+              <tr class="hover:bg-sawo-50/50">
+                <td class="py-2.5 px-3 font-extrabold text-slate-800">${escapeHtml(n.nama)}</td>
+                <td class="py-2.5 px-3 text-slate-600">${escapeHtml(n.alamat)} • <b>${escapeHtml(n.rw)}</b></td>
+                <td class="py-2.5 px-3 font-medium text-slate-700">${escapeHtml(n.wa)}</td>
+                <td class="py-2.5 px-3 font-mono text-xs text-slate-500">${escapeHtml(n.password)}</td>
+                <td class="py-2.5 px-3 text-right font-extrabold text-sawo-700">${formatRupiah(saldo)}</td>
+                <td class="py-2.5 px-3 text-right space-x-1">
+                  <button type="button" data-edit-nas="${n.id}" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold text-xs">Edit</button>
+                  <button type="button" data-del-nas="${n.id}" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 font-bold text-xs">Hapus</button>
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
+
+        tbody.querySelectorAll('[data-edit-nas]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const n = db.nasabah.find((item) => item.id === btn.dataset.editNas);
+            if (!n) return;
+            document.getElementById('nasabahEditId').value = n.id;
+            document.getElementById('nasabahNamaInput').value = n.nama;
+            document.getElementById('nasabahAlamatInput').value = n.alamat;
+            document.getElementById('nasabahRwInput').value = n.rw;
+            document.getElementById('nasabahWaInput').value = n.wa;
+            document.getElementById('nasabahPassInput').value = n.password;
+            document.getElementById('btnSaveNasabah').textContent = '💾 Update Nasabah';
+            document.getElementById('btnCancelEditNasabah').classList.remove('hidden');
+          });
+        });
+
+        tbody.querySelectorAll('[data-del-nas]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            db.nasabah = db.nasabah.filter((item) => item.id !== btn.dataset.delNas);
+            saveAppData();
+            syncIfConfigured();
+            renderAdminMasterData();
+            showToast('Data nasabah dihapus.', '🗑️');
+          });
+        });
+
+        // Render Pengaturan Persentase & Harga 29 Jenis
+        document.getElementById('settingPersenNasabah').value = db.persenNasabah;
+        document.getElementById('settingPersenKas').value = 100 - db.persenNasabah;
+
+        const hargaContainer = document.getElementById('masterHargaList');
+        hargaContainer.innerHTML = MASTER_CATEGORIES.map((c) => {
+          const val = db.prices[c.id] ?? c.defaultPrice;
+          return `
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-sawo-50/70 border border-emerald-100">
+              <div class="min-w-0">
+                <span class="text-xs font-extrabold text-slate-800 block truncate">${c.emoji} ${escapeHtml(c.name)}</span>
+                <span class="text-[10px] text-slate-500">${escapeHtml(c.groupLabel)}</span>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <span class="text-xs font-bold text-slate-500">Rp</span>
+                <input
+                  type="number"
+                  min="0"
+                  step="100"
+                  data-price-cat="${c.id}"
+                  value="${val}"
+                  class="w-24 px-2.5 py-1.5 rounded-lg bg-white border border-emerald-200 text-xs font-extrabold text-right"
+                />
+                <span class="text-[11px] text-slate-400">/kg</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // URL Google Sheet
+        document.getElementById('gsWebAppUrlInput').value = db.gsWebAppUrl || '';
+      }
+
+      document.getElementById('searchNasabahInput').addEventListener('input', renderAdminMasterData);
+
+      document.getElementById('formNasabahCRUD').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('nasabahEditId').value;
+        const nama = document.getElementById('nasabahNamaInput').value.trim();
+        const alamat = document.getElementById('nasabahAlamatInput').value.trim();
+        const rw = document.getElementById('nasabahRwInput').value.trim() || 'RW 63';
+        let wa = document.getElementById('nasabahWaInput').value.trim().replace(/\D/g, '');
+        if (wa.startsWith('0')) wa = '62' + wa.slice(1);
+        const password = document.getElementById('nasabahPassInput').value.trim();
+
+        if (editId) {
+          const target = db.nasabah.find((n) => n.id === editId);
+          if (target) {
+            target.nama = nama;
+            target.alamat = alamat;
+            target.rw = rw;
+            target.wa = wa;
+            target.password = password;
+          }
+          showToast('Data nasabah berhasil diperbarui!', '✅');
+        } else {
+          db.nasabah.push({
+            id: 'N-' + Date.now(),
+            nama,
+            alamat,
+            rw,
+            wa,
+            password,
+          });
+          showToast('Nasabah baru ditambahkan ke Bank Data!', '✅');
+        }
+
+        saveAppData();
+        syncIfConfigured();
+        resetNasabahForm();
+        renderAdminMasterData();
+      });
+
+      function resetNasabahForm() {
+        document.getElementById('nasabahEditId').value = '';
+        document.getElementById('nasabahNamaInput').value = '';
+        document.getElementById('nasabahAlamatInput').value = '';
+        document.getElementById('nasabahRwInput').value = 'RW 63';
+        document.getElementById('nasabahWaInput').value = '';
+        document.getElementById('nasabahPassInput').value = '';
+        document.getElementById('btnSaveNasabah').textContent = '+ Simpan Nasabah';
+        document.getElementById('btnCancelEditNasabah').classList.add('hidden');
+      }
+
+      document.getElementById('btnCancelEditNasabah').addEventListener('click', resetNasabahForm);
+
+      document.getElementById('settingPersenNasabah').addEventListener('input', (e) => {
+        const val = Math.min(100, Math.max(1, Number(e.target.value) || 80));
+        document.getElementById('settingPersenKas').value = 100 - val;
+      });
+
+      document.getElementById('btnSavePersentase').addEventListener('click', () => {
+        const val = Math.min(100, Math.max(1, Number(document.getElementById('settingPersenNasabah').value) || 80));
+        db.persenNasabah = val;
+        document.getElementById('settingPersenKas').value = 100 - val;
+        saveAppData();
+        syncIfConfigured();
+        showToast(`Bagi hasil diperbarui: ${val}% Nasabah / ${100 - val}% Kas`, '✅');
+      });
+
+      document.getElementById('btnSaveAllHarga').addEventListener('click', () => {
+        document.querySelectorAll('[data-price-cat]').forEach((inp) => {
+          db.prices[inp.dataset.priceCat] = Math.max(0, Number(inp.value) || 0);
+        });
+        saveAppData();
+        syncIfConfigured();
+        showToast('Seluruh harga 29 jenis sampah berhasil disimpan!', '🏷️');
+      });
+
+      // Google Spreadsheet Sync Handlers
+      document.getElementById('btnSaveGsUrl').addEventListener('click', () => {
+        db.gsWebAppUrl = document.getElementById('gsWebAppUrlInput').value.trim();
+        saveAppData();
+        document.getElementById('gsSyncIndicator').textContent = db.gsWebAppUrl
+          ? '🟢 Terhubung Google Sheet'
+          : '💾 Penyimpanan Lokal Aktif';
+        showToast('URL Google Apps Script disimpan!', '📗');
+      });
+
+      function buildGsPayload() {
+        return {
+          Nasabah: db.nasabah,
+          Pendaftaran: db.pendaftaran.map(({ signatureDataUrl, ...rest }) => rest),
+          Transaksi: db.transaksi.map((t) => ({
+            ...t,
+            items: JSON.stringify(t.items),
+          })),
+          MasterHarga: MASTER_CATEGORIES.map((c) => ({
+            id: c.id,
+            kategori: c.name,
+            grup: c.groupLabel,
+            hargaKg: db.prices[c.id] ?? c.defaultPrice,
+          })),
+          WoroWoro: db.woroWoro,
+          Pengaturan: [{ persenNasabah: db.persenNasabah, persenKas: 100 - db.persenNasabah }],
+        };
+      }
+
+      async function syncIfConfigured() {
+        if (!db.gsWebAppUrl) return;
+        try {
+          await fetch(db.gsWebAppUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(buildGsPayload()),
+          });
+        } catch (e) {
+          // Fallback diam-diam ke localStorage
+        }
+      }
+
+      document.getElementById('btnPushToGs').addEventListener('click', async () => {
+        const url = document.getElementById('gsWebAppUrlInput').value.trim();
+        if (!url) {
+          showToast('Masukkan URL Web App Google Apps Script terlebih dahulu!', '⚠️');
+          return;
+        }
+        db.gsWebAppUrl = url;
+        saveAppData();
+        try {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(buildGsPayload()),
+          });
+          showToast('Data berhasil dikirim ke Google Spreadsheet!', '⬆️');
+        } catch (err) {
+          showToast('Gagal terhubung ke URL Google Apps Script.', '❌');
+        }
+      });
+
+      document.getElementById('btnPullFromGs').addEventListener('click', async () => {
+        const url = document.getElementById('gsWebAppUrlInput').value.trim();
+        if (!url) {
+          showToast('Masukkan URL Web App Google Apps Script terlebih dahulu!', '⚠️');
+          return;
+        }
+        try {
+          const res = await fetch(url);
+          const json = await res.json();
+          if (json && json.data) {
+            if (Array.isArray(json.data.Nasabah) && json.data.Nasabah.length > 0) db.nasabah = json.data.Nasabah;
+            if (Array.isArray(json.data.WoroWoro) && json.data.WoroWoro.length > 0) db.woroWoro = json.data.WoroWoro;
+            if (Array.isArray(json.data.MasterHarga)) {
+              json.data.MasterHarga.forEach((row) => {
+                if (row.id && row.hargaKg !== undefined) db.prices[row.id] = Number(row.hargaKg);
+              });
+            }
+            saveAppData();
+            renderAdminMasterData();
+            renderWoroWoro();
+            showToast('Data berhasil ditarik dari Google Spreadsheet!', '⬇️');
+          }
+        } catch (err) {
+          showToast('Tidak dapat membaca JSON dari URL tersebut.', '❌');
+        }
+      });
+
+      document.getElementById('btnCopyGasCode').addEventListener('click', () => {
+        copyToClipboard(document.getElementById('gasCodePreview').textContent, 'Kode Google Apps Script (Code.gs) disalin!');
+      });
+
+      // --- KELOLA WORO-WORO DI ADMIN ---
+      function renderAdminWoro() {
+        const container = document.getElementById('adminWoroList');
+        container.innerHTML = db.woroWoro
+          .map(
+            (w) => `
+            <div class="p-3.5 rounded-2xl bg-sawo-50 border border-emerald-100 flex items-start justify-between gap-3">
+              <div>
+                <span class="text-[11px] font-extrabold text-amber-900 bg-amber-100 px-2 py-0.5 rounded-md">${escapeHtml(w.kategori)} • ${escapeHtml(w.tanggal)}</span>
+                <h4 class="text-sm font-extrabold text-slate-800 mt-1">${escapeHtml(w.judul)}</h4>
+                <p class="text-xs text-slate-600 mt-0.5">${escapeHtml(w.isi)}</p>
+              </div>
+              <div class="flex gap-1.5 shrink-0">
+                <button type="button" data-edit-woro="${w.id}" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold text-xs">Edit</button>
+                <button type="button" data-del-woro="${w.id}" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 font-bold text-xs">Hapus</button>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+
+        container.querySelectorAll('[data-edit-woro]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const w = db.woroWoro.find((item) => item.id === btn.dataset.editWoro);
+            if (!w) return;
+            document.getElementById('woroEditId').value = w.id;
+            document.getElementById('woroJudulInput').value = w.judul;
+            document.getElementById('woroKategoriInput').value = w.kategori;
+            document.getElementById('woroIsiInput').value = w.isi;
+            document.getElementById('btnCancelEditWoro').classList.remove('hidden');
+          });
+        });
+
+        container.querySelectorAll('[data-del-woro]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            db.woroWoro = db.woroWoro.filter((item) => item.id !== btn.dataset.delWoro);
+            saveAppData();
+            syncIfConfigured();
+            renderAdminWoro();
+            renderWoroWoro();
+            showToast('Woro-woro dihapus.', '🗑️');
+          });
+        });
+      }
+
+      document.getElementById('formWoroCRUD').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('woroEditId').value;
+        const judul = document.getElementById('woroJudulInput').value.trim();
+        const kategori = document.getElementById('woroKategoriInput').value;
+        const isi = document.getElementById('woroIsiInput').value.trim();
+
+        if (editId) {
+          const target = db.woroWoro.find((w) => w.id === editId);
+          if (target) {
+            target.judul = judul;
+            target.kategori = kategori;
+            target.isi = isi;
+          }
+          showToast('Woro-woro diperbarui!', '📢');
+        } else {
+          db.woroWoro.unshift({
+            id: 'WORO-' + Date.now(),
+            tanggal: formatDateISO(new Date()),
+            kategori,
+            judul,
+            isi,
+          });
+          showToast('Woro-woro baru diterbitkan!', '📢');
+        }
+
+        document.getElementById('woroEditId').value = '';
+        document.getElementById('woroJudulInput').value = '';
+        document.getElementById('woroIsiInput').value = '';
+        document.getElementById('btnCancelEditWoro').classList.add('hidden');
+
+        saveAppData();
+        syncIfConfigured();
+        renderAdminWoro();
+        renderWoroWoro();
+      });
+
+      document.getElementById('btnCancelEditWoro').addEventListener('click', () => {
+        document.getElementById('woroEditId').value = '';
+        document.getElementById('woroJudulInput').value = '';
+        document.getElementById('woroIsiInput').value = '';
+        document.getElementById('btnCancelEditWoro').classList.add('hidden');
+      });
+
+      // --- FITUR 8: LAPORAN HARIAN, BULANAN, DAN TAHUNAN ---
+      function getFilteredLaporanTransactions() {
+        const mode = document.getElementById('laporanModeSelect').value;
+        const tgl = document.getElementById('laporanTanggalInput').value;
+        const bln = document.getElementById('laporanBulanInput').value;
+        const thn = document.getElementById('laporanTahunSelect').value;
+
+        return db.transaksi
+          .filter((t) => {
+            if (mode === 'harian') return t.tanggal === tgl;
+            if (mode === 'bulanan') return t.tanggal.startsWith(bln);
+            return t.tanggal.startsWith(thn);
+          })
+          .sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+      }
+
+      function renderAdminLaporan() {
+        const todayIso = formatDateISO(new Date());
+        const tglInp = document.getElementById('laporanTanggalInput');
+        const blnInp = document.getElementById('laporanBulanInput');
+        if (!tglInp.value) tglInp.value = todayIso;
+        if (!blnInp.value) blnInp.value = todayIso.slice(0, 7);
+
+        const mode = document.getElementById('laporanModeSelect').value;
+        document.getElementById('filterHarianWrap').classList.toggle('hidden', mode !== 'harian');
+        document.getElementById('filterBulananWrap').classList.toggle('hidden', mode !== 'bulanan');
+        document.getElementById('filterTahunanWrap').classList.toggle('hidden', mode !== 'tahunan');
+
+        const list = getFilteredLaporanTransactions();
+
+        // Hitung Rekap Usaha
+        const totalTrx = list.length;
+        const totalGram = list.reduce((s, t) => s + (t.totalGram || 0), 0);
+        const totalKotor = list.reduce((s, t) => s + (t.nilaiKotor || 0), 0);
+        const totalNasabah = list.reduce((s, t) => s + (t.bagianNasabah || 0), 0);
+        const totalKas = list.reduce((s, t) => s + (t.bagianKas || 0), 0);
+
+        document.getElementById('repTotalTrx').textContent = `${totalTrx} Setoran`;
+        document.getElementById('repTotalBerat').textContent = `${totalGram.toLocaleString('id-ID')} g (${(totalGram / 1000).toFixed(2)} kg)`;
+        document.getElementById('repTotalKotor').textContent = formatRupiah(totalKotor);
+        document.getElementById('repTotalNasabah').textContent = formatRupiah(totalNasabah);
+        document.getElementById('repTotalKas').textContent = formatRupiah(totalKas);
+
+        // Rekap Per Jenis Sampah
+        const byJenis = {};
+        list.forEach((t) => {
+          (t.items || []).forEach((it) => {
+            if (!byJenis[it.catName]) {
+              byJenis[it.catName] = { gram: 0, nilai: 0 };
+            }
+            byJenis[it.catName].gram += it.gram;
+            byJenis[it.catName].nilai += it.nilaiKotor;
+          });
+        });
+
+        const jenisEntries = Object.entries(byJenis).sort((a, b) => b[1].gram - a[1].gram);
+        const perJenisBody = document.getElementById('repPerJenisBody');
+        if (jenisEntries.length === 0) {
+          perJenisBody.innerHTML = `<tr><td colspan="4" class="py-4 text-center text-slate-400">Belum ada data setoran pada periode ini.</td></tr>`;
+        } else {
+          perJenisBody.innerHTML = jenisEntries
+            .map(
+              ([name, stat]) => `
+              <tr>
+                <td class="py-2 px-3 font-bold text-slate-800">${escapeHtml(name)}</td>
+                <td class="py-2 px-3 text-right font-semibold">${stat.gram.toLocaleString('id-ID')} g</td>
+                <td class="py-2 px-3 text-right text-slate-600">${(stat.gram / 1000).toFixed(2)} kg</td>
+                <td class="py-2 px-3 text-right font-extrabold text-sawo-700">${formatRupiah(stat.nilai)}</td>
+              </tr>
+            `
+            )
+            .join('');
+        }
+
+        // Daftar Nama Aktivitas Nasabah
+        const aktBody = document.getElementById('repAktivitasBody');
+        if (list.length === 0) {
+          aktBody.innerHTML = `<tr><td colspan="6" class="py-5 text-center text-slate-400">Tidak ada aktivitas penyetoran nasabah pada periode terpilih.</td></tr>`;
+        } else {
+          aktBody.innerHTML = list
+            .map((t) => {
+              const rincian = (t.items || [])
+                .map((it) => `${it.catName} (${it.gram}g)`)
+                .join(', ');
+              return `
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-slate-600 whitespace-nowrap">${escapeHtml(t.tanggal)}</td>
+                  <td class="py-2.5 px-3 font-extrabold text-slate-800">${escapeHtml(t.nama)} <span class="text-slate-400 font-normal">(${escapeHtml(t.rw)})</span></td>
+                  <td class="py-2.5 px-3 text-slate-600">${escapeHtml(rincian)}</td>
+                  <td class="py-2.5 px-3 text-right font-semibold">${formatRupiah(t.nilaiKotor)}</td>
+                  <td class="py-2.5 px-3 text-right font-extrabold text-sawo-700">${formatRupiah(t.bagianNasabah)}</td>
+                  <td class="py-2.5 px-3 text-right font-extrabold text-amber-800">${formatRupiah(t.bagianKas)}</td>
+                </tr>
+              `;
+            })
+            .join('');
+        }
+      }
+
+      document.getElementById('laporanModeSelect').addEventListener('change', renderAdminLaporan);
+      document.getElementById('laporanTanggalInput').addEventListener('change', renderAdminLaporan);
+      document.getElementById('laporanBulanInput').addEventListener('change', renderAdminLaporan);
+      document.getElementById('laporanTahunSelect').addEventListener('change', renderAdminLaporan);
+
+      document.getElementById('btnPrintLaporan').addEventListener('click', () => window.print());
+
+      document.getElementById('btnExportCsv').addEventListener('click', () => {
+        const list = getFilteredLaporanTransactions();
+        if (list.length === 0) {
+          showToast('Tidak ada data transaksi untuk diekspor.', '⚠️');
+          return;
+        }
+        const headers = ['Tanggal', 'Nama Nasabah', 'RW', 'Rincian Sampah', 'Total Gram', 'Nilai Kotor', 'Bagian Nasabah', 'Bagian Kas'];
+        const rows = list.map((t) => [
+          t.tanggal,
+          `"${t.nama}"`,
+          `"${t.rw}"`,
+          `"${(t.items || []).map((i) => `${i.catName} ${i.gram}g`).join('; ')}"`,
+          t.totalGram,
+          t.nilaiKotor,
+          t.bagianNasabah,
+          t.bagianKas,
+        ]);
+        const csv = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Laporan-Bank-Sampah-Sawo-Kecik-${formatDateISO(new Date())}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('File laporan CSV berhasil diunduh!', '📥');
+      });
+
+      // Helper Clipboard
+      function copyToClipboard(text, successMsg) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(successMsg, '📋');
+        } catch (e) {
+          showToast('Gagal menyalin teks.', '⚠️');
+        }
+      }
+
+      // =========================================================================
+      // 10. INISIALISASI AWAL APLIKASI
+      // =========================================================================
+      function refreshAllWargaViews() {
+        renderWoroWoro();
+        renderRegistrationSection();
+        renderQuickChips();
+        renderGroupFilters();
+        renderCategoryGrid();
+        renderBedaTipis();
+        renderSaldoSection();
+      }
+
+      applyFontScale(db.fontScale, false);
+      refreshAllWargaViews();
+    })();
+  </script>
+</body>
+</html>
