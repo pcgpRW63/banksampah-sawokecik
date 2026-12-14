@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Bank Sampah Sawo Kecik RW 63 — Perum Candi Gebang Permai</title>
-  <meta name="description" content="Aplikasi resmi Bank Sampah Sawo Kecik RW 63 Perum Candi Gebang Permai, Wedomartani, Ngemplak, Sleman, D.I. Yogyakarta. Daftar setor, panduan 29 pilahan sampah, cek saldo, dan presensi digital." />
-  <meta property="og:title" content="Bank Sampah Sawo Kecik RW 63 — Perum Candi Gebang Permai" />
-  <meta property="og:description" content="Daftar setor sampah tiap Jumat (kuota 20), panduan 29 jenis pilahan sampah, woro-woro pengurus, dan cek saldo tabungan sampah warga RW 63." />
+  <meta name="description" content="Aplikasi resmi Bank Sampah Sawo Kecik RW 63 Perum Candi Gebang Permai. Pengumpulan dan penyetoran sampah setiap hari Sabtu mulai jam 09.00 WIB (09.00 – 12.00 WIB), pendaftaran antrean dibuka H-1 tiap hari Jumat (kuota 30 nasabah)." />
+  <meta property="og:title" content="Bank Sampah Sawo Kecik RW 63 — Setor Sampah Setiap Sabtu Mulai 09.00 WIB" />
+  <meta property="og:description" content="Pengumpulan sampah oleh nasabah dilaksanakan setiap hari Sabtu mulai jam 09.00 WIB (09.00 – 12.00 WIB). Daftar antrean H-1 Jumat (kuota 30 nasabah), panduan 29 pilahan sampah, woro-woro, dan cek saldo." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#1B5E20" />
   <!-- Favicon SVG Inline Ringan -->
@@ -24,8 +24,8 @@
       --gold-soft: #FEF9E7;
       --gold-border: #E8C868;
       --green-soft: #ECF7E9;
-      --green-tint: #F6FAF6;
-      --bg-page: #F6FAF6;
+      --green-tint: #F4F8F4;
+      --bg-page: #F4F8F4;
       --bg-card: #FFFFFF;
       --text-main: #0F172A;
       --text-muted: #475569;
@@ -221,7 +221,6 @@
       box-shadow: 0 2px 6px rgba(27, 94, 32, 0.25);
     }
 
-    /* Desktop Top Tabs untuk Mode Warga */
     .desktop-nav {
       display: none;
       max-width: 980px;
@@ -321,7 +320,6 @@
     }
     .btn-primary:hover { filter: brightness(1.07); }
     .btn-lime { background: var(--green-lime); color: #143A17; }
-    .btn-gold { background: var(--gold); color: #FFFFFF; }
     .btn-soft { background: var(--green-soft); color: var(--green-dark); border-color: var(--border-strong); }
     .btn-outline { background: #FFFFFF; color: var(--text-main); border-color: #CBD5E1; }
     .btn-danger-soft { background: var(--red-bg); color: var(--red-text); border-color: var(--red-border); }
@@ -828,7 +826,7 @@
         </svg>
         <div class="brand-sub">
           RW 63 Perum Candi Gebang Permai<br />
-          Sabtu • 09.00 – 12.00 WIB
+          Setor Setiap Sabtu • 09.00 – 12.00 WIB
         </div>
       </div>
 
@@ -875,14 +873,14 @@
       <section id="warga-tab-beranda" class="warga-panel stack">
         <div class="card card-hero">
           <div class="row-between">
-            <span id="heroStatusBadge" class="pill pill-hero">⏳ Jadwal Penimbangan Rutin</span>
+            <span id="heroStatusBadge" class="pill pill-hero">⏳ Jadwal Pengumpulan Sampah</span>
             <span id="heroNextDatePill" class="pill pill-hero">Sabtu, -</span>
           </div>
           <h1 style="font-size:1.3rem;font-weight:900;margin-top:10px;line-height:1.25;">
-            Setiap Hari Sabtu — Mulai Pukul 09.00 – 12.00 WIB
+            Setiap Hari Sabtu — Mulai 09.00 WIB (09.00 – 12.00 WIB)
           </h1>
           <p style="font-size:0.84rem;color:#E2F8E3;margin-top:5px;">
-            Perumahan Candi Gebang Permai RW 63, Jetis, Wedomartani, Ngemplak, Sleman, 55584, D.I. Yogyakarta.
+            Pengumpulan sampah oleh nasabah RW 63 Perum Candi Gebang Permai, Wedomartani, Ngemplak, Sleman, D.I. Yogyakarta. Pendaftaran antrean dibuka H-1 setiap hari Jumat (kuota 30 nasabah).
           </p>
 
           <div class="countdown-grid" aria-label="Hitung mundur jadwal buka Sabtu">
@@ -898,16 +896,16 @@
           <div class="row-between">
             <div>
               <h2 class="card-title">Kuota Setor Sabtu Ini</h2>
-              <p id="homeQuotaSub" class="card-subtitle">Pendaftaran dibuka otomatis setiap Hari Jumat (H-1).</p>
+              <p id="homeQuotaSub" class="card-subtitle">Pengumpulan setiap Sabtu mulai 09.00 WIB • Daftar antrean dibuka H-1 Jumat.</p>
             </div>
-            <span id="homeQuotaBadge" class="pill pill-green">Terisi 0 / 20 Nasabah</span>
+            <span id="homeQuotaBadge" class="pill pill-green">Terisi 0 / 30 Nasabah</span>
           </div>
           <div style="width:100%;height:12px;background:#E2E8F0;border-radius:999px;overflow:hidden;">
             <div id="homeQuotaBar" style="height:100%;width:0%;background:linear-gradient(90deg,#1B5E20,#8CC63F);border-radius:999px;transition:width 0.3s ease;"></div>
           </div>
           <div class="grid-2">
             <button type="button" class="btn btn-primary btn-full" data-goto-warga="daftar">🎫 Daftar Setor Sekarang</button>
-            <button id="btnShareAppWA" type="button" class="btn btn-soft btn-full">📲 Bagikan Aplikasi ke WA</button>
+            <button id="btnShareAppWA" type="button" class="btn btn-soft btn-full">📲 Bagikan Aplikasi ke WhatsApp</button>
           </div>
         </div>
 
@@ -937,25 +935,25 @@
         </div>
       </section>
 
-      <!-- TAB 2: DAFTAR SETOR (H-1 JUMAT, KUOTA 20, JAM PAS 9 MENIT) -->
+      <!-- TAB 2: DAFTAR SETOR (H-1 JUMAT, KUOTA 30, JAM PAS 6 MENIT) -->
       <section id="warga-tab-daftar" class="warga-panel stack hidden">
         <div class="card stack">
           <div class="row-between">
             <div>
-              <h2 class="card-title">🎫 Pendaftaran Setor (H-1 Jumat)</h2>
-              <p id="regSessionLabel" class="card-subtitle">Sesi Setor: Sabtu, -</p>
+              <h2 class="card-title">🎫 Pendaftaran Setor (Kuota 30 Nasabah)</h2>
+              <p id="regSessionLabel" class="card-subtitle">Sesi Pengumpulan: Sabtu, - (09.00 – 12.00 WIB)</p>
             </div>
-            <span id="regQuotaPill" class="pill pill-green">0 / 20 Nasabah</span>
+            <span id="regQuotaPill" class="pill pill-green">0 / 30 Nasabah</span>
           </div>
 
           <div class="alert alert-green row-between">
             <div style="flex:1;min-width:210px;">
               <strong>Status Pendaftaran:</strong> <span id="regOpenStatusText">Menunggu</span><br />
-              <span style="font-size:0.78rem;">Buka otomatis setiap <b>Hari Jumat (H-1)</b>. Jam kedatangan <b>jam pas per 9 menit</b> (09:00 – 11:51 WIB). Pelayanan di lokasi mengikuti <b>urutan presensi kedatangan</b>.</span>
+              <span style="font-size:0.78rem;">Pengumpulan sampah dilaksanakan <b>setiap hari Sabtu mulai jam 09.00 WIB</b>. Pendaftaran antrean dibuka H-1 tiap hari <b>Jumat</b> dengan interval <b>jam pas per 6 menit</b> (09:00 – 11:54 WIB). Pelayanan di lokasi mengikuti <b>urutan presensi kedatangan</b>.</span>
             </div>
             <label class="toggle-wrap" title="Aktifkan agar pengurus bisa menguji pendaftaran di hari selain Jumat">
               <input id="toggleUjiCobaDaftar" type="checkbox" class="toggle-input" />
-              <span style="font-size:0.76rem;font-weight:800;color:var(--green-dark);">Mode Uji Coba<br/>(Buka Hari Ini)</span>
+              <span style="font-size:0.76rem;font-weight:800;color:var(--green-dark);">Mode Uji Coba<br/>(Simulasi Jumat)</span>
             </label>
           </div>
 
@@ -966,11 +964,11 @@
           </div>
 
           <div id="regClosedAlert" class="alert alert-amber hidden">
-            <strong>⏰ Pendaftaran Belum Dibuka.</strong> Pendaftaran setor otomatis dibuka setiap <b>Hari Jumat (H-1)</b>. Pengurus dapat mengaktifkan <i>"Mode Uji Coba (Buka Hari Ini)"</i> di atas untuk melakukan pengetesan.
+            <strong>⏰ Pendaftaran Belum Dibuka.</strong> Pendaftaran antrean setor otomatis dibuka H-1 setiap <b>Hari Jumat</b> sebelum pengumpulan sampah hari Sabtu mulai jam 09.00 WIB. Pengurus dapat mengaktifkan <i>"Mode Uji Coba (Simulasi Jumat)"</i> di atas untuk melakukan pengetesan.
           </div>
 
           <div id="regFullAlert" class="alert alert-red hidden">
-            <strong>🚫 Kuota Sudah Penuh!</strong> Pendaftaran untuk sesi Sabtu ini telah mencapai batas maksimal. Silakan mendaftar kembali pada hari Jumat minggu depan.
+            <strong>🚫 Kuota 30 Nasabah Sudah Penuh!</strong> Pendaftaran untuk sesi Sabtu ini telah mencapai batas maksimal 30 nasabah. Silakan mendaftar kembali pada hari Jumat minggu depan.
           </div>
 
           <form id="formDaftarSetor" class="stack" style="gap:12px;">
@@ -1050,7 +1048,7 @@
             </div>
 
             <div class="alert alert-green" style="width:100%;text-align:left;font-size:0.82rem;">
-              <strong>ℹ️ Catatan Penting:</strong> Pelayanan penimbangan mengikuti <b>urutan presensi kedatangan di lokasi</b>.
+              <strong>ℹ️ Catatan Penting:</strong> Pengumpulan sampah setiap hari Sabtu mulai jam 09.00 WIB. Pelayanan penimbangan mengikuti <b>urutan presensi kedatangan di lokasi</b>.
             </div>
 
             <a id="btnSendTicketWA" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full" style="padding:14px;font-size:0.95rem;">
@@ -1250,37 +1248,12 @@
             <div class="row-between">
               <div>
                 <h2 class="card-title">✍️ Presensi Kedatangan &amp; Tanda Tangan</h2>
-                <p id="adminPresensiSubtitle" class="card-subtitle">Sesi Setor: Sabtu, -</p>
+                <p id="adminPresensiSubtitle" class="card-subtitle">Sesi Pengumpulan: Sabtu, - (09.00 – 12.00 WIB)</p>
               </div>
               <div class="row-wrap">
                 <span id="presensiStatsBadge" class="pill pill-green">Hadir: 0 / 0</span>
                 <button id="btnCopyRekapGrupWA" type="button" class="btn btn-lime btn-sm">📋 Salin Rekap Daftar ke Grup WA</button>
               </div>
-            </div>
-          </div>
-
-          <!-- Belum Hadir -->
-          <div class="card stack" style="gap:10px;">
-            <div class="row-between">
-              <div>
-                <span class="pill pill-amber" style="margin-bottom:4px;">⏳ Dari Daftar Jumat</span>
-                <h3 class="card-title">Belum Hadir</h3>
-              </div>
-              <span id="belumHadirCountPill" class="pill pill-slate">0 Menunggu</span>
-            </div>
-            <input id="searchPresensiInput" type="search" class="input" placeholder="🔍 Cari cepat nama, alamat, atau nomor daftar Jumat..." />
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>No. Daftar</th>
-                    <th>Nama &amp; Alamat</th>
-                    <th>Jam Pas</th>
-                    <th class="text-right">Aksi</th>
-                  </tr>
-                </thead>
-                <tbody id="adminBelumHadirBody"></tbody>
-              </table>
             </div>
           </div>
 
@@ -1305,6 +1278,31 @@
                   </tr>
                 </thead>
                 <tbody id="adminSudahHadirBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Belum Hadir -->
+          <div class="card stack" style="gap:10px;">
+            <div class="row-between">
+              <div>
+                <span class="pill pill-amber" style="margin-bottom:4px;">⏳ Dari Daftar Jumat</span>
+                <h3 class="card-title">Belum Hadir (Daftar Jumat)</h3>
+              </div>
+              <span id="belumHadirCountPill" class="pill pill-slate">0 Menunggu</span>
+            </div>
+            <input id="searchPresensiInput" type="search" class="input" placeholder="🔍 Cari cepat nama, alamat, atau nomor daftar Jumat..." />
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No. Daftar</th>
+                    <th>Nama &amp; Alamat</th>
+                    <th>Jam Pas</th>
+                    <th class="text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="adminBelumHadirBody"></tbody>
               </table>
             </div>
           </div>
@@ -1461,7 +1459,7 @@
             <form id="formAddWoro" class="alert alert-green stack" style="gap:10px;">
               <div class="form-group">
                 <label for="woroJudulInput" class="form-label">Judul Pengumuman</label>
-                <input id="woroJudulInput" type="text" class="input" placeholder="Contoh: Penimbangan Sabtu Ini Mulai Jam 09.00 WIB" required />
+                <input id="woroJudulInput" type="text" class="input" placeholder="Contoh: Pengumpulan Sampah Sabtu Ini Mulai Jam 09.00 WIB" required />
               </div>
               <div class="form-group">
                 <label for="woroIsiInput" class="form-label">Isi Woro-Woro</label>
@@ -1618,7 +1616,7 @@
               </div>
               <div class="form-group">
                 <label for="settingKuotaMaks" class="form-label">Kuota Maksimal / Sabtu</label>
-                <input id="settingKuotaMaks" type="number" min="1" max="50" class="input" value="20" />
+                <input id="settingKuotaMaks" type="number" min="1" max="60" class="input" value="30" />
               </div>
             </div>
 
@@ -1664,7 +1662,7 @@
       <button id="btnOpenReadme" type="button" class="btn btn-outline btn-sm">📖 Baca Saya</button>
     </div>
     <p style="font-size:0.74rem;color:var(--text-light);">
-      Bank Sampah Sawo Kecik RW 63 • Perum Candi Gebang Permai, Wedomartani, Ngemplak, Sleman, D.I. Yogyakarta
+      Bank Sampah Sawo Kecik RW 63 • Pengumpulan Setiap Sabtu Mulai 09.00 WIB • Perum Candi Gebang Permai, Sleman
     </p>
   </footer>
 
@@ -1750,9 +1748,9 @@
       <div class="alert alert-green stack" style="gap:6px;">
         <strong>👤 Panduan Warga / Nasabah:</strong>
         <ul style="padding-left:18px;font-size:0.82rem;">
-          <li><b>Daftar Setor (Hari Jumat):</b> Buka menu <i>Daftar</i>, pilih nama Anda, klik Daftar untuk mendapatkan Nomor Antrean &amp; Jam Kedatangan (jam pas per 9 menit). Kirim tiket ke WA atau screenshot layar.</li>
-          <li><b>Pilah Sampah:</b> Gunakan kolom cari <i>"Ini Masuk Mana?"</i> untuk mengecek 29 kategori pilahan sebelum setor hari Sabtu.</li>
-          <li><b>Cek Saldo:</b> Buka menu <i>Saldo</i>, pilih nama dan masukkan PIN pribadi Anda.</li>
+          <li><b>Jadwal Pengumpulan Sampah:</b> Setiap hari <b>Sabtu mulai jam 09.00 WIB</b> (09.00 – 12.00 WIB).</li>
+          <li><b>Daftar Antrean (H-1 Jumat):</b> Buka menu <i>Daftar</i>, pilih nama Anda, klik Daftar untuk mendapatkan Nomor Antrean (maks. 30 nasabah) &amp; Jam Kedatangan (interval 6 menit: 09:00 – 11:54 WIB).</li>
+          <li><b>Pilah Sampah &amp; Cek Saldo:</b> Gunakan kolom cari <i>"Ini Masuk Mana?"</i> untuk 29 kategori pilahan dan buka menu <i>Saldo</i> menggunakan PIN pribadi Anda.</li>
         </ul>
       </div>
 
@@ -1781,10 +1779,12 @@
       'use strict';
 
       // =======================================================================
-      // 1. KONSTANTA API GOOGLE APPS SCRIPT (TERTANAM PERMANEN)
+      // 1. KONSTANTA UTAMA (API GAS, KUOTA 30 & INTERVAL 6 MENIT)
       // =======================================================================
       const GAS_URL = 'https://script.google.com/macros/s/AKfycbz03YDT8yllzEbQiqpx1_dIqe-M4phIlfp2JGrhh-f9xtIiDGXenShYm0dVLq0LwRHKcQ/exec';
-      const CACHE_KEY = 'bssk_rw63_cache';
+      const MAX_KUOTA = 30;
+      const INTERVAL_MENIT = 6;
+      const CACHE_KEY = 'bssk_rw63_cache_v2';
       const FONT_KEY = 'bssk_rw63_font_scale';
 
       // =======================================================================
@@ -1986,7 +1986,7 @@
         pengaturan: {
           persen_nasabah: '80',
           password_admin: 'admin63',
-          kuota_maksimal: '20',
+          kuota_maksimal: String(MAX_KUOTA),
           harga_sampah_json: '{}'
         },
         prices: {},
@@ -2015,8 +2015,16 @@
       }
 
       function normDate(v) {
+        if (!v) return '';
+        if (v instanceof Date && !isNaN(v.getTime())) {
+          return formatDateISO(v);
+        }
         const s = str(v);
         if (!s) return '';
+        const isoMatch = s.match(/^(\d{4}-\d{2}-\d{2})/);
+        if (isoMatch) return isoMatch[1];
+        const parsed = new Date(s);
+        if (!isNaN(parsed.getTime())) return formatDateISO(parsed);
         return s.slice(0, 10);
       }
 
@@ -2068,13 +2076,16 @@
         return formatDateISO(getNextSaturdayDateObj());
       }
 
+      // Rumus Jam Pas per 6 menit (Kuota 30 nasabah untuk 180 menit: 09:00 – 11:54 WIB)
       function hitungJamPas(noUrut) {
-        const totalMins = 9 * 60 + (Number(noUrut) - 1) * 9;
+        const urut = Math.max(1, Number(noUrut) || 1);
+        const totalMins = 9 * 60 + (urut - 1) * INTERVAL_MENIT;
         return `${String(Math.floor(totalMins / 60)).padStart(2, '0')}:${String(totalMins % 60).padStart(2, '0')} WIB`;
       }
 
       function getKuotaMaks() {
-        return Math.max(1, Number(state.pengaturan.kuota_maksimal) || 20);
+        const val = Number(state.pengaturan.kuota_maksimal);
+        return val >= 30 ? val : MAX_KUOTA;
       }
 
       function getPersenNasabah() {
@@ -2150,18 +2161,22 @@
           pin: str(n.pin)
         })) : [];
 
-        state.pendaftaran = Array.isArray(data.pendaftaran) ? data.pendaftaran.map((p) => ({
-          id_daftar: str(p.id_daftar),
-          tanggal_setor: normDate(p.tanggal_setor),
-          no_urut: Number(p.no_urut) || 0,
-          id_nasabah: str(p.id_nasabah),
-          nama: str(p.nama),
-          alamat: str(p.alamat),
-          rw: str(p.rw),
-          no_wa: str(p.no_wa),
-          jam_hadir: str(p.jam_hadir) || hitungJamPas(p.no_urut || 1),
-          waktu_daftar: str(p.waktu_daftar)
-        })) : [];
+        state.pendaftaran = Array.isArray(data.pendaftaran) ? data.pendaftaran.map((p) => {
+          const urut = Number(p.no_urut) || 1;
+          return {
+            id_daftar: str(p.id_daftar),
+            tanggal_setor: normDate(p.tanggal_setor),
+            no_urut: urut,
+            id_nasabah: str(p.id_nasabah),
+            nama: str(p.nama),
+            alamat: str(p.alamat),
+            rw: str(p.rw),
+            no_wa: str(p.no_wa),
+            // Selalu utamakan hitungJamPas(no_urut) agar konsisten interval 6 menit
+            jam_hadir: hitungJamPas(urut),
+            waktu_daftar: str(p.waktu_daftar)
+          };
+        }) : [];
 
         state.presensi = Array.isArray(data.presensi) ? data.presensi.map((pr) => ({
           id_presensi: str(pr.id_presensi),
@@ -2200,7 +2215,7 @@
         state.pengaturan = Object.assign({
           persen_nasabah: '80',
           password_admin: 'admin63',
-          kuota_maksimal: '20',
+          kuota_maksimal: String(MAX_KUOTA),
           harga_sampah_json: '{}'
         }, data.pengaturan || {});
 
@@ -2305,7 +2320,9 @@
           return;
         }
 
-        badge.textContent = now.getDay() === 5 ? '🟢 HARI INI PENDAFTARAN DIBUKA (H-1)' : '⏳ Jadwal Penimbangan Rutin';
+        badge.textContent = now.getDay() === 5
+          ? '🟢 PENDAFTARAN ANTREAN DIBUKA HARI INI (H-1)'
+          : '⏳ Jadwal Pengumpulan Sampah';
         const totalSec = Math.max(0, Math.floor((nextSat.getTime() - now.getTime()) / 1000));
         document.getElementById('cdDays').textContent = String(Math.floor(totalSec / 86400));
         document.getElementById('cdHours').textContent = String(Math.floor((totalSec % 86400) / 3600)).padStart(2, '0');
@@ -2388,11 +2405,15 @@
       document.querySelectorAll('[data-admin-tab]').forEach((b) => b.addEventListener('click', () => setAdminTab(b.dataset.adminTab)));
 
       // =======================================================================
-      // 6. MODE WARGA: BERANDA & BAGIKAN KE WA
+      // 6. MODE WARGA: BERANDA & SHARE WA (JADWAL SABTU 09.00 WIB)
       // =======================================================================
       document.getElementById('btnShareAppWA').addEventListener('click', () => {
         const url = window.location.href;
-        const msg = `*Bank Sampah Sawo Kecik RW 63 — Perum Candi Gebang Permai*\nYuk daftar setor sampah (setiap Jumat), cek panduan 29 jenis pilahan sampah, dan cek saldo tabungan langsung dari HP:\n${url}`;
+        const msg =
+          `*Bank Sampah Sawo Kecik RW 63 — Perum Candi Gebang Permai*\n` +
+          `Pengumpulan/penyetoran sampah oleh nasabah dilaksanakan *setiap hari Sabtu mulai jam 09.00 WIB* (09.00 – 12.00 WIB).\n` +
+          `Pendaftaran antrean dibuka H-1 setiap hari Jumat (kuota 30 nasabah).\n\n` +
+          `Yuk daftar antrean setor, cek panduan 29 jenis pilahan sampah, dan cek saldo tabungan langsung dari HP:\n${url}`;
         window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
       });
 
@@ -2406,8 +2427,8 @@
         document.getElementById('homeQuotaBadge').textContent = `Terisi ${count} / ${kuotaMaks} Nasabah`;
         document.getElementById('homeQuotaBar').style.width = pct + '%';
         document.getElementById('homeQuotaSub').textContent = count >= kuotaMaks
-          ? `Kuota penuh untuk sesi ${formatDateIndo(nextSat)}.`
-          : `Tersisa ${kuotaMaks - count} kuota untuk sesi ${formatDateIndo(nextSat)}.`;
+          ? `Kuota penuh untuk pengumpulan ${formatDateIndo(nextSat)} mulai jam 09.00 WIB.`
+          : `Tersisa ${kuotaMaks - count} kuota untuk pengumpulan ${formatDateIndo(nextSat)} mulai jam 09.00 WIB.`;
 
         const preview = document.getElementById('homeWoroPreview');
         const activeWoro = state.woroworo.slice().reverse().slice(0, 2);
@@ -2428,7 +2449,7 @@
       }
 
       // =======================================================================
-      // 7. MODE WARGA: DAFTAR SETOR (H-1 JUMAT, KUOTA 20, TIKET RAKSASA)
+      // 7. MODE WARGA: DAFTAR SETOR (H-1 JUMAT, KUOTA 30, JAM PAS 6 MENIT)
       // =======================================================================
       function isRegistrationOpen() {
         return new Date().getDay() === 5 || ui.ujiCobaDaftar;
@@ -2436,11 +2457,12 @@
 
       function buildTicketWaText(t) {
         const qStr = String(t.no_urut).padStart(2, '0');
+        const jamPas = hitungJamPas(t.no_urut);
         return (
           `*TIKET ANTREAN BANK SAMPAH SAWO KECIK RW 63*\n` +
-          `Tanggal: ${formatDateIndo(t.tanggal_setor)}\n` +
+          `Jadwal Pengumpulan: ${formatDateIndo(t.tanggal_setor)} (Mulai 09.00 WIB)\n` +
           `No. Antrean: *${qStr}*\n` +
-          `Jam Kedatangan: *${t.jam_hadir}*\n` +
+          `Jam Kedatangan: *${jamPas}*\n` +
           `Nama: ${t.nama} (${t.alamat}, ${t.rw})\n` +
           `_Mohon hadir 5 menit sebelumnya. Pelayanan penimbangan mengikuti urutan presensi kedatangan di lokasi. Terima kasih._`
         );
@@ -2448,9 +2470,10 @@
 
       function showTicketCard(tiket, shouldScroll) {
         const qStr = String(tiket.no_urut).padStart(2, '0');
+        const jamPas = hitungJamPas(tiket.no_urut);
         document.getElementById('ticketSessionDate').textContent = formatDateIndo(tiket.tanggal_setor);
         document.getElementById('ticketQueueNumber').textContent = qStr;
-        document.getElementById('ticketRecommendedTime').textContent = tiket.jam_hadir || hitungJamPas(tiket.no_urut);
+        document.getElementById('ticketRecommendedTime').textContent = jamPas;
         document.getElementById('ticketNasabahName').textContent = tiket.nama;
         document.getElementById('ticketNasabahAddr').textContent = `${tiket.alamat} • ${tiket.rw}`;
 
@@ -2485,7 +2508,7 @@
           .filter((r) => normDate(r.tanggal_setor) === nextSat)
           .sort((a, b) => a.no_urut - b.no_urut);
 
-        document.getElementById('regSessionLabel').textContent = `Sesi Setor: ${formatDateIndo(nextSat)} (09.00 – 12.00 WIB)`;
+        document.getElementById('regSessionLabel').textContent = `Sesi Pengumpulan: ${formatDateIndo(nextSat)} (Mulai 09.00 – 12.00 WIB)`;
         document.getElementById('regQuotaPill').textContent = `${regs.length} / ${kuotaMaks} Nasabah`;
         document.getElementById('wargaRegCountPill').textContent = `${regs.length} Orang`;
         document.getElementById('toggleUjiCobaDaftar').checked = ui.ujiCobaDaftar;
@@ -2515,7 +2538,7 @@
                 <div style="font-weight:800;">${escapeHtml(r.nama)}</div>
                 <div style="font-size:0.74rem;color:#64748B;">${escapeHtml(r.alamat)} (${escapeHtml(r.rw)})</div>
               </td>
-              <td style="font-weight:800;color:var(--green-dark);white-space:nowrap;">${escapeHtml(r.jam_hadir)}</td>
+              <td style="font-weight:800;color:var(--green-dark);white-space:nowrap;">${escapeHtml(hitungJamPas(r.no_urut))}</td>
             </tr>
           `).join('');
         }
@@ -2524,7 +2547,7 @@
       document.getElementById('toggleUjiCobaDaftar').addEventListener('change', (e) => {
         ui.ujiCobaDaftar = e.target.checked;
         renderPendaftaranWarga();
-        showToast(ui.ujiCobaDaftar ? 'Mode Uji Coba Pendaftaran AKTIF.' : 'Mode Uji Coba dimatikan.', '🗓️');
+        showToast(ui.ujiCobaDaftar ? 'Mode Uji Coba (Simulasi Jumat) AKTIF.' : 'Mode Uji Coba dimatikan.', '🗓️');
       });
 
       document.getElementById('regFilterNasabah').addEventListener('input', populateRegNasabahDropdown);
@@ -2571,8 +2594,9 @@
           });
 
           if (res.status === 'ok' && res.tiket) {
+            const jamPas = hitungJamPas(res.tiket.no_urut);
             showTicketCard(res.tiket, true);
-            showToast(`Pendaftaran berhasil! No. Antrean #${String(res.tiket.no_urut).padStart(2, '0')} (${res.tiket.jam_hadir})`, '🎫');
+            showToast(`Pendaftaran berhasil! No. Antrean #${String(res.tiket.no_urut).padStart(2, '0')} (${jamPas})`, '🎫');
             await syncFromServer(false);
           } else if (res.status === 'duplicate' && res.tiket) {
             showTicketCard(res.tiket, true);
@@ -2899,35 +2923,10 @@
           .filter((r) => !hadirIds.has(r.id_nasabah))
           .filter((r) => !q || r.nama.toLowerCase().includes(q) || r.alamat.toLowerCase().includes(q) || String(r.no_urut).includes(q));
 
-        document.getElementById('adminPresensiSubtitle').textContent = `Sesi Setor: ${formatDateIndo(nextSat)} (09.00 – 12.00 WIB).`;
+        document.getElementById('adminPresensiSubtitle').textContent = `Sesi Pengumpulan: ${formatDateIndo(nextSat)} (Mulai 09.00 – 12.00 WIB).`;
         document.getElementById('presensiStatsBadge').textContent = `Hadir: ${presList.length} / ${regs.length}`;
         document.getElementById('belumHadirCountPill').textContent = `${belumHadir.length} Menunggu`;
         document.getElementById('hadirCountPill').textContent = `${presList.length} Hadir`;
-
-        const belumBody = document.getElementById('adminBelumHadirBody');
-        if (belumHadir.length === 0) {
-          belumBody.innerHTML = `<tr><td colspan="4" class="text-center" style="padding:16px;color:#64748B;">Tidak ada pendaftar yang menunggu kedatangan.</td></tr>`;
-        } else {
-          belumBody.innerHTML = belumHadir.map((r) => `
-            <tr>
-              <td><strong style="color:var(--green-dark);">#${String(r.no_urut).padStart(2, '0')}</strong></td>
-              <td>
-                <div style="font-weight:800;">${escapeHtml(r.nama)}</div>
-                <div style="font-size:0.74rem;color:#64748B;">${escapeHtml(r.alamat)} (${escapeHtml(r.rw)})</div>
-              </td>
-              <td style="font-weight:800;white-space:nowrap;">${escapeHtml(r.jam_hadir)}</td>
-              <td class="text-right">
-                <button type="button" data-open-sig="${escapeHtml(r.id_nasabah)}" class="btn btn-primary btn-sm">✍️ Presensi &amp; TTD</button>
-              </td>
-            </tr>
-          `).join('');
-          belumBody.querySelectorAll('[data-open-sig]').forEach((b) => {
-            b.addEventListener('click', () => {
-              const reg = regs.find((x) => x.id_nasabah === b.dataset.openSig);
-              if (reg) openSigModal(reg);
-            });
-          });
-        }
 
         const hadirBody = document.getElementById('adminSudahHadirBody');
         if (presList.length === 0) {
@@ -2954,6 +2953,31 @@
             </tr>
           `).join('');
         }
+
+        const belumBody = document.getElementById('adminBelumHadirBody');
+        if (belumHadir.length === 0) {
+          belumBody.innerHTML = `<tr><td colspan="4" class="text-center" style="padding:16px;color:#64748B;">Tidak ada pendaftar yang menunggu kedatangan.</td></tr>`;
+        } else {
+          belumBody.innerHTML = belumHadir.map((r) => `
+            <tr>
+              <td><strong style="color:var(--green-dark);">#${String(r.no_urut).padStart(2, '0')}</strong></td>
+              <td>
+                <div style="font-weight:800;">${escapeHtml(r.nama)}</div>
+                <div style="font-size:0.74rem;color:#64748B;">${escapeHtml(r.alamat)} (${escapeHtml(r.rw)})</div>
+              </td>
+              <td style="font-weight:800;white-space:nowrap;">${escapeHtml(hitungJamPas(r.no_urut))}</td>
+              <td class="text-right">
+                <button type="button" data-open-sig="${escapeHtml(r.id_nasabah)}" class="btn btn-primary btn-sm">✍️ Presensi &amp; TTD</button>
+              </td>
+            </tr>
+          `).join('');
+          belumBody.querySelectorAll('[data-open-sig]').forEach((b) => {
+            b.addEventListener('click', () => {
+              const reg = regs.find((x) => x.id_nasabah === b.dataset.openSig);
+              if (reg) openSigModal(reg);
+            });
+          });
+        }
       }
 
       document.getElementById('searchPresensiInput').addEventListener('input', renderAdminPresensi);
@@ -2968,16 +2992,16 @@
           showToast('Belum ada pendaftar untuk disalin.', '⚠️');
           return;
         }
-        const lines = regs.map((r) => `${String(r.no_urut).padStart(2, '0')}. ${r.nama} (${r.alamat}) — *${r.jam_hadir}*`);
+        const lines = regs.map((r) => `${String(r.no_urut).padStart(2, '0')}. ${r.nama} (${r.alamat}) — *${hitungJamPas(r.no_urut)}*`);
         const text =
           `*REKAP PENDAFTAR SETOR BANK SAMPAH SAWO KECIK RW 63*\n` +
-          `Tanggal: ${formatDateIndo(nextSat)}\n` +
-          `Jam Layanan: 09.00 – 12.00 WIB (Kuota ${regs.length}/${getKuotaMaks()})\n` +
+          `Pengumpulan Sampah: *${formatDateIndo(nextSat)}*\n` +
+          `Waktu Layanan: Mulai jam 09.00 WIB (09.00 – 12.00 WIB) • Kuota ${regs.length}/${getKuotaMaks()}\n` +
           `----------------------------------------\n` +
           lines.join('\n') +
           `\n----------------------------------------\n` +
           `_Mohon hadir 5 menit sebelumnya. Pelayanan penimbangan mengikuti urutan presensi kedatangan di lokasi._`;
-        copyText(text, 'Rekap daftar 1–20 berhasil disalin untuk Grup WA!');
+        copyText(text, 'Rekap daftar 1–30 berhasil disalin untuk Grup WA!');
       });
 
       // --- Canvas Tanda Tangan Responsif (Export 400x160 PNG Ringan) ---
@@ -3052,7 +3076,7 @@
 
       function openSigModal(reg) {
         ui.activeSigReg = reg;
-        document.getElementById('sigModalSubtitle').textContent = `${reg.nama} — Asal Daftar #${String(reg.no_urut).padStart(2, '0')} (${reg.jam_hadir})`;
+        document.getElementById('sigModalSubtitle').textContent = `${reg.nama} — Asal Daftar #${String(reg.no_urut).padStart(2, '0')} (${hitungJamPas(reg.no_urut)})`;
         document.getElementById('sigModal').classList.remove('hidden');
         setTimeout(() => {
           resizeSigCanvas();
@@ -3554,7 +3578,7 @@
         btn.textContent = '⏳ Menyimpan ke Google Sheet...';
 
         const pN = Math.min(100, Math.max(1, Number(document.getElementById('settingPersenNasabah').value) || 80));
-        const kuota = Math.max(1, Number(document.getElementById('settingKuotaMaks').value) || 20);
+        const kuota = Math.max(1, Number(document.getElementById('settingKuotaMaks').value) || MAX_KUOTA);
         const pass = str(document.getElementById('settingAdminPass').value) || 'admin63';
 
         const newPrices = {};
