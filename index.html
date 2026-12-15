@@ -1,0 +1,2776 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bank Sampah Sawo Kecik RW 63 — Perum Candi Gebang Permai</title>
+  <meta name="description" content="Aplikasi resmi Bank Sampah Sawo Kecik RW 63 Perum Candi Gebang Permai, Wedomartani, Ngemplak, Sleman. Pengumpulan sampah setiap hari Sabtu mulai jam 09.00 WIB (09.00 – 12.00 WIB), pendaftaran H-1 setiap hari Jumat, kuota 30 nasabah." />
+  <meta property="og:title" content="Bank Sampah Sawo Kecik RW 63 — Setor Sampah Setiap Sabtu Mulai 09.00 WIB" />
+  <meta property="og:description" content="Pengumpulan sampah oleh nasabah dilaksanakan setiap hari Sabtu mulai jam 09.00 WIB (09.00 – 12.00 WIB). Pendaftaran antrean dibuka H-1 setiap hari Jumat (kuota 30 nasabah), panduan 29 jenis pilahan sampah, woro-woro, dan cek saldo." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0F5132" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23EBF7E6'/%3E%3Cg transform='translate(4,3)'%3E%3Cpath d='M12 22 C8 8, 22 2, 34 10 C28 19, 20 24, 12 22 Z' fill='%238CC63F'/%3E%3Cpath d='M31 24 C32 11, 46 6, 54 14 C49 23, 40 27, 31 24 Z' fill='%231B5E20'/%3E%3Crect x='6' y='26' width='46' height='6' rx='3' fill='%230F5132'/%3E%3Cpath d='M11 34 H47 L43 56 C42.5 59, 40 61, 37 61 H21 C18 61, 15.5 59, 15 56 Z' fill='%230F5132'/%3E%3Cpath d='M18 42 Q29 47 40 42' fill='none' stroke='%23D4AF37' stroke-width='2.8' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <style>
+    :root {
+      --green-dark: #0F5132;
+      --green-mid: #1B5E20;
+      --green-lime: #8CC63F;
+      --gold: #D4AF37;
+      --gold-amber: #F59E0B;
+      --gold-soft: #FEF9E7;
+      --gold-border: #E8C868;
+      --green-soft: #ECF7E9;
+      --green-tint: #F4F9F4;
+      --bg-page: #F3F7F4;
+      --bg-card: #FFFFFF;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-light: #64748B;
+      --border: #D9E6DC;
+      --border-strong: #9AC6A4;
+      --red-bg: #FEF2F2;
+      --red-border: #FECACA;
+      --red-text: #B91C1C;
+      --amber-bg: #FFFBEB;
+      --amber-border: #FCD34D;
+      --amber-text: #92400E;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 10px rgba(15, 81, 50, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 81, 50, 0.13);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 92px;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    .hidden { display: none !important; }
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+
+    .container { width: 100%; max-width: 980px; margin: 0 auto; padding: 14px; }
+    .stack { display: flex; flex-direction: column; gap: 14px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .row-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 680px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* HEADER & NAV */
+    .app-header {
+      position: sticky; top: 0; z-index: 50;
+      background: #FFFFFF; border-bottom: 1.5px solid var(--border);
+      box-shadow: 0 2px 12px rgba(15, 81, 50, 0.06);
+    }
+    .header-inner {
+      max-width: 980px; margin: 0 auto; padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-logo { height: 38px; width: auto; display: block; flex-shrink: 0; }
+    .brand-sub {
+      font-size: 0.72rem; line-height: 1.3; color: var(--text-muted); font-weight: 600;
+      border-left: 2px solid var(--border); padding-left: 10px;
+    }
+    @media (max-width: 600px) { .brand-logo { height: 32px; } .brand-sub { display: none; } }
+
+    .header-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .sync-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+      border-radius: 999px; font-size: 0.72rem; font-weight: 800;
+      background: var(--green-tint); border: 1px solid var(--border); color: var(--text-muted);
+    }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .dot-online { background: #16A34A; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2); }
+    .dot-syncing { background: #D97706; animation: pulseDot 1s infinite; }
+    .dot-offline { background: #DC2626; }
+    @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.55; } }
+
+    .icon-btn {
+      border: 1px solid var(--border); background: #FFFFFF; color: var(--green-dark);
+      font-weight: 800; font-size: 0.8rem; padding: 6px 9px; border-radius: 10px; cursor: pointer;
+    }
+    .icon-btn:hover { background: var(--green-soft); }
+    .font-control { display: inline-flex; background: var(--green-tint); border: 1px solid var(--border); border-radius: 10px; padding: 2px; }
+    .font-btn { border: none; background: transparent; color: var(--green-dark); font-weight: 800; font-size: 0.76rem; padding: 5px 8px; border-radius: 8px; cursor: pointer; }
+    .font-btn:hover { background: #FFFFFF; }
+    .mode-switch { display: inline-flex; background: var(--green-soft); border: 1px solid var(--border-strong); border-radius: 12px; padding: 3px; gap: 3px; }
+    .mode-btn { border: none; background: transparent; color: var(--green-dark); font-weight: 800; font-size: 0.78rem; padding: 6px 11px; border-radius: 9px; cursor: pointer; }
+    .mode-btn.active { background: var(--green-dark); color: #FFFFFF; box-shadow: 0 2px 6px rgba(15, 81, 50, 0.25); }
+
+    .desktop-nav { display: none; max-width: 980px; margin: 0 auto; padding: 0 14px 8px; gap: 6px; }
+    @media (min-width: 768px) {
+      .desktop-nav { display: flex; }
+      body { padding-bottom: 24px; }
+      .bottom-nav { display: none !important; }
+    }
+    .desk-nav-btn {
+      border: 1.5px solid transparent; background: var(--green-tint); color: var(--text-muted);
+      font-weight: 800; font-size: 0.84rem; padding: 8px 14px; border-radius: 12px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .desk-nav-btn.active { background: var(--green-dark); color: #FFFFFF; }
+
+    /* CARDS, PILLS, BUTTONS, FORMS */
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-sm); }
+    .card-hero {
+      background: linear-gradient(135deg, #0F5132 0%, #1B5E20 65%, #2E7D32 100%);
+      color: #FFFFFF; border: none; box-shadow: var(--shadow-md);
+    }
+    .card-title { font-size: 1.06rem; font-weight: 800; color: var(--text-main); line-height: 1.3; }
+    .card-subtitle { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px;
+      border-radius: 999px; font-size: 0.74rem; font-weight: 800; line-height: 1.2; white-space: nowrap;
+    }
+    .pill-green { background: var(--green-soft); color: var(--green-dark); border: 1px solid var(--border-strong); }
+    .pill-lime { background: #ECFCCB; color: #365314; border: 1px solid #BEF264; }
+    .pill-gold { background: var(--gold-soft); color: #855E08; border: 1px solid var(--gold-border); }
+    .pill-amber { background: var(--amber-bg); color: var(--amber-text); border: 1px solid #FCD34D; }
+    .pill-red { background: var(--red-bg); color: var(--red-text); border: 1px solid var(--red-border); }
+    .pill-slate { background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1; }
+    .pill-hero { background: rgba(255, 255, 255, 0.18); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.32); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 11px 16px; border-radius: 12px; border: 1.5px solid transparent;
+      font-weight: 800; font-size: 0.88rem; cursor: pointer;
+      transition: transform 0.1s ease, filter 0.15s ease; text-align: center; min-height: 44px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-full { width: 100%; }
+    .btn-sm { padding: 7px 11px; font-size: 0.78rem; min-height: 36px; border-radius: 10px; }
+    .btn-primary { background: var(--green-dark); color: #FFFFFF; box-shadow: 0 4px 12px rgba(15, 81, 50, 0.22); }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-wa { background: #15803D; color: #FFFFFF; box-shadow: 0 4px 12px rgba(21, 128, 61, 0.22); }
+    .btn-wa:hover { filter: brightness(1.06); }
+    .btn-lime { background: var(--green-lime); color: #143A17; }
+    .btn-gold { background: var(--gold-soft); color: #714E06; border-color: var(--gold-border); }
+    .btn-soft { background: var(--green-soft); color: var(--green-dark); border-color: var(--border-strong); }
+    .btn-outline { background: #FFFFFF; color: var(--text-main); border-color: #CBD5E1; }
+    .btn-danger-soft { background: var(--red-bg); color: var(--red-text); border-color: var(--red-border); }
+
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-label { font-size: 0.8rem; font-weight: 800; color: var(--text-muted); }
+    .input, .select, .textarea {
+      width: 100%; padding: 11px 13px; border-radius: 12px; border: 1.5px solid #CBD5E1;
+      background: #FFFFFF; font-size: 0.94rem; color: var(--text-main); outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--green-dark); box-shadow: 0 0 0 3px rgba(15, 81, 50, 0.14);
+    }
+    .input[readonly] { background: #F8FAFC; color: var(--text-muted); }
+    .input-with-btn { display: flex; gap: 6px; align-items: stretch; }
+    .input-with-btn .input { flex: 1; min-width: 0; }
+
+    .alert { padding: 12px 14px; border-radius: 14px; font-size: 0.84rem; line-height: 1.48; border: 1px solid transparent; }
+    .alert-green { background: var(--green-soft); border-color: var(--border-strong); color: #144527; }
+    .alert-gold { background: var(--gold-soft); border-color: var(--gold-border); color: #714E06; }
+    .alert-amber { background: var(--amber-bg); border-color: #FCD34D; color: var(--amber-text); }
+    .alert-red { background: var(--red-bg); border-color: var(--red-border); color: var(--red-text); }
+
+    .stat-box { background: var(--green-tint); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+    .stat-label { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-light); }
+    .stat-value { font-size: 1.2rem; font-weight: 900; color: var(--green-dark); margin-top: 3px; word-break: break-word; }
+
+    /* LIVE SEARCH ("KETIK & PILIH") & REMEMBER ME */
+    .remember-card {
+      background: linear-gradient(135deg, #FEF9E7 0%, #ECF7E9 100%);
+      border: 2px solid var(--gold); border-radius: 16px; padding: 13px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .ls-wrap { position: relative; }
+    .ls-results {
+      margin-top: 6px; border: 1.5px solid var(--border-strong); border-radius: 14px;
+      background: #FFFFFF; max-height: 310px; overflow-y: auto; box-shadow: var(--shadow-md);
+    }
+    .ls-item {
+      width: 100%; text-align: left; background: transparent; border: none;
+      border-bottom: 1px solid #EEF2EE; padding: 11px 13px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .ls-item:last-child { border-bottom: none; }
+    .ls-item:hover, .ls-item:focus { background: var(--green-soft); outline: none; }
+    .ls-selected-card {
+      background: var(--green-soft); border: 2px solid var(--green-dark);
+      border-radius: 14px; padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+
+    /* TABLES */
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 14px; background: #FFFFFF; }
+    table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 0.84rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #EEF2EE; vertical-align: middle; }
+    th { background: var(--green-tint); font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; color: var(--green-dark); white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+
+    /* COUNTDOWN, QUICK MENU, CHIPS, TOGGLES */
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    .cd-box { background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 12px; padding: 8px 4px; text-align: center; }
+    .cd-num { font-size: 1.35rem; font-weight: 900; line-height: 1.1; display: block; }
+    .cd-lbl { font-size: 0.68rem; font-weight: 700; opacity: 0.92; text-transform: uppercase; }
+
+    .quick-card {
+      background: #FFFFFF; border: 1.5px solid var(--border); border-radius: 16px; padding: 14px 10px;
+      text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px;
+      font-weight: 800; font-size: 0.84rem; color: var(--green-dark);
+    }
+    .quick-card:hover { border-color: var(--green-mid); background: var(--green-tint); }
+    .quick-icon { font-size: 1.65rem; line-height: 1; }
+
+    .chip-row { display: flex; gap: 7px; flex-wrap: wrap; }
+    .chip { border: 1.5px solid var(--border); background: #FFFFFF; color: var(--text-muted); font-weight: 800; font-size: 0.78rem; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
+    .chip.active { background: var(--green-dark); color: #FFFFFF; border-color: var(--green-dark); }
+
+    .seg-group { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; background: var(--green-tint); padding: 4px; border-radius: 14px; border: 1px solid var(--border); }
+    .seg-btn { border: none; background: transparent; color: var(--text-muted); font-weight: 800; font-size: 0.84rem; padding: 9px 8px; border-radius: 10px; cursor: pointer; }
+    .seg-btn.active { background: var(--green-dark); color: #FFFFFF; box-shadow: 0 2px 8px rgba(15, 81, 50, 0.24); }
+
+    .toggle-wrap { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+    .toggle-input {
+      appearance: none; width: 44px; height: 24px; background: #CBD5E1; border-radius: 999px;
+      position: relative; cursor: pointer; transition: background 0.2s ease; flex-shrink: 0;
+    }
+    .toggle-input::after {
+      content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px;
+      background: #FFFFFF; border-radius: 50%; transition: transform 0.2s ease; box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+    }
+    .toggle-input:checked { background: var(--green-dark); }
+    .toggle-input:checked::after { transform: translateX(20px); }
+    .switch-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 12px; background: var(--green-tint); border: 1px solid var(--border); cursor: pointer;
+    }
+
+    /* TICKET & PIN HERO */
+    .ticket-card { background: #FFFFFF; border: 3px solid var(--green-dark); border-radius: 24px; overflow: hidden; box-shadow: 0 14px 36px rgba(15, 81, 50, 0.18); }
+    .ticket-header { background: var(--green-soft); border-bottom: 2px dashed var(--border-strong); padding: 16px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+    .ticket-body { padding: 22px 16px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+    .ticket-num-label { font-size: 0.84rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-light); }
+    .ticket-num-giant { font-size: 5.5rem; font-weight: 900; line-height: 0.95; color: var(--green-dark); letter-spacing: -0.03em; }
+    .ticket-time-box { width: 100%; background: var(--gold-soft); border: 2.5px solid var(--gold); border-radius: 18px; padding: 14px 12px; }
+    .ticket-time-label { display: block; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #855E08; }
+    .ticket-time-giant { display: block; font-size: 2.25rem; font-weight: 900; line-height: 1.15; color: #5C3F00; margin-top: 2px; }
+    .ticket-time-note { display: block; font-size: 0.8rem; font-weight: 700; color: #855E08; margin-top: 4px; }
+    .ticket-info-box { width: 100%; padding: 12px 14px; border-radius: 14px; background: #F8FAFC; border: 1px solid #E2E8F0; text-align: left; }
+
+    .pin-hero-box {
+      background: linear-gradient(135deg, #F4F9F4 0%, #E7F5E5 100%);
+      border: 2.5px solid var(--green-dark); border-radius: 20px; padding: 22px 14px;
+      text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .pin-hero-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: clamp(2.6rem, 10vw, 4.2rem); font-weight: 900; letter-spacing: 0.22em; padding-left: 0.22em;
+      color: var(--green-dark); line-height: 1.05; user-select: all;
+    }
+    .pin-badge {
+      display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 900; font-size: 0.92rem; letter-spacing: 0.1em; padding: 4px 9px;
+      border-radius: 8px; background: var(--green-soft); color: var(--green-dark); border: 1px solid var(--border-strong);
+    }
+
+    /* WASTE CATALOG, BEDA TIPIS, QUIZ */
+    .waste-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 600px) { .waste-grid { grid-template-columns: 1fr; } }
+    .waste-card {
+      background: #FFFFFF; border: 1.5px solid var(--border); border-radius: 16px; padding: 13px;
+      cursor: pointer; display: flex; flex-direction: column; gap: 6px; text-align: left;
+    }
+    .waste-card:hover { border-color: var(--green-mid); background: var(--green-tint); }
+    .waste-name { font-size: 0.96rem; font-weight: 900; color: var(--green-dark); }
+    .waste-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.45; }
+    .hl { background: #FEF08A; color: #713F12; padding: 0 2px; border-radius: 4px; }
+
+    .compare-card { background: #FFFFFF; border: 1.5px solid var(--border); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .compare-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    .compare-item { background: var(--green-tint); border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #CBD5E1; background: #FFFFFF; font-weight: 700; cursor: pointer; }
+    .quiz-opt.correct { background: var(--green-soft); border-color: var(--green-mid); color: var(--green-dark); }
+    .quiz-opt.wrong { background: var(--red-bg); border-color: var(--red-text); color: var(--red-text); }
+
+    /* PRESENSI, CANVAS, SUBTABS, PAGINATION */
+    .service-badge {
+      width: 40px; height: 40px; border-radius: 12px; background: var(--green-dark); color: #FFFFFF;
+      font-weight: 900; font-size: 1rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .sig-thumb { height: 40px; width: 100px; object-fit: contain; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 8px; padding: 2px; display: block; }
+    .sig-pad-wrap { width: 100%; height: 200px; border: 2px dashed var(--green-mid); border-radius: 14px; background: #FFFFFF; position: relative; overflow: hidden; touch-action: none; }
+    #sigCanvas { width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; }
+
+    .subtab-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+    .subtab-btn {
+      border: 1.5px solid var(--border); background: #FFFFFF; color: var(--text-muted);
+      font-weight: 800; font-size: 0.8rem; padding: 9px 13px; border-radius: 12px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .subtab-btn.active { background: var(--green-dark); color: #FFFFFF; border-color: var(--green-dark); }
+
+    .pagination-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-top: 6px; }
+
+    /* BOTTOM NAV, FOOTER, DEV BADGE */
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 60; background: #FFFFFF; border-top: 1.5px solid var(--border); box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08); }
+    .bottom-nav-inner { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 6px 4px; gap: 2px; }
+    .nav-item { border: none; background: transparent; color: var(--text-light); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px 2px; border-radius: 12px; cursor: pointer; font-size: 0.68rem; font-weight: 800; }
+    .nav-item .nav-ico { font-size: 1.25rem; line-height: 1; }
+    .nav-item.active { background: var(--green-soft); color: var(--green-dark); }
+
+    .app-footer { max-width: 980px; margin: 10px auto 18px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+    .dev-badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px;
+      background: #FFFFFF; border: 1.5px solid var(--border-strong); font-size: 0.78rem; font-weight: 800; color: var(--green-dark); box-shadow: var(--shadow-sm);
+    }
+    .dev-pulse { width: 9px; height: 9px; border-radius: 50%; background: #22C55E; animation: devPulse 1.8s infinite; }
+    @keyframes devPulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    /* MODAL & TOAST */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(15, 23, 42, 0.58); display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .modal-box { width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto; background: #FFFFFF; border-radius: 20px; padding: 18px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25); }
+    .toast-wrap { position: fixed; top: 74px; left: 50%; transform: translateX(-50%); z-index: 120; width: calc(100% - 28px); max-width: 440px; pointer-events: none; display: flex; flex-direction: column; gap: 8px; }
+    .toast { background: #0F172A; color: #FFFFFF; padding: 11px 14px; border-radius: 14px; font-size: 0.85rem; font-weight: 700; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25); display: flex; align-items: center; gap: 8px; }
+
+    /* PRINT */
+    .print-header, .print-sign-grid { display: none; }
+    @media print {
+      body { background: #FFFFFF !important; padding-bottom: 0 !important; }
+      .app-header, .bottom-nav, .app-footer, .no-print,
+      #wargaModeView, #adminLoginCard, #adminNavBar,
+      #admin-tab-presensi, #admin-tab-timbang, #admin-tab-nasabah,
+      #admin-tab-genpin, #admin-tab-pengaturan { display: none !important; }
+      #adminModeView, #adminDashboard, #admin-tab-laporan { display: block !important; }
+      .card { border: none !important; box-shadow: none !important; padding: 0 !important; }
+      .print-header { display: flex !important; align-items: center; justify-content: space-between; gap: 14px; border-bottom: 3px double #0F5132; padding-bottom: 12px; margin-bottom: 16px; }
+      .print-sign-grid { display: grid !important; grid-template-columns: repeat(2, 1fr); gap: 32px; margin-top: 32px; text-align: center; font-size: 0.84rem; page-break-inside: avoid; }
+      .table-wrap { overflow: visible !important; border: 1px solid #94A3B8 !important; }
+      table { min-width: 0 !important; font-size: 0.78rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-wrap">
+        <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 74" role="img" aria-label="Logo Bank Sampah Sawo Kecik">
+          <g transform="translate(4, 6)">
+            <path d="M12 22 C8 8, 22 2, 34 10 C28 19, 20 24, 12 22 Z" fill="#8CC63F"/>
+            <path d="M31 24 C32 11, 46 6, 54 14 C49 23, 40 27, 31 24 Z" fill="#1B5E20"/>
+            <rect x="6" y="26" width="46" height="6" rx="3" fill="#0F5132"/>
+            <path d="M11 34 H47 L43 56 C42.5 59, 40 61, 37 61 H21 C18 61, 15.5 59, 15 56 Z" fill="#0F5132"/>
+            <path d="M18 42 Q29 47 40 42" fill="none" stroke="#D4AF37" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+          <text x="72" y="25" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="3.5" fill="#0F5132">BANK SAMPAH</text>
+          <text x="70" y="57" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="29" font-weight="900" letter-spacing="-0.5">
+            <tspan fill="#0F5132">SAWO</tspan><tspan fill="#8CC63F">KECIK</tspan>
+          </text>
+          <path d="M235 28 C236 18, 246 14, 253 19 C249 26, 242 29, 235 28 Z" fill="#D4AF37"/>
+        </svg>
+        <div class="brand-sub">
+          RW 63 Perum Candi Gebang Permai<br />
+          Setor Setiap Sabtu • 09.00 – 12.00 WIB
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div id="syncStatusPill" class="sync-pill" title="Status koneksi Google Sheet">
+          <span id="syncDot" class="status-dot dot-syncing"></span>
+          <span id="syncText">Menyinkronkan...</span>
+        </div>
+        <button id="btnRefreshData" type="button" class="icon-btn" title="Segarkan data dari Google Sheet">🔄</button>
+        <div class="font-control" aria-label="Pengatur ukuran teks">
+          <button id="btnFontDec" type="button" class="font-btn" title="Perkecil huruf">A-</button>
+          <button id="btnFontInc" type="button" class="font-btn" title="Perbesar huruf">A+</button>
+        </div>
+        <div class="mode-switch" role="tablist">
+          <button id="btnSwitchWarga" type="button" class="mode-btn active">Warga</button>
+          <button id="btnSwitchAdmin" type="button" class="mode-btn">Admin</button>
+        </div>
+      </div>
+    </div>
+
+    <nav id="wargaDesktopNav" class="desktop-nav" aria-label="Navigasi desktop warga">
+      <button type="button" class="desk-nav-btn active" data-warga-tab="beranda">🏠 Beranda</button>
+      <button type="button" class="desk-nav-btn" data-warga-tab="daftar">🎫 Daftar</button>
+      <button type="button" class="desk-nav-btn" data-warga-tab="pilah">♻️ Sampah (29)</button>
+      <button type="button" class="desk-nav-btn" data-warga-tab="woro">📢 Woro-Woro</button>
+      <button type="button" class="desk-nav-btn" data-warga-tab="saldo">💰 Cek Saldo</button>
+    </nav>
+  </header>
+
+  <div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+
+  <main class="container">
+    <!-- =======================================================================
+         MODE WARGA (5 TAB)
+         ======================================================================= -->
+    <div id="wargaModeView" class="stack">
+
+      <!-- TAB 1: BERANDA -->
+      <section id="warga-tab-beranda" class="warga-panel stack">
+        <div class="card card-hero">
+          <div class="row-between">
+            <span id="heroStatusBadge" class="pill pill-hero">⏳ Jadwal Pengumpulan Sampah</span>
+            <span id="heroNextDatePill" class="pill pill-hero">Sabtu, -</span>
+          </div>
+          <h1 style="font-size:1.28rem;font-weight:900;margin-top:10px;line-height:1.25;">
+            Pengumpulan Sampah Setiap Hari Sabtu — Mulai Jam 09.00 – 12.00 WIB
+          </h1>
+          <p style="font-size:0.84rem;color:#E2F8E3;margin-top:5px;">
+            Perum Candi Gebang Permai RW 63, Wedomartani, Ngemplak, Sleman, Yogyakarta. Pendaftaran antrean dibuka H-1 setiap hari Jumat (kuota 30 nasabah).
+          </p>
+          <div class="countdown-grid" aria-label="Hitung mundur jadwal buka Sabtu">
+            <div class="cd-box"><span id="cdDays" class="cd-num">0</span><span class="cd-lbl">Hari</span></div>
+            <div class="cd-box"><span id="cdHours" class="cd-num">00</span><span class="cd-lbl">Jam</span></div>
+            <div class="cd-box"><span id="cdMins" class="cd-num">00</span><span class="cd-lbl">Menit</span></div>
+            <div class="cd-box"><span id="cdSecs" class="cd-num">00</span><span class="cd-lbl">Detik</span></div>
+          </div>
+        </div>
+
+        <div class="card stack" style="gap:10px;">
+          <div class="row-between">
+            <div>
+              <h2 class="card-title">Kuota Pendaftar Sabtu Ini</h2>
+              <p id="homeQuotaSub" class="card-subtitle">Pengumpulan setiap Sabtu mulai jam 09.00 WIB • Daftar antrean H-1 Jumat.</p>
+            </div>
+            <span id="homeQuotaBadge" class="pill pill-green">0 / 30 Nasabah</span>
+          </div>
+          <div style="width:100%;height:12px;background:#E2E8F0;border-radius:999px;overflow:hidden;">
+            <div id="homeQuotaBar" style="height:100%;width:0%;background:linear-gradient(90deg,#0F5132,#D4AF37);border-radius:999px;transition:width 0.3s ease;"></div>
+          </div>
+          <div class="grid-2">
+            <button type="button" class="btn btn-primary btn-full" data-goto-warga="daftar">🎫 Daftar Setor Sekarang</button>
+            <button id="btnShareAppWA" type="button" class="btn btn-soft btn-full">📲 Bagikan Aplikasi ke WhatsApp</button>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <button type="button" class="quick-card" data-goto-warga="daftar"><span class="quick-icon">🎫</span><span>Daftar Setor</span></button>
+          <button type="button" class="quick-card" data-goto-warga="saldo"><span class="quick-icon">💰</span><span>Cek Saldo</span></button>
+          <button type="button" class="quick-card" data-goto-warga="pilah"><span class="quick-icon">♻️</span><span>Katalog 29 Sampah</span></button>
+          <button type="button" class="quick-card" data-goto-warga="woro"><span class="quick-icon">📢</span><span>Woro-Woro</span></button>
+        </div>
+
+        <div class="card stack" style="gap:10px;">
+          <div class="row-between">
+            <h2 class="card-title">📢 Woro-Woro Terbaru Pengurus</h2>
+            <button type="button" class="btn btn-soft btn-sm" data-goto-warga="woro">Lihat Semua</button>
+          </div>
+          <div id="homeWoroPreview" class="stack" style="gap:10px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: DAFTAR SETOR (LIVE SEARCH 250+ NASABAH + INGAT NAMA + AUTO WA) -->
+      <section id="warga-tab-daftar" class="warga-panel stack hidden">
+        <div class="card stack">
+          <div class="row-between">
+            <div>
+              <h2 class="card-title">🎫 Pendaftaran Setor (Kuota 30 Nasabah)</h2>
+              <p id="regSessionLabel" class="card-subtitle">Sesi Pengumpulan: Sabtu, - (09.00 – 12.00 WIB)</p>
+            </div>
+            <span id="regQuotaPill" class="pill pill-green">0 / 30 Nasabah</span>
+          </div>
+
+          <div class="alert alert-green row-between">
+            <div style="flex:1;min-width:210px;">
+              <strong>Status Pendaftaran:</strong> <span id="regOpenStatusText">Menunggu</span><br />
+              <span style="font-size:0.78rem;">Pengumpulan sampah <b>setiap hari Sabtu mulai jam 09.00 WIB</b>. Pendaftaran H-1 hari <b>Jumat</b>, interval <b>6 menit</b> (09:00 – 11:54 WIB). Pelayanan mengikuti <b>urutan presensi kedatangan</b>.</span>
+            </div>
+            <label class="toggle-wrap" title="Aktifkan untuk uji coba pendaftaran kapan saja">
+              <input id="toggleUjiCobaDaftar" type="checkbox" class="toggle-input" />
+              <span style="font-size:0.76rem;font-weight:800;color:var(--green-dark);">Mode Uji Coba<br/>(Buka Pendaftaran)</span>
+            </label>
+          </div>
+
+          <div id="regClosedAlert" class="alert alert-amber hidden">
+            <strong>⏰ Pendaftaran Belum Dibuka.</strong> Pendaftaran antrean setor otomatis dibuka H-1 setiap <b>Hari Jumat</b> sebelum pengumpulan hari Sabtu mulai jam 09.00 WIB. Aktifkan sakelar <i>"Mode Uji Coba"</i> di atas untuk mencoba sekarang.
+          </div>
+
+          <div id="regFullAlert" class="alert alert-red hidden">
+            <strong>🚫 Kuota 30 Nasabah Sudah Penuh!</strong> Silakan mendaftar kembali pada hari Jumat minggu depan.
+          </div>
+
+          <!-- Shortcut Ingat Nama Saya -->
+          <div id="regRememberBox" class="remember-card hidden">
+            <div>
+              <div style="font-size:0.72rem;font-weight:800;color:#855E08;text-transform:uppercase;">⚡ Ingat Nama Saya</div>
+              <div id="regRememberText" style="font-weight:900;color:var(--green-dark);font-size:0.94rem;">-</div>
+            </div>
+            <div class="row-wrap">
+              <button id="btnRegUseRemember" type="button" class="btn btn-primary btn-sm">✓ Pilih Saya</button>
+              <button id="btnRegForget" type="button" class="btn btn-outline btn-sm">Ganti Nama</button>
+            </div>
+          </div>
+
+          <!-- Form Live Search & Daftar -->
+          <form id="formDaftarSetor" class="stack" style="gap:12px;">
+            <div id="regSearchContainer" class="form-group ls-wrap">
+              <label for="regSearchInput" class="form-label">Cari &amp; Pilih Nama Nasabah (Ketik &amp; Pilih)</label>
+              <input id="regSearchInput" type="search" class="input" autocomplete="off" placeholder="Ketik nama, nomor buku (mis. 441 / 001), atau alamat..." />
+              <div id="regSearchResults" class="ls-results hidden"></div>
+            </div>
+
+            <!-- Kartu Nasabah Terpilih -->
+            <div id="regSelectedCard" class="ls-selected-card hidden">
+              <div>
+                <div class="row-wrap">
+                  <strong id="regSelName" style="font-size:1rem;color:var(--green-dark);">-</strong>
+                  <span id="regSelStatusBadge" class="pill pill-green">Aktif</span>
+                </div>
+                <div id="regSelAddr" style="font-size:0.82rem;color:var(--text-muted);margin-top:2px;">-</div>
+              </div>
+              <button id="btnRegChangeSelection" type="button" class="btn btn-outline btn-sm">✏️ Ganti Nama</button>
+            </div>
+
+            <!-- Peringatan Jika Nasabah Non Aktif -->
+            <div id="regNonAktifAlert" class="alert alert-red hidden stack" style="gap:8px;">
+              <div><strong>⛔ Keanggotaan Sedang Non Aktif.</strong> Mohon maaf, akun nasabah ini berstatus <b>Non Aktif</b> sehingga belum dapat mendaftar setor sampah. Silakan hubungi pengurus untuk aktivasi kembali.</div>
+              <button id="btnRegHubungiAktifkan" type="button" class="btn btn-wa btn-sm">💬 Hubungi Pengurus via WA</button>
+            </div>
+
+            <!-- Auto-Lengkapi No. WA Jika Kosong -->
+            <div id="regMissingWaBox" class="alert alert-gold hidden stack" style="gap:6px;">
+              <label for="regAutoWaInput" style="font-weight:800;font-size:0.82rem;">📱 No. WA Anda belum tercatat. Isi No. WA (08... / 628...) agar otomatis tersimpan:</label>
+              <input id="regAutoWaInput" type="tel" class="input" placeholder="Contoh: 0812-3456-7890 (Opsional, dianjurkan)" />
+            </div>
+
+            <button id="btnSubmitDaftar" type="submit" class="btn btn-primary btn-full" style="padding:13px;" disabled>
+              🎫 Daftar Setor Sekarang
+            </button>
+            <button id="btnViewExistingTicket" type="button" class="btn btn-soft btn-full hidden">
+              👁️ Lihat Tiket Saya (Sudah Terdaftar)
+            </button>
+          </form>
+        </div>
+
+        <!-- KARTU TIKET ANTREAN DIGITAL RAKSASA -->
+        <div id="regTicketCard" class="ticket-card hidden">
+          <div class="ticket-header">
+            <svg style="height:40px;width:auto;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 74" role="img" aria-label="Logo Bank Sampah Sawo Kecik">
+              <g transform="translate(4, 6)">
+                <path d="M12 22 C8 8, 22 2, 34 10 C28 19, 20 24, 12 22 Z" fill="#8CC63F"/>
+                <path d="M31 24 C32 11, 46 6, 54 14 C49 23, 40 27, 31 24 Z" fill="#1B5E20"/>
+                <rect x="6" y="26" width="46" height="6" rx="3" fill="#0F5132"/>
+                <path d="M11 34 H47 L43 56 C42.5 59, 40 61, 37 61 H21 C18 61, 15.5 59, 15 56 Z" fill="#0F5132"/>
+                <path d="M18 42 Q29 47 40 42" fill="none" stroke="#D4AF37" stroke-width="2.6" stroke-linecap="round"/>
+              </g>
+              <text x="72" y="25" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="3.5" fill="#0F5132">BANK SAMPAH</text>
+              <text x="70" y="57" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="29" font-weight="900" letter-spacing="-0.5">
+                <tspan fill="#0F5132">SAWO</tspan><tspan fill="#8CC63F">KECIK</tspan>
+              </text>
+              <path d="M235 28 C236 18, 246 14, 253 19 C249 26, 242 29, 235 28 Z" fill="#D4AF37"/>
+            </svg>
+            <div style="font-size:0.8rem;font-weight:800;color:var(--green-dark);">RW 63 Perum Candi Gebang Permai</div>
+            <div id="ticketSessionDate" class="pill pill-green">Sabtu, -</div>
+          </div>
+
+          <div class="ticket-body">
+            <div>
+              <div class="ticket-num-label">NOMOR DAFTAR</div>
+              <div id="ticketQueueNumber" class="ticket-num-giant">01</div>
+            </div>
+            <div class="ticket-time-box">
+              <span class="ticket-time-label">JAM KEDATANGAN</span>
+              <span id="ticketRecommendedTime" class="ticket-time-giant">09:00 WIB</span>
+              <span class="ticket-time-note">Harap hadir 5 menit sebelumnya</span>
+            </div>
+            <div class="ticket-info-box">
+              <div style="font-size:0.72rem;font-weight:800;color:#64748B;">NAMA NASABAH</div>
+              <div id="ticketNasabahName" style="font-size:1.06rem;font-weight:900;color:#0F172A;">-</div>
+              <div id="ticketNasabahAddr" style="font-size:0.84rem;color:#475569;margin-top:2px;">-</div>
+            </div>
+            <div class="alert alert-green" style="width:100%;text-align:left;font-size:0.82rem;">
+              <strong>ℹ️ Catatan:</strong> Pelayanan timbangan mengikuti <b>urutan presensi kedatangan di lokasi</b>.
+            </div>
+            <a id="btnSendTicketWA" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-full" style="padding:14px;font-size:0.95rem;">
+              📲 Kirim Tiket ke WhatsApp
+            </a>
+            <button id="btnCopyTicketWA" type="button" class="btn btn-soft btn-full btn-sm">📋 Salin Teks Tiket</button>
+          </div>
+        </div>
+
+        <div class="card stack" style="gap:10px;">
+          <div class="row-between">
+            <h3 class="card-title">Daftar Pendaftar Sesi Sabtu Ini</h3>
+            <span id="wargaRegCountPill" class="pill pill-slate">0 Orang</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>No.</th><th>Nama &amp; Alamat</th><th>Jam Kedatangan</th></tr>
+              </thead>
+              <tbody id="wargaRegListBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SAMPAH (29 JENIS + 6 BEDA TIPIS + KUIS 10 SOAL) -->
+      <section id="warga-tab-pilah" class="warga-panel stack hidden">
+        <div class="card stack" style="gap:12px;">
+          <div>
+            <h2 class="card-title">♻️ Panduan 29 Jenis Sampah Terpilah</h2>
+            <p class="card-subtitle">Cari nama barang rumah tangga untuk tahu kategori pilahan &amp; estimasi harga per kg.</p>
+          </div>
+
+          <div class="subtab-bar">
+            <button type="button" class="subtab-btn active" data-pilah-sub="katalog">🔍 Katalog (29)</button>
+            <button type="button" class="subtab-btn" data-pilah-sub="beda">⚖️ 6 Beda Tipis</button>
+            <button type="button" class="subtab-btn" data-pilah-sub="kuis">🎯 Kuis 10 Soal</button>
+          </div>
+
+          <div id="pilah-sub-katalog" class="stack" style="gap:12px;">
+            <input id="wasteSearchInput" type="search" class="input" placeholder="🔍 Ketik misal: botol shampo, indomie, kaleng larutan, ember, jelantah..." />
+            <div id="wasteGroupFilters" class="chip-row"></div>
+            <div class="row-between">
+              <span id="wasteCountLabel" style="font-size:0.8rem;font-weight:800;color:var(--text-muted);">Menampilkan 29 kategori</span>
+              <button id="btnClearWasteSearch" type="button" class="btn btn-outline btn-sm hidden">✕ Reset</button>
+            </div>
+            <div id="wasteCardsContainer" class="waste-grid"></div>
+          </div>
+
+          <div id="pilah-sub-beda" class="stack hidden" style="gap:12px;">
+            <div class="alert alert-green"><strong>💡 6 Perbandingan Praktis:</strong> Pasangan sampah yang sering tertukar saat memilah di rumah.</div>
+            <div id="bedaTipisContainer" class="stack" style="gap:12px;"></div>
+          </div>
+
+          <div id="pilah-sub-kuis" class="stack hidden" style="gap:12px;">
+            <div class="row-between">
+              <span id="quizProgressBadge" class="pill pill-green">Soal 1 / 10</span>
+              <span id="quizScoreBadge" class="pill pill-lime">Skor: 0</span>
+            </div>
+            <div id="quizCardArea" class="stack" style="gap:10px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: WORO-WORO -->
+      <section id="warga-tab-woro" class="warga-panel stack hidden">
+        <div class="card stack" style="gap:12px;">
+          <div>
+            <h2 class="card-title">📢 Ruang Woro-Woro Pengurus RW 63</h2>
+            <p class="card-subtitle">Pengumuman resmi terbaru dari pengurus Bank Sampah Sawo Kecik.</p>
+          </div>
+          <div id="wargaWoroList" class="stack" style="gap:12px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: CEK SALDO (LIVE SEARCH + INGAT NAMA + NON AKTIF BOLEH CEK + LUPA PIN) -->
+      <section id="warga-tab-saldo" class="warga-panel stack hidden">
+        <div class="card stack" style="gap:12px;">
+          <div>
+            <h2 class="card-title">💰 Cek Saldo Tabungan Sampah</h2>
+            <p class="card-subtitle">Gunakan kotak pencarian cepat lalu masukkan PIN pribadi Anda.</p>
+          </div>
+
+          <div id="saldoRememberBox" class="remember-card hidden">
+            <div>
+              <div style="font-size:0.72rem;font-weight:800;color:#855E08;text-transform:uppercase;">⚡ Ingat Nama Saya</div>
+              <div id="saldoRememberText" style="font-weight:900;color:var(--green-dark);font-size:0.94rem;">-</div>
+            </div>
+            <div class="row-wrap">
+              <button id="btnSaldoUseRemember" type="button" class="btn btn-primary btn-sm">✓ Pilih Saya</button>
+              <button id="btnSaldoForget" type="button" class="btn btn-outline btn-sm">Ganti Nama</button>
+            </div>
+          </div>
+
+          <form id="formCekSaldo" class="stack" style="gap:12px;">
+            <div id="saldoSearchContainer" class="form-group ls-wrap">
+              <label for="saldoSearchInput" class="form-label">Cari &amp; Pilih Nama Nasabah</label>
+              <input id="saldoSearchInput" type="search" class="input" autocomplete="off" placeholder="Ketik nama, nomor buku (mis. 441 / 001), atau alamat..." />
+              <div id="saldoSearchResults" class="ls-results hidden"></div>
+            </div>
+
+            <div id="saldoSelectedCard" class="ls-selected-card hidden">
+              <div>
+                <div class="row-wrap">
+                  <strong id="saldoSelName" style="font-size:1rem;color:var(--green-dark);">-</strong>
+                  <span id="saldoSelStatusBadge" class="pill pill-green">Aktif</span>
+                </div>
+                <div id="saldoSelAddr" style="font-size:0.82rem;color:var(--text-muted);margin-top:2px;">-</div>
+              </div>
+              <button id="btnSaldoChangeSelection" type="button" class="btn btn-outline btn-sm">✏️ Ganti Nama</button>
+            </div>
+
+            <div class="form-group">
+              <label for="saldoPinInput" class="form-label">PIN Pribadi (4–6 Digit)</label>
+              <input id="saldoPinInput" type="password" inputmode="numeric" class="input" placeholder="Masukkan PIN Anda..." required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">🔓 Buka Saldo Saya</button>
+            <button id="btnLupaPinWA" type="button" class="btn btn-outline btn-full">
+              🔑 Lupa PIN? Minta Bantuan Pengurus (WA)
+            </button>
+          </form>
+
+          <div id="saldoResultArea" class="stack hidden" style="gap:12px;margin-top:6px;">
+            <div class="card card-hero">
+              <div class="row-between">
+                <div class="row-wrap">
+                  <span class="pill pill-hero">💳 Buku Tabungan Digital</span>
+                  <span id="saldoCardStatusBadge" class="pill pill-red hidden">Non Aktif</span>
+                </div>
+                <button id="btnCloseSaldo" type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;">Tutup</button>
+              </div>
+              <div id="saldoOwnerName" style="font-size:1.12rem;font-weight:900;margin-top:8px;">-</div>
+              <div id="saldoOwnerAddr" style="font-size:0.8rem;color:#E2F8E3;">-</div>
+              <div style="margin-top:12px;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;opacity:0.9;">Total Saldo Nasabah</div>
+              <div id="saldoTotalRupiah" style="font-size:2rem;font-weight:900;line-height:1.15;">Rp 0</div>
+              <div id="saldoMetaText" style="font-size:0.8rem;color:#E2F8E3;margin-top:4px;">-</div>
+            </div>
+
+            <div class="stack" style="gap:8px;">
+              <h3 class="card-title">Riwayat Setoran</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Tanggal</th><th>Jenis Sampah</th><th class="text-right">Berat</th><th class="text-right">Bagian Nasabah</th></tr>
+                  </thead>
+                  <tbody id="saldoHistoryBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =======================================================================
+         MODE ADMIN (6 TAB)
+         ======================================================================= -->
+    <div id="adminModeView" class="stack hidden">
+
+      <div id="adminLoginCard" class="card stack" style="max-width:460px;margin:16px auto;">
+        <div class="text-center">
+          <div style="font-size:2.2rem;">🔐</div>
+          <h2 class="card-title" style="margin-top:4px;">Panel Pengurus / Admin</h2>
+          <p class="card-subtitle">Bank Sampah Sawo Kecik RW 63 Perum Candi Gebang Permai</p>
+        </div>
+        <form id="formAdminLogin" class="stack" style="gap:12px;">
+          <div class="form-group">
+            <label for="adminPasswordInput" class="form-label">Password Admin</label>
+            <input id="adminPasswordInput" type="password" class="input" placeholder="Masukkan password pengurus..." required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Masuk Panel Admin</button>
+        </form>
+      </div>
+
+      <div id="adminDashboard" class="stack hidden">
+        <div id="adminNavBar" class="card stack" style="gap:10px;padding:12px;">
+          <div class="row-between">
+            <span class="pill pill-green">🛡️ Mode Pengurus Aktif</span>
+            <button id="btnAdminLogout" type="button" class="btn btn-danger-soft btn-sm">Keluar Admin</button>
+          </div>
+          <div class="subtab-bar">
+            <button type="button" class="subtab-btn active" data-admin-tab="presensi">✍️ Presensi</button>
+            <button type="button" class="subtab-btn" data-admin-tab="timbang">⚖️ Catat Setoran</button>
+            <button type="button" class="subtab-btn" data-admin-tab="nasabah">👥 Bank Data</button>
+            <button type="button" class="subtab-btn" data-admin-tab="genpin">🔑 Generator PIN</button>
+            <button type="button" class="subtab-btn" data-admin-tab="laporan">📢 Woro &amp; Laporan</button>
+            <button type="button" class="subtab-btn" data-admin-tab="pengaturan">⚙️ Pengaturan</button>
+          </div>
+        </div>
+
+        <!-- ADMIN TAB 1: PRESENSI -->
+        <section id="admin-tab-presensi" class="admin-panel stack">
+          <div class="card stack" style="gap:10px;">
+            <div class="row-between">
+              <div>
+                <h2 class="card-title">✍️ Presensi Kedatangan (Hari Sabtu)</h2>
+                <p id="adminPresensiSubtitle" class="card-subtitle">Sesi Pengumpulan: Sabtu, - (09.00 – 12.00 WIB)</p>
+              </div>
+              <div class="row-wrap">
+                <span id="presensiStatsBadge" class="pill pill-green">Hadir: 0 / 0 (Kuota 30)</span>
+                <button id="btnCopyRekapGrupWA" type="button" class="btn btn-lime btn-sm">📋 Salin Rekap Daftar ke Grup WA</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card stack" style="gap:10px;border-color:var(--border-strong);">
+            <div class="row-between">
+              <div>
+                <span class="pill pill-green" style="margin-bottom:4px;">🟢 Urutan Dilayani di Meja Timbang</span>
+                <h3 class="card-title">Sudah Hadir — Urutan Pelayanan (#1, #2, #3...)</h3>
+              </div>
+              <span id="hadirCountPill" class="pill pill-lime">0 Hadir</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Urutan</th><th>Jam Hadir</th><th>Nama &amp; Asal No. Daftar</th><th>TTD</th><th>Status</th></tr>
+                </thead>
+                <tbody id="adminSudahHadirBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card stack" style="gap:10px;">
+            <div class="row-between">
+              <div>
+                <span class="pill pill-amber" style="margin-bottom:4px;">⏳ Menunggu Kedatangan</span>
+                <h3 class="card-title">Belum Hadir (Dari Daftar Jumat)</h3>
+              </div>
+              <span id="belumHadirCountPill" class="pill pill-slate">0 Menunggu</span>
+            </div>
+            <input id="searchPresensiInput" type="search" class="input" placeholder="🔍 Cari cepat nama, alamat, atau nomor daftar Jumat..." />
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>No. Daftar</th><th>Nama &amp; Alamat</th><th>Jam Pas</th><th class="text-right">Aksi</th></tr>
+                </thead>
+                <tbody id="adminBelumHadirBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ADMIN TAB 2: CATAT SETORAN (GRAM) -->
+        <section id="admin-tab-timbang" class="admin-panel stack hidden">
+          <div class="card stack" style="gap:12px;">
+            <div class="row-between">
+              <div>
+                <h2 class="card-title">⚖️ Catat Setoran Timbangan (Satuan Gram)</h2>
+                <p class="card-subtitle">Mengutamakan nasabah yang Sudah Hadir sesuai Urutan Pelayanan (#1, #2, #3...).</p>
+              </div>
+              <span id="timbangShareBadge" class="pill pill-green">Bagi Hasil: 80% Nasabah / 20% Kas</span>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="timbangTanggalInput" class="form-label">Tanggal Penyetoran</label>
+                <input id="timbangTanggalInput" type="date" class="input" />
+              </div>
+              <div class="form-group">
+                <label for="timbangFilterNas" class="form-label">Cari Cepat Nasabah Aktif Lainnya (Opsional)</label>
+                <input id="timbangFilterNas" type="search" class="input" placeholder="Ketik nama / nomor buku..." />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="timbangNasabahSelect" class="form-label">Pilih Nasabah (Urutan Presensi di Atas)</label>
+              <select id="timbangNasabahSelect" class="select"></select>
+            </div>
+
+            <div class="alert alert-green stack" style="gap:10px;">
+              <strong>Tambah Item Sampah Hasil Timbangan</strong>
+              <div class="grid-3" style="align-items:end;">
+                <div class="form-group">
+                  <label for="timbangJenisSelect" class="form-label">Jenis Sampah (29 Kategori)</label>
+                  <select id="timbangJenisSelect" class="select"></select>
+                </div>
+                <div class="form-group">
+                  <label for="timbangGramInput" class="form-label">Berat (GRAM)</label>
+                  <input id="timbangGramInput" type="number" min="1" step="1" class="input" placeholder="Misal: 1500" />
+                </div>
+                <div class="form-group">
+                  <label for="timbangHargaInput" class="form-label">Harga / kg (Rp)</label>
+                  <input id="timbangHargaInput" type="number" min="0" step="100" class="input" />
+                </div>
+              </div>
+              <button id="btnAddTimbangItem" type="button" class="btn btn-soft btn-full">+ Tambah Jenis Sampah ke Daftar</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Jenis Sampah</th><th class="text-right">Berat (gram)</th><th class="text-right">Harga/kg</th><th class="text-right">Nilai Kotor</th><th class="text-right">Hapus</th></tr>
+                </thead>
+                <tbody id="timbangCartBody"></tbody>
+              </table>
+            </div>
+
+            <div class="grid-4">
+              <div class="stat-box"><div class="stat-label">Total Berat</div><div id="cartTotalGram" class="stat-value">0 g</div></div>
+              <div class="stat-box"><div class="stat-label">Nilai Kotor</div><div id="cartTotalKotor" class="stat-value">Rp 0</div></div>
+              <div class="stat-box"><div id="cartNasabahLabel" class="stat-label">Bagian Nasabah (80%)</div><div id="cartTotalNasabah" class="stat-value">Rp 0</div></div>
+              <div class="stat-box"><div id="cartKasLabel" class="stat-label">Kas Kelompok (20%)</div><div id="cartTotalKas" class="stat-value">Rp 0</div></div>
+            </div>
+
+            <button id="btnSaveSetoran" type="button" class="btn btn-primary btn-full" style="padding:13px;">
+              💾 Simpan Setoran ke GSheet
+            </button>
+          </div>
+        </section>
+
+        <!-- ADMIN TAB 3: BANK DATA NASABAH (OPTIMAL 250+ DATA, FILTER, PAGINASI 25) -->
+        <section id="admin-tab-nasabah" class="admin-panel stack hidden">
+          <div class="card stack" style="gap:12px;">
+            <div class="row-between">
+              <div>
+                <h2 class="card-title">👥 Bank Data Nasabah RW 63</h2>
+                <p class="card-subtitle">Kelola status Aktif/Non Aktif, lengkapi No. WA, &amp; Reset PIN 1-Klik.</p>
+              </div>
+              <div class="row-wrap">
+                <button id="btnToggleAddNasForm" type="button" class="btn btn-primary btn-sm">➕ Tambah Nasabah</button>
+                <button id="btnToggleShowPins" type="button" class="btn btn-outline btn-sm">👁️ Tampilkan PIN</button>
+              </div>
+            </div>
+
+            <!-- Statistik Ringkas -->
+            <div class="grid-4">
+              <div class="stat-box"><div class="stat-label">Total Nasabah</div><div id="statNasTotal" class="stat-value">0</div></div>
+              <div class="stat-box"><div class="stat-label">Aktif</div><div id="statNasAktif" class="stat-value">0</div></div>
+              <div class="stat-box"><div class="stat-label">Non Aktif</div><div id="statNasNonAktif" class="stat-value" style="color:var(--red-text);">0</div></div>
+              <div class="stat-box"><div class="stat-label">Belum Ada WA</div><div id="statNasNoWa" class="stat-value" style="color:var(--amber-text);">0</div></div>
+            </div>
+
+            <!-- Form Tambah Nasabah Baru (Dapat Dilipat/Dibuka) -->
+            <form id="formAddNasabah" class="alert alert-green stack hidden" style="gap:10px;">
+              <div class="row-between">
+                <strong>➕ Tambah Nasabah Baru (Default Status: Aktif)</strong>
+                <button id="btnCloseAddNasForm" type="button" class="btn btn-outline btn-sm">✕ Tutup</button>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="nasNamaInput" class="form-label">Nama Lengkap (+ Nomor Buku)</label>
+                  <input id="nasNamaInput" type="text" class="input" placeholder="Misal: Ibu Siti Aminah 442" required />
+                </div>
+                <div class="form-group">
+                  <label for="nasAlamatInput" class="form-label">Alamat</label>
+                  <input id="nasAlamatInput" type="text" class="input" placeholder="Misal: PCGP / Malangrejo / Tajem" required />
+                </div>
+              </div>
+              <div class="grid-3">
+                <div class="form-group">
+                  <label for="nasRwInput" class="form-label">Wilayah / RW</label>
+                  <input id="nasRwInput" type="text" class="input" value="RW 63 (PCGP)" required />
+                </div>
+                <div class="form-group">
+                  <label for="nasWaInput" class="form-label">No. WA (Opsional, 08... → 628...)</label>
+                  <input id="nasWaInput" type="tel" class="input" placeholder="0812-3456-7890" />
+                </div>
+                <div class="form-group">
+                  <label for="nasPinInput" class="form-label">PIN Cek Saldo</label>
+                  <div class="input-with-btn">
+                    <input id="nasPinInput" type="text" class="input" required />
+                    <button id="btnAcakPinNasabah" type="button" class="btn btn-soft btn-sm" style="white-space:nowrap;">🎲 Acak PIN</button>
+                  </div>
+                </div>
+              </div>
+              <button id="btnSubmitNasabah" type="submit" class="btn btn-primary">💾 Simpan Nasabah ke GSheet</button>
+            </form>
+
+            <!-- Konfirmasi Kirim WA Setelah Tambah Nasabah -->
+            <div id="newNasabahConfirmBox" class="alert alert-gold hidden stack" style="gap:8px;">
+              <div class="row-between">
+                <strong id="newNasabahConfirmText">✅ Nasabah baru berhasil disimpan!</strong>
+                <button id="btnCloseNewNasBox" type="button" class="btn btn-outline btn-sm">✕</button>
+              </div>
+              <div class="grid-2">
+                <a id="btnSendNewNasWA" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-full">💬 Kirim PIN ke WA Nasabah</a>
+                <button id="btnCopyNewNasPin" type="button" class="btn btn-soft btn-full">📋 Salin PIN</button>
+              </div>
+            </div>
+
+            <!-- Pencarian & Filter Cepat -->
+            <input id="searchNasabahInput" type="search" class="input" placeholder="🔍 Cari di seluruh 250+ nasabah (nama, nomor buku, alamat, wilayah, ID, WA)..." />
+            <div class="chip-row" id="adminNasFilterRow">
+              <button type="button" class="chip active" data-nas-filter="semua">Semua</button>
+              <button type="button" class="chip" data-nas-filter="aktif">Aktif</button>
+              <button type="button" class="chip" data-nas-filter="nonaktif">Non Aktif</button>
+              <button type="button" class="chip" data-nas-filter="nowa">Belum Ada WA</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Nama &amp; Alamat</th><th>Status &amp; WA</th><th>PIN</th><th class="text-right">Aksi</th></tr>
+                </thead>
+                <tbody id="adminNasabahBody"></tbody>
+              </table>
+            </div>
+
+            <div class="pagination-bar">
+              <button id="btnNasPrev" type="button" class="btn btn-outline btn-sm">← Sebelumnya</button>
+              <span id="nasPageInfo" style="font-size:0.82rem;font-weight:800;color:var(--text-muted);">Hal 1 / 1</span>
+              <button id="btnNasNext" type="button" class="btn btn-outline btn-sm">Berikutnya →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ADMIN TAB 4: GENERATOR PIN (PinEngine) -->
+        <section id="admin-tab-genpin" class="admin-panel stack hidden">
+          <div class="card stack" style="gap:12px;">
+            <div class="row-between">
+              <div>
+                <h2 class="card-title">🔑 Generator PIN Acak (Crypto PinEngine)</h2>
+                <p class="card-subtitle">Acak kriptografis, hindari 0 di depan, tolak pola mudah ditebak &amp; anti-bentrok PIN terdaftar.</p>
+              </div>
+              <span id="pinConfigBadge" class="pill pill-lime">4 Digit • Crypto Aktif</span>
+            </div>
+
+            <div class="seg-group">
+              <button type="button" class="seg-btn active" data-pin-len="4">4 Digit</button>
+              <button type="button" class="seg-btn" data-pin-len="5">5 Digit</button>
+              <button type="button" class="seg-btn" data-pin-len="6">6 Digit</button>
+            </div>
+
+            <div class="grid-2">
+              <label class="switch-item">
+                <div><div style="font-size:0.82rem;font-weight:800;">Hindari angka 0 di awal</div></div>
+                <input id="optNoLeadingZero" type="checkbox" class="toggle-input" checked />
+              </label>
+              <label class="switch-item">
+                <div><div style="font-size:0.82rem;font-weight:800;">Tolak pola mudah ditebak</div></div>
+                <input id="optNoEasyPattern" type="checkbox" class="toggle-input" checked />
+              </label>
+            </div>
+
+            <div class="seg-group" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+              <button type="button" class="seg-btn active" data-genpin-mode="satuan">🔑 PIN Satuan</button>
+              <button type="button" class="seg-btn" data-genpin-mode="massal">📊 PIN Massal</button>
+            </div>
+          </div>
+
+          <div id="genpin-mode-satuan" class="stack">
+            <div class="card stack">
+              <div class="pin-hero-box">
+                <span style="font-size:0.76rem;font-weight:800;letter-spacing:0.14em;color:var(--green-mid);text-transform:uppercase;">PIN Acak Siap Pakai</span>
+                <div id="singlePinDisplay" class="pin-hero-value">----</div>
+              </div>
+              <div class="grid-2">
+                <button id="btnGenerateSingle" type="button" class="btn btn-primary btn-full">🎲 Acak PIN Baru</button>
+                <button id="btnCopySingle" type="button" class="btn btn-soft btn-full">📋 Salin PIN</button>
+              </div>
+              <div class="grid-2" style="padding-top:8px;border-top:1px solid var(--border);">
+                <div class="form-group">
+                  <label for="gpWaNama" class="form-label">Nama Nasabah (Opsional)</label>
+                  <input id="gpWaNama" type="text" class="input" placeholder="Misal: Ibu Widya 047" />
+                </div>
+                <div class="form-group">
+                  <label for="gpWaNomor" class="form-label">No. WA (Opsional)</label>
+                  <input id="gpWaNomor" type="tel" class="input" placeholder="0812-3456-7890" />
+                </div>
+              </div>
+              <button id="btnSendSingleWA" type="button" class="btn btn-wa btn-full">💬 Kirim PIN via WhatsApp</button>
+            </div>
+
+            <div class="card stack" style="gap:10px;">
+              <div class="row-between">
+                <h3 class="card-title">🕒 Riwayat 15 PIN Terakhir</h3>
+                <button id="btnClearPinHistory" type="button" class="btn btn-danger-soft btn-sm">🗑️ Bersihkan</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Waktu</th><th>Keterangan</th><th>PIN</th><th class="text-right">Salin</th></tr></thead>
+                  <tbody id="pinHistoryBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="genpin-mode-massal" class="stack hidden">
+            <div class="card stack" style="gap:12px;">
+              <div class="seg-group" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+                <button type="button" class="seg-btn active" data-bulk-type="jumlah">🔢 Berdasarkan Jumlah</button>
+                <button type="button" class="seg-btn" data-bulk-type="nama">📝 Tempel Daftar Nama</button>
+              </div>
+
+              <div id="bulkBoxJumlah" class="stack" style="gap:10px;">
+                <div class="grid-2">
+                  <div class="form-group"><label for="bulkCountInput" class="form-label">Jumlah PIN (1–500)</label><input id="bulkCountInput" type="number" min="1" max="500" value="30" class="input" /></div>
+                  <div class="form-group"><label for="bulkStartIdInput" class="form-label">ID Awal</label><input id="bulkStartIdInput" type="text" value="NSB-001" class="input" /></div>
+                </div>
+              </div>
+
+              <div id="bulkBoxNama" class="stack hidden" style="gap:10px;">
+                <div class="form-group"><label for="bulkNamesTextarea" class="form-label">Tempel Daftar Nama (1 Nama per Baris)</label><textarea id="bulkNamesTextarea" class="textarea" rows="5" placeholder="1. Bambang Pratista 001&#10;2. Miranda 431"></textarea></div>
+              </div>
+
+              <button id="btnGenerateBulk" type="button" class="btn btn-primary btn-full">⚡ Buat Daftar PIN 100% Unik</button>
+            </div>
+
+            <div id="bulkResultCard" class="card stack hidden" style="gap:12px;">
+              <div class="row-between"><h3 id="bulkResultTitle" class="card-title">✅ Hasil Daftar PIN Unik</h3><span class="pill pill-lime">Anti Kembar</span></div>
+              <div class="grid-3">
+                <button id="btnCopyPinCol" type="button" class="btn btn-primary btn-full">📋 Salin Kolom PIN</button>
+                <button id="btnCopyTsv" type="button" class="btn btn-soft btn-full">📑 Salin TSV</button>
+                <button id="btnDownloadPinCsv" type="button" class="btn btn-lime btn-full">📥 Unduh CSV</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>No.</th><th>ID &amp; Nama</th><th>PIN Unik</th><th class="text-right">Salin</th></tr></thead>
+                  <tbody id="bulkTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ADMIN TAB 5: WORO-WORO & LAPORAN -->
+        <section id="admin-tab-laporan" class="admin-panel stack hidden">
+          <!-- Tambah Woro-Woro -->
+          <div class="card no-print stack" style="gap:12px;">
+            <h2 class="card-title">📢 Terbitkan Woro-Woro Baru</h2>
+            <form id="formAddWoro" class="alert alert-green stack" style="gap:10px;">
+              <div class="form-group">
+                <label for="woroJudulInput" class="form-label">Judul Pengumuman</label>
+                <input id="woroJudulInput" type="text" class="input" placeholder="Contoh: Pengumpulan Sampah Sabtu Ini Mulai Jam 09.00 WIB" required />
+              </div>
+              <div class="form-group">
+                <label for="woroIsiInput" class="form-label">Isi Woro-Woro</label>
+                <textarea id="woroIsiInput" class="textarea" rows="3" placeholder="Tulis pesan lengkap untuk warga RW 63..." required></textarea>
+              </div>
+              <button id="btnSubmitWoro" type="submit" class="btn btn-primary">📢 Terbitkan Woro-Woro ke GSheet</button>
+            </form>
+          </div>
+
+          <!-- Laporan -->
+          <div class="card stack" style="gap:14px;">
+            <div class="print-header">
+              <svg style="height:48px;width:auto;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 74" role="img" aria-label="Kop Logo Bank Sampah Sawo Kecik">
+                <g transform="translate(4, 6)">
+                  <path d="M12 22 C8 8, 22 2, 34 10 C28 19, 20 24, 12 22 Z" fill="#8CC63F"/>
+                  <path d="M31 24 C32 11, 46 6, 54 14 C49 23, 40 27, 31 24 Z" fill="#1B5E20"/>
+                  <rect x="6" y="26" width="46" height="6" rx="3" fill="#0F5132"/>
+                  <path d="M11 34 H47 L43 56 C42.5 59, 40 61, 37 61 H21 C18 61, 15.5 59, 15 56 Z" fill="#0F5132"/>
+                  <path d="M18 42 Q29 47 40 42" fill="none" stroke="#D4AF37" stroke-width="2.6" stroke-linecap="round"/>
+                </g>
+                <text x="72" y="25" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="3.5" fill="#0F5132">BANK SAMPAH</text>
+                <text x="70" y="57" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="29" font-weight="900" letter-spacing="-0.5">
+                  <tspan fill="#0F5132">SAWO</tspan><tspan fill="#8CC63F">KECIK</tspan>
+                </text>
+                <path d="M235 28 C236 18, 246 14, 253 19 C249 26, 242 29, 235 28 Z" fill="#D4AF37"/>
+              </svg>
+              <div style="text-align:right;font-size:0.78rem;line-height:1.35;">
+                <strong style="font-size:0.95rem;color:#0F5132;">LAPORAN AKTIVITAS &amp; HASIL USAHA</strong><br />
+                Perum Candi Gebang Permai RW 63, Wedomartani, Ngemplak, Sleman, Yogyakarta<br />
+                <span id="printPeriodeLabel" style="font-weight:700;">Periode: -</span>
+              </div>
+            </div>
+
+            <div class="no-print stack" style="gap:10px;">
+              <div class="row-between">
+                <div>
+                  <h2 class="card-title">📊 Laporan Harian, Bulanan &amp; Tahunan</h2>
+                  <p id="laporanPeriodeText" class="card-subtitle">Periode: -</p>
+                </div>
+                <div class="row-wrap">
+                  <button id="btnExportCsv" type="button" class="btn btn-soft btn-sm">📥 Unduh CSV</button>
+                  <button id="btnPrintLaporan" type="button" class="btn btn-primary btn-sm">🖨️ Cetak Laporan</button>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="repTypeSelect" class="form-label">Jenis Periode</label>
+                  <select id="repTypeSelect" class="select">
+                    <option value="bulanan">Bulanan</option>
+                    <option value="harian">Harian</option>
+                    <option value="tahunan">Tahunan</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="repDateValue" class="form-label">Pilih Tanggal / Bulan / Tahun</label>
+                  <input id="repDateValue" type="month" class="input" />
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-4">
+              <div class="stat-box"><div class="stat-label">Transaksi &amp; Berat</div><div id="repTotalBerat" class="stat-value">0 g</div></div>
+              <div class="stat-box"><div class="stat-label">Nilai Kotor</div><div id="repNilaiKotor" class="stat-value">Rp 0</div></div>
+              <div class="stat-box"><div class="stat-label">Bagian Nasabah</div><div id="repBagianNasabah" class="stat-value">Rp 0</div></div>
+              <div class="stat-box"><div class="stat-label">Kas Kelompok</div><div id="repBagianKas" class="stat-value">Rp 0</div></div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Tanggal</th><th>Nasabah</th><th>Jenis Sampah</th><th class="text-right">Berat</th><th class="text-right">Bagian Nasabah</th></tr></thead>
+                <tbody id="repTransaksiBody"></tbody>
+              </table>
+            </div>
+
+            <div class="print-sign-grid">
+              <div>
+                <p>Mengetahui,<br /><strong>Ketua Bank Sampah Sawo Kecik RW 63</strong></p>
+                <div style="height:64px;"></div>
+                <p><strong>( ........................................ )</strong></p>
+              </div>
+              <div>
+                <p>Sleman, <span id="printSignDate">....................</span><br /><strong>Bendahara / Petugas Pencatat</strong></p>
+                <div style="height:64px;"></div>
+                <p><strong>( ........................................ )</strong></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ADMIN TAB 6: PENGATURAN -->
+        <section id="admin-tab-pengaturan" class="admin-panel stack hidden">
+          <div class="card stack" style="gap:12px;">
+            <h2 class="card-title">⚙️ Pengaturan Sistem &amp; Daftar Harga</h2>
+            <div class="grid-3">
+              <div class="form-group"><label for="settingPersenNasabah" class="form-label">Bagian Nasabah (%)</label><input id="settingPersenNasabah" type="number" min="1" max="100" class="input" value="80" /></div>
+              <div class="form-group"><label for="settingPersenKas" class="form-label">Kas Kelompok (%)</label><input id="settingPersenKas" type="number" class="input" readonly value="20" /></div>
+              <div class="form-group"><label for="settingKuotaMaks" class="form-label">Kuota Maksimal / Sabtu</label><input id="settingKuotaMaks" type="number" min="1" max="60" class="input" value="30" /></div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group"><label for="settingWaAdmin" class="form-label">No. WA Pengurus (wa_admin)</label><input id="settingWaAdmin" type="tel" class="input" placeholder="0812-3456-7890" /></div>
+              <div class="form-group"><label for="settingAdminPass" class="form-label">Password Admin</label><input id="settingAdminPass" type="text" class="input" placeholder="Default: admin63" /></div>
+            </div>
+            <div style="padding-top:10px;border-top:1px solid var(--border);" class="stack">
+              <h3 class="card-title">🏷️ Daftar Harga 29 Jenis Sampah (Rp / kg)</h3>
+              <div id="adminPricesGrid" class="grid-2"></div>
+            </div>
+            <button id="btnSavePengaturanGS" type="button" class="btn btn-primary btn-full" style="padding:13px;">💾 Simpan Pengaturan ke GSheet</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="app-footer">
+    <div class="row-wrap" style="justify-content:center;">
+      <span class="dev-badge">
+        <span class="dev-pulse" aria-hidden="true"></span>
+        <span>developer : fatur62</span>
+      </span>
+      <button id="btnOpenReadme" type="button" class="btn btn-outline btn-sm">📖 Baca Saya</button>
+    </div>
+    <p style="font-size:0.74rem;color:var(--text-light);">
+      Bank Sampah Sawo Kecik RW 63 • Pengumpulan Setiap Sabtu Mulai Jam 09.00 WIB • Perum Candi Gebang Permai, Sleman
+    </p>
+  </footer>
+
+  <!-- BOTTOM NAV (MOBILE) -->
+  <nav id="wargaBottomNav" class="bottom-nav" aria-label="Menu utama warga">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-item active" data-warga-tab="beranda"><span class="nav-ico">🏠</span><span>Beranda</span></button>
+      <button type="button" class="nav-item" data-warga-tab="daftar"><span class="nav-ico">🎫</span><span>Daftar</span></button>
+      <button type="button" class="nav-item" data-warga-tab="pilah"><span class="nav-ico">♻️</span><span>Sampah</span></button>
+      <button type="button" class="nav-item" data-warga-tab="woro"><span class="nav-ico">📢</span><span>Woro</span></button>
+      <button type="button" class="nav-item" data-warga-tab="saldo"><span class="nav-ico">💰</span><span>Saldo</span></button>
+    </div>
+  </nav>
+
+  <!-- MODAL DETAIL SAMPAH -->
+  <div id="wasteDetailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box stack" style="gap:12px;">
+      <div class="row-between">
+        <span id="modalWasteGroup" class="pill pill-green">Grup</span>
+        <button id="btnCloseWasteModal" type="button" class="btn btn-outline btn-sm">✕ Tutup</button>
+      </div>
+      <h3 id="modalWasteTitle" style="font-size:1.2rem;font-weight:900;color:var(--green-dark);">-</h3>
+      <div id="modalWastePrice" class="pill pill-gold" style="align-self:flex-start;">Rp 0 / kg</div>
+      <p id="modalWasteDesc" style="font-size:0.9rem;color:var(--text-main);line-height:1.5;">-</p>
+      <div class="alert alert-green"><strong>💡 Tips Pilah:</strong><p id="modalWasteTips" style="margin-top:4px;"></p></div>
+    </div>
+  </div>
+
+  <!-- MODAL CANVAS TANDA TANGAN -->
+  <div id="sigModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box stack" style="gap:12px;">
+      <div class="row-between">
+        <div>
+          <h3 class="card-title">✍️ Presensi &amp; Tanda Tangan Nasabah</h3>
+          <p id="sigModalSubtitle" class="card-subtitle">-</p>
+        </div>
+        <button id="btnCloseSigModal" type="button" class="btn btn-outline btn-sm">✕</button>
+      </div>
+      <div class="sig-pad-wrap"><canvas id="sigCanvas"></canvas></div>
+      <div class="grid-2">
+        <button id="btnClearSig" type="button" class="btn btn-outline btn-full">🧹 Bersihkan</button>
+        <button id="btnSaveSig" type="button" class="btn btn-primary btn-full">✅ Simpan Presensi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDIT NASABAH / WA CEPAT -->
+  <div id="editNasModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box stack" style="gap:12px;">
+      <div class="row-between">
+        <h3 class="card-title">✏️ Edit Data &amp; No. WA Nasabah</h3>
+        <button id="btnCloseEditNasModal" type="button" class="btn btn-outline btn-sm">✕</button>
+      </div>
+      <form id="formEditNasabah" class="stack" style="gap:10px;">
+        <input id="editNasId" type="hidden" />
+        <div class="form-group"><label for="editNasNama" class="form-label">Nama Lengkap</label><input id="editNasNama" type="text" class="input" required /></div>
+        <div class="form-group"><label for="editNasAlamat" class="form-label">Alamat</label><input id="editNasAlamat" type="text" class="input" required /></div>
+        <div class="grid-2">
+          <div class="form-group"><label for="editNasRw" class="form-label">Wilayah / RW</label><input id="editNasRw" type="text" class="input" required /></div>
+          <div class="form-group"><label for="editNasWa" class="form-label">No. WA (08... → 628...)</label><input id="editNasWa" type="tel" class="input" placeholder="0812-3456-7890" /></div>
+        </div>
+        <div class="form-group">
+          <label for="editNasStatus" class="form-label">Status Keanggotaan</label>
+          <select id="editNasStatus" class="select">
+            <option value="Aktif">Aktif</option>
+            <option value="Non Aktif">Non Aktif</option>
+          </select>
+        </div>
+        <button id="btnSaveEditNas" type="submit" class="btn btn-primary btn-full">💾 Simpan Perubahan ke GSheet</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL RESET PIN -->
+  <div id="resetPinModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box stack" style="max-width:440px;gap:12px;">
+      <div class="row-between">
+        <h3 class="card-title">🔑 PIN Baru Berhasil Dibuat</h3>
+        <button id="btnCloseResetPinModal" type="button" class="btn btn-outline btn-sm">✕</button>
+      </div>
+      <div class="pin-hero-box" style="padding:16px;">
+        <span id="resetPinOwnerLabel" style="font-size:0.82rem;font-weight:800;color:var(--green-mid);">-</span>
+        <div id="resetPinValueDisplay" class="pin-hero-value" style="font-size:2.8rem;">----</div>
+      </div>
+      <a id="btnSendResetPinWA" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-full">💬 Kirim PIN Baru ke WA Nasabah</a>
+      <button id="btnCopyResetPin" type="button" class="btn btn-soft btn-full">📋 Salin PIN Baru</button>
+    </div>
+  </div>
+
+  <!-- MODAL BACA SAYA -->
+  <div id="readmeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box stack" style="gap:12px;">
+      <div class="row-between">
+        <h3 class="card-title">📖 Panduan Penggunaan &amp; Lisensi</h3>
+        <button id="btnCloseReadme" type="button" class="btn btn-outline btn-sm">✕ Tutup</button>
+      </div>
+      <div class="alert alert-green stack" style="gap:6px;">
+        <strong>👤 Panduan Warga:</strong>
+        <ul style="padding-left:18px;font-size:0.82rem;">
+          <li><b>Pengumpulan Sampah:</b> Setiap hari <b>Sabtu mulai jam 09.00 – 12.00 WIB</b>.</li>
+          <li><b>Daftar Antrean (H-1 Jumat):</b> Buka tab <i>Daftar</i>, ketik nama atau nomor buku 3 digit, pilih nama Anda, dan dapatkan Nomor Daftar (kuota 30) + Jam Kedatangan per 6 menit.</li>
+          <li><b>Cek Saldo:</b> Pilih nama Anda di tab <i>Saldo</i> lalu masukkan PIN pribadi (tersedia tombol <i>Lupa PIN</i> ke WA pengurus).</li>
+        </ul>
+      </div>
+      <div class="alert alert-gold stack" style="gap:6px;">
+        <strong>🛡️ Panduan Pengurus:</strong>
+        <ul style="padding-left:18px;font-size:0.82rem;">
+          <li><b>Presensi &amp; Setoran:</b> Ambil tanda tangan kedatangan untuk Urutan Pelayanan (#1, #2...), lalu catat timbangan satuan <b>gram</b>.</li>
+          <li><b>Bank Data 250+ Nasabah:</b> Gunakan pencarian cepat, filter (Aktif / Non Aktif / Belum Ada WA), tombol 1-klik ubah status, Edit WA, dan Reset PIN.</li>
+        </ul>
+      </div>
+      <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:12px;font-size:0.75rem;color:#475569;line-height:1.5;">
+        <strong>MIT License</strong><br />
+        Copyright (c) 2026 fatur62 — Bank Sampah Sawo Kecik RW 63 Perum Candi Gebang Permai.<br /><br />
+        Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =======================================================================
+      // 1. KONSTANTA & FALLBACK SAMPLE DATA (FORMAT ASLI 250 NASABAH BSI)
+      // =======================================================================
+      const GAS_URL = 'https://script.google.com/macros/s/AKfycbz03YDT8yllzEbQiqpx1_dIqe-M4phIlfp2JGrhh-f9xtIiDGXenShYm0dVLq0LwRHKcQ/exec';
+      const MAX_KUOTA = 30;
+      const INTERVAL_MENIT = 6;
+      const CACHE_KEY = 'bssk_rw63_cache_v4';
+      const REMEMBER_KEY = 'bssk_rw63_remember_nasabah_v1';
+      const FONT_KEY = 'bssk_rw63_font_scale';
+      const PIN_HIST_KEY = 'bssk_rw63_pin_history_v1';
+      const PAGE_SIZE = 25;
+
+      const FALLBACK_NASABAH = [
+        { id_nasabah: 'RTA-34-3404-00046972', nama: 'bambang pratista 001', alamat: 'perum candi gebang permai blok AA-2B', rw: 'RW 63 (PCGP)', no_wa: '', pin: '7813', status: 'Aktif' },
+        { id_nasabah: 'RTA-34-3404-00047236', nama: 'MIRANDA 431', alamat: 'MALANGREJO', rw: 'Kel. Wedomartani', no_wa: '', pin: '4521', status: 'Aktif' },
+        { id_nasabah: 'RTA-34-3404-00047018', nama: 'WIDYA 047', alamat: 'PCGP', rw: 'RW 63 (PCGP)', no_wa: '', pin: '6392', status: 'Aktif' },
+        { id_nasabah: 'RTA-34-3404-00047145', nama: 'WIDYA 231', alamat: 'PCGP', rw: 'RW 63 (PCGP)', no_wa: '6281234567890', pin: '8247', status: 'Aktif' },
+        { id_nasabah: 'RTA-34-3404-00047088', nama: 'SUTRISNO 112', alamat: 'PCGP', rw: 'RW 63 (PCGP)', no_wa: '', pin: '3951', status: 'Non Aktif' }
+      ];
+
+      const WASTE_GROUPS = ['Semua', 'Plastik & Kemasan', 'Kertas & Kardus', 'Logam & Kaleng', 'Kaca & Beling', 'Khusus / Lainnya'];
+      const WASTE_CATEGORIES = [
+        { id: 'pe', name: 'PE (Poly-ethylene)', group: 'Plastik & Kemasan', defaultPrice: 3000, desc: 'Plastik bening tanpa label: bungkus sayur, lauk, bumbu, baju, laundry.', keywords: 'plastik bening sayur lauk bumbu baju laundry polos', tips: 'Bersih, kering, tidak berminyak, tanpa label.' },
+        { id: 'hd', name: 'HD (High-Density Poly-ethylene)', group: 'Plastik & Kemasan', defaultPrice: 1800, desc: 'Kantong kresek segala warna, bungkus gula, beras, plastik bening bercap.', keywords: 'kresek kantong plastik warna gula beras cap label', tips: 'Kibaskan sisa remah lalu ikat jadi satu.' },
+        { id: 'kerasan', name: 'KERASAN', group: 'Plastik & Kemasan', defaultPrice: 2200, desc: 'Bekas odol, sikat gigi, deodorant, hanger, toples, pot, yakult, ember, paralon, helm, elektronik plastik.', keywords: 'odol sikat gigi ember paralon toples pot yakult elektronik plastik keras', tips: 'Ember plastik rumah tangga masuk KERASAN.' },
+        { id: 'putihan', name: 'PUTIHAN', group: 'Plastik & Kemasan', defaultPrice: 3200, desc: 'Botol kecap/sambal, botol shampo, sabun cair, sedotan, botol susu plastik, pembersih lantai.', keywords: 'botol shampo sabun cair kecap sambal susu sedotan', tips: 'Kosongkan isi dan lepas tutupnya.' },
+        { id: 'parasit', name: 'BAHAN PARASIT', group: 'Plastik & Kemasan', defaultPrice: 1200, desc: 'Plastik bekas mantel / jas hujan.', keywords: 'mantel jas hujan terpal', tips: 'Pastikan kering tidak lembap.' },
+        { id: 'bodong', name: 'BODONG', group: 'Plastik & Kemasan', defaultPrice: 3800, desc: 'Botol minuman plastik (Aqua, Vit, Cleo, Le Minerale, dll) & galon.', keywords: 'botol air mineral aqua vit cleo le minerale galon pet', tips: 'Kosongkan air, lepas tutup, lalu remukkan.' },
+        { id: 'gelas_plastik', name: 'GELAS PLASTIK', group: 'Plastik & Kemasan', defaultPrice: 3500, desc: 'Gelas minuman plastik bening polos (jus, puding, es krim polos).', keywords: 'gelas plastik bening cup jus puding polos', tips: 'Khusus gelas bening polos tanpa gambar.' },
+        { id: 'ember', name: 'EMBER', group: 'Plastik & Kemasan', defaultPrice: 2000, desc: 'Cup es krim & gelas plastik bergambar/berlabel.', keywords: 'cup es krim bergambar gelas plastik sablon berlabel', tips: 'Khusus cup/gelas plastik bergambar/berlabel.' },
+        { id: 'tutup_botol', name: 'TUTUP BOTOL', group: 'Plastik & Kemasan', defaultPrice: 3000, desc: 'Aneka tutup botol plastik.', keywords: 'tutup botol plastik galon', tips: 'Kumpulkan terpisah dalam kantong kecil.' },
+        { id: 'kerajinan', name: 'KERAJINAN', group: 'Plastik & Kemasan', defaultPrice: 1000, desc: 'Bungkus mie instan, tepung, bumbu (bagian dalam tidak mengkilat).', keywords: 'bungkus mie instan indomie tepung bumbu', tips: 'Bagian dalam polos/tidak mengkilat.' },
+        { id: 'meling', name: 'MELING', group: 'Plastik & Kemasan', defaultPrice: 800, desc: 'Bungkus kue, deterjen, kopi yang bagian dalamnya mengkilat (multilayer).', keywords: 'bungkus kue snack deterjen rinso kopi mengkilat silver', tips: 'Bagian dalam berkilau perak/aluminium.' },
+        { id: 'karung_bagor', name: 'KARUNG BAGOR', group: 'Plastik & Kemasan', defaultPrice: 1500, desc: 'Karung plastik khusus ukuran 25 kg ke atas.', keywords: 'karung beras bagor 25 kg 50 kg', tips: 'Ukuran 25 kg ke atas, serat tidak hancur.' },
+        { id: 'kertas_arsip', name: 'KERTAS ARSIP', group: 'Kertas & Kardus', defaultPrice: 3200, desc: 'Kertas HVS putih, fotokopi, skripsi, buku tulis tanpa cover, kalender.', keywords: 'hvs putih fotokopi buku tulis tanpa cover kalender', tips: 'Lepas cover tebal & klip besi.' },
+        { id: 'kertas_buram', name: 'KERTAS BURAM', group: 'Kertas & Kardus', defaultPrice: 1500, desc: 'Kertas berwarna/coklat, potongan kertas, nota, kwitansi, potongan koran.', keywords: 'kertas warna coklat nota kwitansi struk', tips: 'Kumpulkan dalam satu kantong.' },
+        { id: 'kertas_duplek', name: 'KERTAS DUPLEK', group: 'Kertas & Kardus', defaultPrice: 1400, desc: 'Kotak kue/nasi, cover buku, susu/teh kotak, gelas kertas, dus pasta gigi.', keywords: 'kotak kue nasi cover buku susu kotak dus odol', tips: 'Pipihkan dan bersihkan sisa makanan.' },
+        { id: 'kardus', name: 'KARDUS', group: 'Kertas & Kardus', defaultPrice: 2200, desc: 'Karton tebal berwarna coklat.', keywords: 'kardus coklat dus mie paket online', tips: 'Lipat rata dan ikat tali rafia.' },
+        { id: 'zak_semen', name: 'ZAK SEMEN', group: 'Kertas & Kardus', defaultPrice: 2800, desc: 'Kertas pembungkus semen.', keywords: 'zak sak kertas semen', tips: 'Kibaskan debu semen dan pastikan kering.' },
+        { id: 'koran_majalah', name: 'KORAN, TABLOID, MAJALAH, BUKU PELAJARAN', group: 'Kertas & Kardus', defaultPrice: 2500, desc: 'Koran utuh, tabloid, majalah, dan buku pelajaran.', keywords: 'koran tabloid majalah buku pelajaran lks', tips: 'Tumpuk rapi dan ikat.' },
+        { id: 'kaleng', name: 'KALENG', group: 'Logam & Kaleng', defaultPrice: 2500, desc: 'Kaleng biskuit, sarden, kornet, susu, cat, obat nyamuk.', keywords: 'kaleng biskuit sarden susu cat obat nyamuk', tips: 'Pastikan tekanan gas aerosol sudah habis.' },
+        { id: 'sari', name: 'SARI', group: 'Logam & Kaleng', defaultPrice: 11000, desc: 'Kaleng tipis yang bisa diremukkan (minuman, larutan penyegar, tutup sirup).', keywords: 'kaleng minuman larutan penyegar tutup sirup aluminium tipis', tips: 'Kaleng lunak yang mudah diremukkan.' },
+        { id: 'besi', name: 'BESI', group: 'Logam & Kaleng', defaultPrice: 4500, desc: 'Benda besi/logam (jemuran, kursi, rantai, gear motor).', keywords: 'besi logam jemuran rantai gear paku', tips: 'Pisahkan plastik/kain bila bisa.' },
+        { id: 'aluminium', name: 'ALUMINIUM', group: 'Logam & Kaleng', defaultPrice: 14000, desc: 'Semua benda berbahan aluminium (panci, wajan, kusen).', keywords: 'aluminium panci wajan dandang', tips: 'Ringan dan tidak menempel magnet.' },
+        { id: 'tembaga', name: 'TEMBAGA', group: 'Logam & Kaleng', defaultPrice: 65000, desc: 'Benda berbahan tembaga (kumparan, kabel kupas).', keywords: 'tembaga kumparan dinamo kabel kupas', tips: 'Simpan terpisah dari besi biasa.' },
+        { id: 'seng', name: 'SENG', group: 'Logam & Kaleng', defaultPrice: 2000, desc: 'Seng plat nomor motor/mobil.', keywords: 'seng plat nomor motor mobil', tips: 'Bungkus pinggir tajam dengan kertas.' },
+        { id: 'kabel_kawat', name: 'KABEL, KAWAT', group: 'Logam & Kaleng', defaultPrice: 12000, desc: 'Aneka kabel listrik/elektronik dan kawat bekas.', keywords: 'kabel listrik charger kawat', tips: 'Gulung rapi agar tidak kusut.' },
+        { id: 'beling', name: 'BELING', group: 'Kaca & Beling', defaultPrice: 600, desc: 'Pecahan kaca, gelas, piring, toples, botol parfum kaca.', keywords: 'beling kaca pecah gelas piring toples parfum', tips: 'Bungkus kardus tebal demi keselamatan.' },
+        { id: 'botol_kaca', name: 'BOTOL KACA', group: 'Kaca & Beling', defaultPrice: 1000, desc: 'Botol sirup, kecap, minuman kaca utuh.', keywords: 'botol sirup kecap teh botol kaca utuh', tips: 'Jaga utuh dan lepas tutup kalengnya.' },
+        { id: 'aki', name: 'AKI', group: 'Khusus / Lainnya', defaultPrice: 15000, desc: 'Aki motor dan aki mobil.', keywords: 'aki accu motor mobil', tips: 'Letakkan tegak agar cairan tidak tumpah.' },
+        { id: 'minyak_jelantah', name: 'MINYAK JELANTAH', group: 'Khusus / Lainnya', defaultPrice: 6000, desc: 'Minyak goreng bekas pakai rumah tangga.', keywords: 'minyak jelantah minyak goreng bekas', tips: 'Dinginkan, saring ampas, tuang ke botol tertutup.' }
+      ];
+
+      const BEDA_TIPIS = [
+        { title: '1. KERASAN vs EMBER', note: 'Paling sering tertukar!', items: [{ tag: 'KERASAN', text: 'Ember plastik rumah tangga, toples, pot, bekas odol, paralon, elektronik.' }, { tag: 'EMBER', text: 'Khusus cup es krim & gelas plastik bergambar/berlabel.' }] },
+        { title: '2. GELAS PLASTIK vs EMBER', note: 'Cek polos vs bergambar.', items: [{ tag: 'GELAS PLASTIK', text: 'Gelas minuman plastik BENING POLOS tanpa gambar.' }, { tag: 'EMBER', text: 'Cup es krim & gelas plastik BERGAMBAR / BERLABEL.' }] },
+        { title: '3. KERAJINAN vs MELING', note: 'Intip bagian dalam kemasan.', items: [{ tag: 'KERAJINAN', text: 'Bagian dalam TIDAK mengkilat (mie instan, tepung, bumbu).' }, { tag: 'MELING', text: 'Bagian dalam MENGKILAT perak/aluminium (snack, deterjen, kopi).' }] },
+        { title: '4. KALENG vs SARI', note: 'Coba tekan dengan tangan.', items: [{ tag: 'KALENG', text: 'Kaleng keras/tebal (biskuit, sarden, susu, cat, obat nyamuk).' }, { tag: 'SARI', text: 'Kaleng tipis bisa diremukkan (minuman, larutan, tutup sirup).' }] },
+        { title: '5. PE vs HD', note: 'Cek warna & cap/label.', items: [{ tag: 'PE', text: 'Plastik bening POLOS tanpa label (bungkus sayur/laundry).' }, { tag: 'HD', text: 'Kresek segala warna, bungkus gula/beras, plastik bening bercap.' }] },
+        { title: '6. ARSIP vs DUPLEK vs BURAM', note: 'Pisahkan jenis kertas.', items: [{ tag: 'KERTAS ARSIP', text: 'HVS putih, fotokopi, buku tulis TANPA cover.' }, { tag: 'KERTAS DUPLEK', text: 'Kotak nasi/kue, cover buku, susu kotak, dus odol.' }, { tag: 'KERTAS BURAM', text: 'Kertas warna/coklat, potongan kertas, nota, kwitansi.' }] }
+      ];
+
+      const QUIZ_BANK = [
+        { q: 'Ember plastik cucian yang sudah pecah masuk kategori mana?', opts: ['EMBER', 'KERASAN', 'PUTIHAN', 'HD'], ans: 1, exp: 'Ember plastik rumah tangga masuk KERASAN.' },
+        { q: 'Botol shampo dan botol sabun cair kosong masuk kategori?', opts: ['BODONG', 'PE', 'PUTIHAN', 'KERASAN'], ans: 2, exp: 'Botol shampo & sabun cair masuk PUTIHAN.' },
+        { q: 'Bungkus mie instan yang bagian dalamnya tidak mengkilat masuk?', opts: ['MELING', 'KERAJINAN', 'PE', 'HD'], ans: 1, exp: 'Kemasan dalam tidak mengkilat masuk KERAJINAN.' },
+        { q: 'Kaleng minuman larutan penyegar yang tipis & bisa diremukkan masuk?', opts: ['KALENG', 'BESI', 'SARI', 'SENG'], ans: 2, exp: 'Kaleng tipis bisa diremukkan masuk SARI.' },
+        { q: 'Cup es krim dan gelas plastik yang ada gambarnya/labelnya masuk?', opts: ['GELAS PLASTIK', 'EMBER', 'BODONG', 'KERASAN'], ans: 1, exp: 'Cup/gelas plastik bergambar masuk EMBER.' },
+        { q: 'Kotak nasi, cover buku tulis, dan kotak susu cair masuk kategori?', opts: ['KARDUS', 'KERTAS ARSIP', 'KERTAS BURAM', 'KERTAS DUPLEK'], ans: 3, exp: 'Kotak nasi, cover buku & susu kotak masuk KERTAS DUPLEK.' },
+        { q: 'Plastik bening polos bekas bungkus sayur tanpa cap/label masuk?', opts: ['PE (Poly-ethylene)', 'HD', 'BAHAN PARASIT', 'MELING'], ans: 0, exp: 'Plastik bening polos tanpa label masuk PE.' },
+        { q: 'Botol air mineral Aqua / Le Minerale masuk kategori mana?', opts: ['PUTIHAN', 'BODONG', 'GELAS PLASTIK', 'BOTOL KACA'], ans: 1, exp: 'Botol minuman plastik & galon masuk BODONG.' },
+        { q: 'Bungkus deterjen atau snack yang bagian dalamnya mengkilat perak masuk?', opts: ['KERAJINAN', 'PE', 'MELING', 'HD'], ans: 2, exp: 'Kemasan dalam mengkilat multilayer masuk MELING.' },
+        { q: 'Plat nomor motor/mobil bekas masuk kategori mana?', opts: ['BESI', 'ALUMINIUM', 'KALENG', 'SENG'], ans: 3, exp: 'Plat nomor motor/mobil masuk SENG.' }
+      ];
+
+      // =======================================================================
+      // 2. STATE & UTILITIES
+      // =======================================================================
+      const state = {
+        nasabah: FALLBACK_NASABAH.slice(),
+        pendaftaran: [],
+        presensi: [],
+        setoran: [],
+        woroworo: [],
+        pengaturan: { persen_nasabah: '80', password_admin: 'admin63', kuota_maksimal: String(MAX_KUOTA), wa_admin: '', harga_sampah_json: '{}' },
+        prices: {}
+      };
+
+      const ui = {
+        mode: 'warga',
+        wargaTab: 'beranda',
+        pilahSub: 'katalog',
+        wasteGroup: 'Semua',
+        adminTab: 'presensi',
+        isAdminLoggedIn: false,
+        ujiCobaDaftar: false,
+        regSelectedNasabah: null,
+        saldoSelectedNasabah: null,
+        nasFilter: 'semua',
+        nasPage: 1,
+        showPinsInTable: false,
+        activeSigReg: null,
+        timbangCart: [],
+        quizQuestions: [],
+        quizIndex: 0,
+        quizScore: 0,
+        quizAnswered: false,
+        pinLength: 4,
+        currentSinglePin: '',
+        genpinMode: 'satuan',
+        bulkType: 'jumlah',
+        bulkRows: []
+      };
+
+      const str = (v) => String(v == null ? '' : v).trim();
+      function escapeHtml(s) {
+        return str(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+      function normalizeWa(raw) {
+        let d = str(raw).replace(/[^0-9]/g, '');
+        if (d.startsWith('08')) d = '62' + d.slice(1);
+        else if (d.startsWith('8')) d = '62' + d;
+        return d;
+      }
+      function normalizeStatus(raw) {
+        const s = str(raw).toLowerCase();
+        return (s === 'non aktif' || s === 'nonaktif' || s === 'non-aktif') ? 'Non Aktif' : 'Aktif';
+      }
+      function formatDateISO(dt) {
+        return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+      }
+      function normDate(v) {
+        if (!v) return '';
+        if (v instanceof Date && !isNaN(v.getTime())) return formatDateISO(v);
+        const s = str(v);
+        const m = s.match(/^(\d{4}-\d{2}-\d{2})/);
+        if (m) return m[1];
+        const parsed = new Date(s);
+        return !isNaN(parsed.getTime()) ? formatDateISO(parsed) : s.slice(0, 10);
+      }
+      function formatDateIndo(iso) {
+        const clean = normDate(iso);
+        if (!clean || clean.length < 10) return '-';
+        const p = clean.split('-').map(Number);
+        const dt = new Date(p[0], (p[1] || 1) - 1, p[2] || 1);
+        const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+        const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+        return `${days[dt.getDay()]}, ${dt.getDate()} ${months[dt.getMonth()]} ${dt.getFullYear()}`;
+      }
+      function getNextSaturdayDateObj() {
+        const now = new Date();
+        const diff = (6 - now.getDay() + 7) % 7;
+        const sat = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff, 9, 0, 0, 0);
+        if (diff === 0 && now.getHours() >= 12) sat.setDate(sat.getDate() + 7);
+        return sat;
+      }
+      const getNextSaturdayISO = () => formatDateISO(getNextSaturdayDateObj());
+      function hitungJamPas(noUrut) {
+        const u = Math.max(1, Number(noUrut) || 1);
+        const mins = 9 * 60 + (u - 1) * INTERVAL_MENIT;
+        return `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')} WIB`;
+      }
+      const formatRupiah = (n) => 'Rp ' + Math.round(Number(n) || 0).toLocaleString('id-ID');
+      function formatBerat(gram) {
+        const g = Math.round(Number(gram) || 0);
+        return g >= 1000 ? `${(g / 1000).toLocaleString('id-ID', { maximumFractionDigits: 2 })} kg (${g.toLocaleString('id-ID')} g)` : `${g.toLocaleString('id-ID')} g`;
+      }
+      const getKuotaMaks = () => Math.max(1, Number(state.pengaturan.kuota_maksimal) || MAX_KUOTA);
+      const getPersenNasabah = () => Math.min(100, Math.max(1, Number(state.pengaturan.persen_nasabah) || 80));
+      const getAdminPassword = () => str(state.pengaturan.password_admin) || 'admin63';
+
+      function rebuildPrices() {
+        const map = {};
+        WASTE_CATEGORIES.forEach((c) => { map[c.id] = c.defaultPrice; });
+        try {
+          const raw = state.pengaturan.harga_sampah_json;
+          const parsed = typeof raw === 'string' ? JSON.parse(raw || '{}') : (raw || {});
+          Object.keys(parsed).forEach((k) => { if (parsed[k] !== '' && !isNaN(Number(parsed[k]))) map[k] = Number(parsed[k]); });
+        } catch (e) {}
+        state.prices = map;
+      }
+
+      function showToast(msg, icon) {
+        const wrap = document.getElementById('toastWrap');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.innerHTML = `<span>${icon || '✅'}</span><span>${escapeHtml(msg)}</span>`;
+        wrap.appendChild(el);
+        setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s ease'; setTimeout(() => el.remove(), 260); }, 3200);
+      }
+
+      function copyText(text, successMsg) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+          showToast(successMsg || 'Berhasil disalin!', '📋');
+          return true;
+        } catch (e) { showToast('Gagal menyalin otomatis.', '⚠️'); return false; }
+      }
+
+      // Pencarian multi-kata & toleran gelar (ibu/bu/pak/bp)
+      function matchNasabahQuery(nas, rawQuery) {
+        const cleaned = str(rawQuery).toLowerCase().replace(/\b(ibu|bu|pak|bapak|bp|bpk)\.?\b/g, ' ').trim();
+        if (!cleaned) return true;
+        const words = cleaned.split(/\s+/).filter(Boolean);
+        const hay = `${nas.nama} ${nas.alamat} ${nas.rw} ${nas.id_nasabah} ${nas.no_wa}`.toLowerCase();
+        return words.every((w) => hay.includes(w));
+      }
+
+      function getRememberedNasabah() {
+        try {
+          const id = localStorage.getItem(REMEMBER_KEY);
+          return id ? state.nasabah.find((n) => n.id_nasabah === id) || null : null;
+        } catch (e) { return null; }
+      }
+      function saveRememberedNasabah(id) {
+        try { if (id) localStorage.setItem(REMEMBER_KEY, id); else localStorage.removeItem(REMEMBER_KEY); } catch (e) {}
+      }
+
+      // =======================================================================
+      // 3. PIN ENGINE (CRYPTO RANDOM + ANTI DUPLIKAT + ANTI POLA MUDAH)
+      // =======================================================================
+      const PinEngine = {
+        randomInt(maxExcl) {
+          if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+            const arr = new Uint32Array(1);
+            const limit = Math.floor(0x100000000 / maxExcl) * maxExcl;
+            let v; do { window.crypto.getRandomValues(arr); v = arr[0]; } while (v >= limit);
+            return v % maxExcl;
+          }
+          return Math.floor(Math.random() * maxExcl);
+        },
+        isEasyPattern(pin) {
+          if (/^(\d)\1+$/.test(pin)) return true; // 1111
+          if (pin === pin.split('').reverse().join('')) return true; // palindrom (1221, 12321)
+          if (pin.length % 2 === 0 && pin.slice(0, 2).repeat(pin.length / 2) === pin) return true; // 1212
+          if (/^(\d)\1(\d)\2/.test(pin) && pin.length === 4) return true; // 1122
+          let asc = true, desc = true;
+          for (let i = 1; i < pin.length; i++) {
+            const p = Number(pin[i - 1]), c = Number(pin[i]);
+            if (c !== (p + 1) % 10) asc = false;
+            if (c !== (p + 9) % 10) desc = false;
+          }
+          return asc || desc;
+        },
+        getOptions() {
+          const z = document.getElementById('optNoLeadingZero');
+          const e = document.getElementById('optNoEasyPattern');
+          return { length: ui.pinLength || 4, noLeadingZero: z ? z.checked : true, noEasyPattern: e ? e.checked : true };
+        },
+        getExistingSet() { return new Set(state.nasabah.map((n) => str(n.pin)).filter(Boolean)); },
+        generateOne(customOpts, extraExclude) {
+          const opts = customOpts || this.getOptions();
+          const used = this.getExistingSet();
+          if (extraExclude) extraExclude.forEach((p) => used.add(p));
+          for (let a = 0; a < 300; a++) {
+            let pin = '';
+            for (let i = 0; i < opts.length; i++) pin += String((i === 0 && opts.noLeadingZero) ? 1 + this.randomInt(9) : this.randomInt(10));
+            if (opts.noEasyPattern && this.isEasyPattern(pin)) continue;
+            if (!used.has(pin)) return pin;
+          }
+          return String(1000 + this.randomInt(9000)).slice(0, opts.length);
+        },
+        generateUniqueBatch(count) {
+          const target = Math.min(500, Math.max(1, Number(count) || 1));
+          const used = this.getExistingSet();
+          const res = [];
+          let guard = 0;
+          while (res.length < target && guard < target * 80) {
+            guard++;
+            const p = this.generateOne(null, used);
+            if (!used.has(p)) { used.add(p); res.push(p); }
+          }
+          return res;
+        },
+        buildWaPinMessage(nama, pin, isReset) {
+          const sapaan = nama ? `Yth. *${nama}*,\n\n` : 'Yth. Bapak/Ibu Nasabah,\n\n';
+          const intro = isReset
+            ? 'Sesuai permintaan Anda, berikut adalah *PIN Baru* untuk menu *Cek Saldo* Bank Sampah Sawo Kecik RW 63:\n\n'
+            : 'Berikut adalah *PIN Rahasia* Anda untuk menu *Cek Saldo* Bank Sampah Sawo Kecik RW 63:\n\n';
+          return `${sapaan}${intro}🔑 PIN Anda: *${pin}*\n\nMohon simpan baik-baik. Pengumpulan sampah setiap hari Sabtu mulai jam 09.00 WIB. Terima kasih.`;
+        }
+      };
+
+      const PinHistory = {
+        load() { try { return JSON.parse(localStorage.getItem(PIN_HIST_KEY) || '[]'); } catch (e) { return []; } },
+        add(pin, label) {
+          const now = new Date();
+          const time = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+          const list = this.load();
+          list.unshift({ time, label: label || 'PIN Satuan', pin });
+          try { localStorage.setItem(PIN_HIST_KEY, JSON.stringify(list.slice(0, 15))); } catch (e) {}
+        },
+        clear() { try { localStorage.setItem(PIN_HIST_KEY, '[]'); } catch (e) {} }
+      };
+
+      // =======================================================================
+      // 4. GOOGLE SHEETS SYNC (GET & POST) + CACHE
+      // =======================================================================
+      function setSyncStatus(status, label) {
+        document.getElementById('syncDot').className = 'status-dot ' + (status === 'online' ? 'dot-online' : status === 'syncing' ? 'dot-syncing' : 'dot-offline');
+        document.getElementById('syncText').textContent = label;
+      }
+
+      function applyServerData(data) {
+        if (!data || typeof data !== 'object') return;
+        if (Array.isArray(data.nasabah) && data.nasabah.length > 0) {
+          state.nasabah = data.nasabah.map((n) => ({
+            id_nasabah: str(n.id_nasabah),
+            nama: str(n.nama),
+            alamat: str(n.alamat),
+            rw: str(n.rw) || 'RW 63 (PCGP)',
+            no_wa: normalizeWa(n.no_wa),
+            pin: str(n.pin),
+            status: normalizeStatus(n.status)
+          }));
+        }
+        state.pendaftaran = Array.isArray(data.pendaftaran) ? data.pendaftaran.map((p) => {
+          const u = Number(p.no_urut) || 1;
+          return {
+            id_daftar: str(p.id_daftar), tanggal_setor: normDate(p.tanggal_setor), no_urut: u,
+            id_nasabah: str(p.id_nasabah), nama: str(p.nama), alamat: str(p.alamat),
+            rw: str(p.rw), no_wa: normalizeWa(p.no_wa), jam_hadir: hitungJamPas(u)
+          };
+        }) : [];
+        state.presensi = Array.isArray(data.presensi) ? data.presensi.map((pr) => ({
+          id_presensi: str(pr.id_presensi), tanggal_setor: normDate(pr.tanggal_setor),
+          urutan_pelayanan: Number(pr.urutan_pelayanan) || 0, no_urut_daftar: Number(pr.no_urut_daftar) || 0,
+          id_nasabah: str(pr.id_nasabah), nama: str(pr.nama), jam_hadir_riil: str(pr.jam_hadir_riil),
+          ttd_url: str(pr.ttd_url), status_timbang: str(pr.status_timbang) || 'Menunggu'
+        })) : [];
+        state.setoran = Array.isArray(data.setoran) ? data.setoran.map((s) => ({
+          id_setoran: str(s.id_setoran), tanggal: normDate(s.tanggal), id_nasabah: str(s.id_nasabah),
+          nama: str(s.nama), jenis_sampah: str(s.jenis_sampah), berat_gram: Number(s.berat_gram) || 0,
+          harga_per_kg: Number(s.harga_per_kg) || 0, nilai_kotor: Number(s.nilai_kotor) || 0,
+          persen_nasabah: Number(s.persen_nasabah) || 80, bagian_nasabah: Number(s.bagian_nasabah) || 0,
+          kas_kelompok: Number(s.kas_kelompok) || 0
+        })) : [];
+        state.woroworo = Array.isArray(data.woroworo) ? data.woroworo.map((w) => ({
+          id_woro: str(w.id_woro), tanggal: normDate(w.tanggal), judul: str(w.judul), isi: str(w.isi), status: str(w.status) || 'Aktif'
+        })) : [];
+        state.pengaturan = Object.assign(state.pengaturan, data.pengaturan || {});
+        rebuildPrices();
+      }
+
+      function loadCache() {
+        try {
+          const raw = localStorage.getItem(CACHE_KEY);
+          if (raw) applyServerData(JSON.parse(raw).data);
+          else rebuildPrices();
+        } catch (e) { rebuildPrices(); }
+      }
+
+      async function syncFromServer(showNotify) {
+        setSyncStatus('syncing', 'Menyinkronkan...');
+        try {
+          const res = await fetch(GAS_URL + '?t=' + Date.now(), { method: 'GET', cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const json = await res.json();
+          if (json.status !== 'ok') throw new Error(json.message || 'Invalid');
+          applyServerData(json.data);
+          try { localStorage.setItem(CACHE_KEY, JSON.stringify({ data: json.data, ts: Date.now() })); } catch (e) {}
+          setSyncStatus('online', 'Online GSheet');
+          renderAllActiveViews();
+          if (showNotify) showToast('Data berhasil disegarkan dari Google Sheet!', '☁️');
+        } catch (err) {
+          setSyncStatus('offline', 'Offline Cache');
+          renderAllActiveViews();
+          if (showNotify) showToast('Offline — menampilkan data cache lokal.', '⚠️');
+        }
+      }
+
+      async function postToGas(payload) {
+        setSyncStatus('syncing', 'Mengirim...');
+        try {
+          const res = await fetch(GAS_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const json = await res.json();
+          setSyncStatus('online', 'Online GSheet');
+          return json;
+        } catch (err) {
+          setSyncStatus('offline', 'Offline Cache');
+          throw err;
+        }
+      }
+
+      document.getElementById('btnRefreshData').addEventListener('click', () => syncFromServer(true));
+
+      // =======================================================================
+      // 5. FONT SCALE, COUNTDOWN & NAVIGASI
+      // =======================================================================
+      let fontScale = Number(localStorage.getItem(FONT_KEY)) || 100;
+      function applyFontScale() {
+        document.documentElement.style.fontSize = (16 * fontScale / 100) + 'px';
+        try { localStorage.setItem(FONT_KEY, String(fontScale)); } catch (e) {}
+      }
+      document.getElementById('btnFontDec').addEventListener('click', () => { fontScale = Math.max(85, fontScale - 8); applyFontScale(); });
+      document.getElementById('btnFontInc').addEventListener('click', () => { fontScale = Math.min(130, fontScale + 8); applyFontScale(); });
+
+      function updateCountdown() {
+        const now = new Date();
+        const nextSat = getNextSaturdayDateObj();
+        const isOpenNow = now.getDay() === 6 && now.getHours() >= 9 && now.getHours() < 12;
+        document.getElementById('heroNextDatePill').textContent = formatDateIndo(formatDateISO(nextSat));
+        const badge = document.getElementById('heroStatusBadge');
+        if (isOpenNow) {
+          badge.textContent = '🟢 SEDANG BUKA (09.00 – 12.00 WIB)';
+          ['cdDays', 'cdHours', 'cdMins', 'cdSecs'].forEach((id) => { document.getElementById(id).textContent = '00'; });
+          return;
+        }
+        badge.textContent = now.getDay() === 5 ? '🟢 PENDAFTARAN H-1 DIBUKA HARI INI' : '⏳ Jadwal Pengumpulan Sampah';
+        const sec = Math.max(0, Math.floor((nextSat.getTime() - now.getTime()) / 1000));
+        document.getElementById('cdDays').textContent = String(Math.floor(sec / 86400));
+        document.getElementById('cdHours').textContent = String(Math.floor((sec % 86400) / 3600)).padStart(2, '0');
+        document.getElementById('cdMins').textContent = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+        document.getElementById('cdSecs').textContent = String(sec % 60).padStart(2, '0');
+      }
+
+      function renderAllActiveViews() {
+        if (ui.mode === 'warga') {
+          renderBeranda(); renderPendaftaranWarga(); renderWasteCatalog(); renderWoroWarga(); renderSaldoView();
+        } else if (ui.isAdminLoggedIn) {
+          setAdminTab(ui.adminTab);
+        }
+      }
+
+      function setAppMode(mode) {
+        ui.mode = mode;
+        const isW = mode === 'warga';
+        document.getElementById('wargaModeView').classList.toggle('hidden', !isW);
+        document.getElementById('wargaBottomNav').classList.toggle('hidden', !isW);
+        document.getElementById('wargaDesktopNav').classList.toggle('hidden', !isW);
+        document.getElementById('adminModeView').classList.toggle('hidden', isW);
+        document.getElementById('btnSwitchWarga').classList.toggle('active', isW);
+        document.getElementById('btnSwitchAdmin').classList.toggle('active', !isW);
+        if (isW) renderAllActiveViews(); else refreshAdminViews();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      document.getElementById('btnSwitchWarga').addEventListener('click', () => setAppMode('warga'));
+      document.getElementById('btnSwitchAdmin').addEventListener('click', () => setAppMode('admin'));
+
+      function setWargaTab(tab) {
+        ui.wargaTab = tab;
+        document.querySelectorAll('.warga-panel').forEach((p) => p.classList.add('hidden'));
+        document.getElementById(`warga-tab-${tab}`).classList.remove('hidden');
+        document.querySelectorAll('[data-warga-tab]').forEach((b) => b.classList.toggle('active', b.dataset.wargaTab === tab));
+        if (tab === 'beranda') renderBeranda();
+        if (tab === 'daftar') renderPendaftaranWarga();
+        if (tab === 'pilah') renderWasteCatalog();
+        if (tab === 'woro') renderWoroWarga();
+        if (tab === 'saldo') renderSaldoView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      document.querySelectorAll('[data-warga-tab]').forEach((b) => b.addEventListener('click', () => setWargaTab(b.dataset.wargaTab)));
+      document.querySelectorAll('[data-goto-warga]').forEach((b) => b.addEventListener('click', () => setWargaTab(b.dataset.gotoWarga)));
+
+      function setAdminTab(tab) {
+        ui.adminTab = tab;
+        document.querySelectorAll('.admin-panel').forEach((p) => p.classList.add('hidden'));
+        document.getElementById(`admin-tab-${tab}`).classList.remove('hidden');
+        document.querySelectorAll('[data-admin-tab]').forEach((b) => b.classList.toggle('active', b.dataset.adminTab === tab));
+        if (tab === 'presensi') renderAdminPresensi();
+        if (tab === 'timbang') renderAdminTimbang();
+        if (tab === 'nasabah') renderAdminNasabah();
+        if (tab === 'genpin') renderAdminGenPin();
+        if (tab === 'laporan') renderAdminLaporan();
+        if (tab === 'pengaturan') renderAdminPengaturan();
+      }
+      document.querySelectorAll('[data-admin-tab]').forEach((b) => b.addEventListener('click', () => setAdminTab(b.dataset.adminTab)));
+
+      // =======================================================================
+      // 6. WARGA: BERANDA & LIVE SEARCH DAFTAR SETOR
+      // =======================================================================
+      document.getElementById('btnShareAppWA').addEventListener('click', () => {
+        const msg =
+          `*Bank Sampah Sawo Kecik RW 63 — Perum Candi Gebang Permai*\n` +
+          `Pengumpulan sampah oleh nasabah dilaksanakan *setiap hari Sabtu mulai jam 09.00 WIB* (09.00 – 12.00 WIB).\n` +
+          `Pendaftaran antrean dibuka H-1 setiap hari Jumat (kuota 30 nasabah).\n\n` +
+          `Buka aplikasi untuk daftar setor, panduan 29 jenis sampah, dan cek saldo:\n${window.location.href}`;
+        window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+      });
+
+      function renderBeranda() {
+        const nextSat = getNextSaturdayISO();
+        const kuota = getKuotaMaks();
+        const count = state.pendaftaran.filter((r) => normDate(r.tanggal_setor) === nextSat).length;
+        document.getElementById('homeQuotaBadge').textContent = `${count} / ${kuota} Nasabah`;
+        document.getElementById('homeQuotaBar').style.width = Math.min(100, Math.round((count / kuota) * 100)) + '%';
+        document.getElementById('homeQuotaSub').textContent = count >= kuota
+          ? `Kuota penuh untuk ${formatDateIndo(nextSat)} mulai jam 09.00 WIB.`
+          : `Tersisa ${kuota - count} kuota untuk pengumpulan ${formatDateIndo(nextSat)} mulai jam 09.00 WIB.`;
+
+        const latest = state.woroworo.slice().reverse().slice(0, 2);
+        document.getElementById('homeWoroPreview').innerHTML = latest.length === 0
+          ? `<p style="font-size:0.84rem;color:#64748B;">Belum ada woro-woro terbaru.</p>`
+          : latest.map((w) => `
+            <div style="padding:12px;border-radius:14px;background:var(--green-tint);border:1px solid var(--border);">
+              <div style="font-size:0.72rem;font-weight:800;color:var(--green-mid);">${formatDateIndo(w.tanggal)}</div>
+              <div style="font-weight:900;font-size:0.92rem;color:var(--green-dark);margin-top:2px;">${escapeHtml(w.judul)}</div>
+              <p style="font-size:0.82rem;color:var(--text-muted);margin-top:4px;">${escapeHtml(w.isi)}</p>
+            </div>
+          `).join('');
+      }
+
+      const isRegistrationOpen = () => new Date().getDay() === 5 || ui.ujiCobaDaftar;
+
+      function renderLiveSearchDropdown(inputEl, resultsEl, onSelect) {
+        const q = str(inputEl.value);
+        if (!q) { resultsEl.classList.add('hidden'); return; }
+        const matches = state.nasabah.filter((n) => matchNasabahQuery(n, q)).slice(0, 10);
+        if (matches.length === 0) {
+          resultsEl.innerHTML = `<div style="padding:12px;font-size:0.84rem;color:#64748B;">Tidak ditemukan nasabah untuk "<b>${escapeHtml(q)}</b>".</div>`;
+        } else {
+          resultsEl.innerHTML = matches.map((n) => {
+            const isAktif = n.status !== 'Non Aktif';
+            return `
+              <button type="button" class="ls-item" data-pick-id="${escapeHtml(n.id_nasabah)}">
+                <div>
+                  <div style="font-weight:900;color:var(--text-main);font-size:0.94rem;">${escapeHtml(n.nama)}</div>
+                  <div style="font-size:0.76rem;color:var(--text-muted);">${escapeHtml(n.alamat)} • ${escapeHtml(n.rw)}</div>
+                </div>
+                <span class="pill ${isAktif ? 'pill-green' : 'pill-red'}">${isAktif ? 'Aktif' : 'Non Aktif'}</span>
+              </button>
+            `;
+          }).join('');
+          resultsEl.querySelectorAll('[data-pick-id]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const found = state.nasabah.find((x) => x.id_nasabah === btn.dataset.pickId);
+              if (found) { resultsEl.classList.add('hidden'); inputEl.value = ''; onSelect(found); }
+            });
+          });
+        }
+        resultsEl.classList.remove('hidden');
+      }
+
+      function selectRegNasabah(nas) {
+        ui.regSelectedNasabah = nas;
+        if (nas) saveRememberedNasabah(nas.id_nasabah);
+        renderPendaftaranWarga();
+      }
+
+      function showTicketCard(tiket, shouldScroll) {
+        const qStr = String(tiket.no_urut).padStart(2, '0');
+        const jamPas = hitungJamPas(tiket.no_urut);
+        document.getElementById('ticketSessionDate').textContent = formatDateIndo(tiket.tanggal_setor);
+        document.getElementById('ticketQueueNumber').textContent = qStr;
+        document.getElementById('ticketRecommendedTime').textContent = jamPas;
+        document.getElementById('ticketNasabahName').textContent = tiket.nama;
+        document.getElementById('ticketNasabahAddr').textContent = `${tiket.alamat} • ${tiket.rw}`;
+
+        const waMsg =
+          `*TIKET ANTREAN BANK SAMPAH SAWO KECIK RW 63*\n` +
+          `Pengumpulan Sampah: *${formatDateIndo(tiket.tanggal_setor)}* (Mulai Jam 09.00 WIB)\n` +
+          `Nomor Daftar: *${qStr}*\n` +
+          `Jam Kedatangan: *${jamPas}*\n` +
+          `Nama: ${tiket.nama} (${tiket.alamat}, ${tiket.rw})\n` +
+          `_Harap hadir 5 menit sebelumnya. Pelayanan timbangan mengikuti urutan presensi kedatangan di lokasi._`;
+        const cleanWa = normalizeWa(tiket.no_wa);
+        document.getElementById('btnSendTicketWA').href = cleanWa
+          ? `https://wa.me/${cleanWa}?text=${encodeURIComponent(waMsg)}`
+          : `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
+        document.getElementById('btnCopyTicketWA').onclick = () => copyText(waMsg, 'Teks tiket antrean disalin!');
+        const card = document.getElementById('regTicketCard');
+        card.classList.remove('hidden');
+        if (shouldScroll) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      function renderPendaftaranWarga() {
+        const nextSat = getNextSaturdayISO();
+        const kuota = getKuotaMaks();
+        const regs = state.pendaftaran.filter((r) => normDate(r.tanggal_setor) === nextSat).sort((a, b) => a.no_urut - b.no_urut);
+        const open = isRegistrationOpen();
+        const isFull = regs.length >= kuota;
+
+        document.getElementById('regSessionLabel').textContent = `Sesi Pengumpulan: ${formatDateIndo(nextSat)} (09.00 – 12.00 WIB)`;
+        document.getElementById('regQuotaPill').textContent = `${regs.length} / ${kuota} Nasabah`;
+        document.getElementById('wargaRegCountPill').textContent = `${regs.length} Orang`;
+        document.getElementById('toggleUjiCobaDaftar').checked = ui.ujiCobaDaftar;
+        document.getElementById('regOpenStatusText').textContent = open ? (isFull ? `Penuh (${kuota}/${kuota})` : 'Dibuka') : 'Tutup (Buka Hari Jumat)';
+        document.getElementById('regClosedAlert').classList.toggle('hidden', open);
+        document.getElementById('regFullAlert').classList.toggle('hidden', !open || !isFull);
+
+        // Remember Me Card
+        const rem = getRememberedNasabah();
+        const remBox = document.getElementById('regRememberBox');
+        if (rem && !ui.regSelectedNasabah) {
+          document.getElementById('regRememberText').textContent = `Lanjut sebagai: ${rem.nama} — ${rem.alamat}`;
+          remBox.classList.remove('hidden');
+        } else {
+          remBox.classList.add('hidden');
+        }
+
+        // Selected Nasabah UI
+        const sel = ui.regSelectedNasabah;
+        document.getElementById('regSearchContainer').classList.toggle('hidden', Boolean(sel));
+        document.getElementById('regSelectedCard').classList.toggle('hidden', !sel);
+
+        const nonAktifAlert = document.getElementById('regNonAktifAlert');
+        const missingWaBox = document.getElementById('regMissingWaBox');
+        const btnView = document.getElementById('btnViewExistingTicket');
+        const btnSubmit = document.getElementById('btnSubmitDaftar');
+
+        if (!sel) {
+          nonAktifAlert.classList.add('hidden');
+          missingWaBox.classList.add('hidden');
+          btnView.classList.add('hidden');
+          btnSubmit.disabled = true;
+        } else {
+          const isAktif = sel.status !== 'Non Aktif';
+          document.getElementById('regSelName').textContent = sel.nama;
+          document.getElementById('regSelAddr').textContent = `${sel.alamat} • ${sel.rw}`;
+          const stBadge = document.getElementById('regSelStatusBadge');
+          stBadge.textContent = isAktif ? 'Aktif' : 'Non Aktif';
+          stBadge.className = `pill ${isAktif ? 'pill-green' : 'pill-red'}`;
+
+          nonAktifAlert.classList.toggle('hidden', isAktif);
+          missingWaBox.classList.toggle('hidden', !isAktif || Boolean(sel.no_wa));
+
+          const existing = regs.find((r) => r.id_nasabah === sel.id_nasabah);
+          btnView.classList.toggle('hidden', !existing);
+          btnView.onclick = existing ? () => showTicketCard(existing, true) : null;
+          btnSubmit.disabled = !open || isFull || !isAktif;
+        }
+
+        document.getElementById('wargaRegListBody').innerHTML = regs.length === 0
+          ? `<tr><td colspan="3" class="text-center" style="padding:16px;color:#64748B;">Belum ada pendaftar untuk sesi Sabtu ini.</td></tr>`
+          : regs.map((r) => `
+            <tr>
+              <td><strong style="color:var(--green-dark);">#${String(r.no_urut).padStart(2, '0')}</strong></td>
+              <td><div style="font-weight:800;">${escapeHtml(r.nama)}</div><div style="font-size:0.74rem;color:#64748B;">${escapeHtml(r.alamat)}</div></td>
+              <td style="font-weight:800;color:var(--green-dark);white-space:nowrap;">${escapeHtml(hitungJamPas(r.no_urut))}</td>
+            </tr>
+          `).join('');
+      }
+
+      document.getElementById('toggleUjiCobaDaftar').addEventListener('change', (e) => { ui.ujiCobaDaftar = e.target.checked; renderPendaftaranWarga(); });
+      document.getElementById('regSearchInput').addEventListener('input', (e) => renderLiveSearchDropdown(e.target, document.getElementById('regSearchResults'), selectRegNasabah));
+      document.getElementById('btnRegUseRemember').addEventListener('click', () => { const r = getRememberedNasabah(); if (r) selectRegNasabah(r); });
+      document.getElementById('btnRegForget').addEventListener('click', () => { saveRememberedNasabah(''); ui.regSelectedNasabah = null; renderPendaftaranWarga(); });
+      document.getElementById('btnRegChangeSelection').addEventListener('click', () => { ui.regSelectedNasabah = null; renderPendaftaranWarga(); document.getElementById('regSearchInput').focus(); });
+      document.getElementById('btnRegHubungiAktifkan').addEventListener('click', () => {
+        const s = ui.regSelectedNasabah;
+        const msg = `Halo Pengurus Bank Sampah Sawo Kecik RW 63, saya *${s ? s.nama : ''}* (${s ? s.alamat : ''}) memohon bantuan aktivasi kembali keanggotaan saya yang berstatus Non Aktif. Terima kasih.`;
+        const waAdmin = normalizeWa(state.pengaturan.wa_admin);
+        window.open(waAdmin ? `https://wa.me/${waAdmin}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      });
+
+      document.getElementById('formDaftarSetor').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nas = ui.regSelectedNasabah;
+        if (!nas || nas.status === 'Non Aktif' || !isRegistrationOpen()) return;
+
+        const inputWa = normalizeWa(document.getElementById('regAutoWaInput').value);
+        const finalWa = nas.no_wa || inputWa;
+        const btn = document.getElementById('btnSubmitDaftar');
+        btn.disabled = true; btn.textContent = '⏳ Mengirim ke Google Sheet...';
+
+        try {
+          const res = await postToGas({
+            action: 'daftar',
+            tanggal_setor: getNextSaturdayISO(),
+            id_nasabah: nas.id_nasabah,
+            nama: nas.nama,
+            alamat: nas.alamat,
+            rw: nas.rw,
+            no_wa: finalWa
+          });
+          if (res.status === 'ok' && res.tiket) {
+            if (inputWa) nas.no_wa = inputWa;
+            document.getElementById('regAutoWaInput').value = '';
+            showTicketCard(res.tiket, true);
+            showToast(`Berhasil! Nomor Daftar #${String(res.tiket.no_urut).padStart(2, '0')} (${hitungJamPas(res.tiket.no_urut)})`, '🎫');
+            await syncFromServer(false);
+          } else if (res.status === 'duplicate' && res.tiket) {
+            showTicketCard(res.tiket, true);
+            showToast('Anda sudah terdaftar! Menampilkan tiket Anda.', 'ℹ️');
+          } else {
+            showToast(res.message || 'Gagal mendaftar.', '⚠️');
+          }
+        } catch (err) {
+          showToast('Koneksi gagal. Coba lagi saat internet stabil.', '❌');
+        } finally {
+          btn.disabled = false; btn.textContent = '🎫 Daftar Setor Sekarang';
+        }
+      });
+
+      // =======================================================================
+      // 7. WARGA: KATALOG 29 SAMPAH, BEDA TIPIS, KUIS, WORO & CEK SALDO
+      // =======================================================================
+      function setPilahSub(sub) {
+        ui.pilahSub = sub;
+        document.querySelectorAll('[data-pilah-sub]').forEach((b) => b.classList.toggle('active', b.dataset.pilahSub === sub));
+        document.getElementById('pilah-sub-katalog').classList.toggle('hidden', sub !== 'katalog');
+        document.getElementById('pilah-sub-beda').classList.toggle('hidden', sub !== 'beda');
+        document.getElementById('pilah-sub-kuis').classList.toggle('hidden', sub !== 'kuis');
+        if (sub === 'beda') renderBedaTipis();
+        if (sub === 'kuis' && ui.quizQuestions.length === 0) startNewQuiz();
+      }
+      document.querySelectorAll('[data-pilah-sub]').forEach((b) => b.addEventListener('click', () => setPilahSub(b.dataset.pilahSub)));
+
+      function renderWasteCatalog() {
+        const fw = document.getElementById('wasteGroupFilters');
+        fw.innerHTML = WASTE_GROUPS.map((g) => `<button type="button" class="chip ${ui.wasteGroup === g ? 'active' : ''}" data-wg="${escapeHtml(g)}">${escapeHtml(g)}</button>`).join('');
+        fw.querySelectorAll('[data-wg]').forEach((b) => b.addEventListener('click', () => { ui.wasteGroup = b.dataset.wg; renderWasteCatalog(); }));
+
+        const rawQ = str(document.getElementById('wasteSearchInput').value);
+        const q = rawQ.toLowerCase();
+        document.getElementById('btnClearWasteSearch').classList.toggle('hidden', !rawQ && ui.wasteGroup === 'Semua');
+        const list = WASTE_CATEGORIES.filter((c) => (ui.wasteGroup === 'Semua' || c.group === ui.wasteGroup) && (!q || q.split(/\s+/).every((w) => `${c.name} ${c.group} ${c.desc} ${c.keywords}`.toLowerCase().includes(w))));
+        document.getElementById('wasteCountLabel').textContent = `Menampilkan ${list.length} dari 29 kategori`;
+        const box = document.getElementById('wasteCardsContainer');
+        box.innerHTML = list.length === 0
+          ? `<div class="alert alert-amber" style="grid-column:1/-1;">Tidak ditemukan untuk "${escapeHtml(rawQ)}".</div>`
+          : list.map((c) => {
+            const pr = Number(state.prices[c.id] ?? c.defaultPrice);
+            return `
+              <button type="button" class="waste-card" data-open-waste="${c.id}">
+                <div class="row-between" style="width:100%;">
+                  <span class="pill pill-green" style="font-size:0.68rem;">${escapeHtml(c.group)}</span>
+                  <span class="pill pill-gold" style="font-size:0.7rem;">${formatRupiah(pr)}/kg</span>
+                </div>
+                <div class="waste-name">${escapeHtml(c.name)}</div>
+                <div class="waste-desc">${escapeHtml(c.desc)}</div>
+              </button>
+            `;
+          }).join('');
+
+        box.querySelectorAll('[data-open-waste]').forEach((card) => {
+          card.addEventListener('click', () => {
+            const it = WASTE_CATEGORIES.find((x) => x.id === card.dataset.openWaste);
+            if (!it) return;
+            document.getElementById('modalWasteGroup').textContent = it.group;
+            document.getElementById('modalWasteTitle').textContent = it.name;
+            document.getElementById('modalWastePrice').textContent = `${formatRupiah(state.prices[it.id] ?? it.defaultPrice)} / kg`;
+            document.getElementById('modalWasteDesc').textContent = it.desc;
+            document.getElementById('modalWasteTips').textContent = it.tips;
+            document.getElementById('wasteDetailModal').classList.remove('hidden');
+          });
+        });
+      }
+      document.getElementById('wasteSearchInput').addEventListener('input', renderWasteCatalog);
+      document.getElementById('btnClearWasteSearch').addEventListener('click', () => { document.getElementById('wasteSearchInput').value = ''; ui.wasteGroup = 'Semua'; renderWasteCatalog(); });
+      document.getElementById('btnCloseWasteModal').addEventListener('click', () => document.getElementById('wasteDetailModal').classList.add('hidden'));
+
+      function renderBedaTipis() {
+        document.getElementById('bedaTipisContainer').innerHTML = BEDA_TIPIS.map((b) => `
+          <div class="compare-card">
+            <div><div style="font-weight:900;color:var(--green-dark);">${escapeHtml(b.title)}</div><div style="font-size:0.78rem;color:var(--text-light);">${escapeHtml(b.note)}</div></div>
+            <div class="compare-cols">${b.items.map((it) => `<div class="compare-item"><span class="pill pill-green" style="margin-bottom:6px;">${escapeHtml(it.tag)}</span><p style="font-size:0.82rem;">${escapeHtml(it.text)}</p></div>`).join('')}</div>
+          </div>
+        `).join('');
+      }
+
+      function startNewQuiz() { ui.quizQuestions = QUIZ_BANK.slice().sort(() => Math.random() - 0.5); ui.quizIndex = 0; ui.quizScore = 0; ui.quizAnswered = false; renderQuizStep(); }
+      function renderQuizStep() {
+        const area = document.getElementById('quizCardArea');
+        const total = ui.quizQuestions.length;
+        document.getElementById('quizScoreBadge').textContent = `Skor: ${ui.quizScore}`;
+        if (ui.quizIndex >= total) {
+          document.getElementById('quizProgressBadge').textContent = 'Selesai!';
+          area.innerHTML = `<div class="alert alert-green text-center stack" style="padding:20px;"><div style="font-size:2rem;">🏆</div><strong>Skor Anda: ${ui.quizScore} / ${total}</strong><button id="btnRestartQuiz" type="button" class="btn btn-primary">🔄 Ulangi Kuis</button></div>`;
+          document.getElementById('btnRestartQuiz').addEventListener('click', startNewQuiz);
+          return;
+        }
+        const q = ui.quizQuestions[ui.quizIndex];
+        document.getElementById('quizProgressBadge').textContent = `Soal ${ui.quizIndex + 1} / ${total}`;
+        area.innerHTML = `<div style="font-weight:900;">${escapeHtml(q.q)}</div><div class="stack" style="gap:8px;">${q.opts.map((o, i) => `<button type="button" class="quiz-opt" data-qo="${i}">${escapeHtml(o)}</button>`).join('')}</div><div id="quizFb" class="hidden"></div>`;
+        area.querySelectorAll('[data-qo]').forEach((b) => b.addEventListener('click', () => {
+          if (ui.quizAnswered) return; ui.quizAnswered = true;
+          const ch = Number(b.dataset.qo); const ok = ch === q.ans; if (ok) ui.quizScore++;
+          area.querySelectorAll('[data-qo]').forEach((x, i) => { if (i === q.ans) x.classList.add('correct'); else if (i === ch && !ok) x.classList.add('wrong'); });
+          const fb = document.getElementById('quizFb');
+          fb.className = `alert ${ok ? 'alert-green' : 'alert-amber'} stack`;
+          fb.innerHTML = `<div><strong>${ok ? '✅ Benar!' : '💡 Hampir tepat!'}</strong> ${escapeHtml(q.exp)}</div><button id="btnNextQ" type="button" class="btn btn-primary btn-sm">Lanjut ›</button>`;
+          document.getElementById('quizScoreBadge').textContent = `Skor: ${ui.quizScore}`;
+          document.getElementById('btnNextQ').addEventListener('click', () => { ui.quizIndex++; ui.quizAnswered = false; renderQuizStep(); });
+        }));
+      }
+
+      function renderWoroWarga() {
+        const list = state.woroworo.slice().reverse();
+        document.getElementById('wargaWoroList').innerHTML = list.length === 0
+          ? `<p style="color:#64748B;">Belum ada pengumuman woro-woro.</p>`
+          : list.map((w) => `<article style="padding:14px;border-radius:16px;background:var(--green-tint);border:1.5px solid var(--border);"><span class="pill pill-green">${formatDateIndo(w.tanggal)}</span><h3 style="font-size:1rem;font-weight:900;color:var(--green-dark);margin-top:8px;">${escapeHtml(w.judul)}</h3><p style="font-size:0.88rem;margin-top:6px;">${escapeHtml(w.isi)}</p></article>`).join('');
+      }
+
+      // Cek Saldo
+      function selectSaldoNasabah(nas) {
+        ui.saldoSelectedNasabah = nas;
+        if (nas) saveRememberedNasabah(nas.id_nasabah);
+        renderSaldoView();
+      }
+      function renderSaldoView() {
+        const rem = getRememberedNasabah();
+        const remBox = document.getElementById('saldoRememberBox');
+        if (rem && !ui.saldoSelectedNasabah) {
+          document.getElementById('saldoRememberText').textContent = `Lanjut sebagai: ${rem.nama} — ${rem.alamat}`;
+          remBox.classList.remove('hidden');
+        } else { remBox.classList.add('hidden'); }
+
+        const sel = ui.saldoSelectedNasabah;
+        document.getElementById('saldoSearchContainer').classList.toggle('hidden', Boolean(sel));
+        document.getElementById('saldoSelectedCard').classList.toggle('hidden', !sel);
+        if (sel) {
+          const isAktif = sel.status !== 'Non Aktif';
+          document.getElementById('saldoSelName').textContent = sel.nama;
+          document.getElementById('saldoSelAddr').textContent = `${sel.alamat} • ${sel.rw}`;
+          const b = document.getElementById('saldoSelStatusBadge');
+          b.textContent = isAktif ? 'Aktif' : 'Non Aktif';
+          b.className = `pill ${isAktif ? 'pill-green' : 'pill-red'}`;
+        }
+      }
+      document.getElementById('saldoSearchInput').addEventListener('input', (e) => renderLiveSearchDropdown(e.target, document.getElementById('saldoSearchResults'), selectSaldoNasabah));
+      document.getElementById('btnSaldoUseRemember').addEventListener('click', () => { const r = getRememberedNasabah(); if (r) selectSaldoNasabah(r); });
+      document.getElementById('btnSaldoForget').addEventListener('click', () => { saveRememberedNasabah(''); ui.saldoSelectedNasabah = null; renderSaldoView(); });
+      document.getElementById('btnSaldoChangeSelection').addEventListener('click', () => { ui.saldoSelectedNasabah = null; renderSaldoView(); document.getElementById('saldoSearchInput').focus(); });
+      document.getElementById('btnCloseSaldo').addEventListener('click', () => { document.getElementById('saldoResultArea').classList.add('hidden'); document.getElementById('saldoPinInput').value = ''; });
+      document.getElementById('btnLupaPinWA').addEventListener('click', () => {
+        const n = ui.saldoSelectedNasabah;
+        const msg = `Halo Pengurus Bank Sampah Sawo Kecik RW 63, saya *${n ? n.nama : '[Nama Anda]'}* (${n ? n.alamat : '[Alamat]'}) lupa PIN untuk cek saldo tabungan. Mohon bantuannya untuk reset PIN. Terima kasih.`;
+        const waAdmin = normalizeWa(state.pengaturan.wa_admin);
+        window.open(waAdmin ? `https://wa.me/${waAdmin}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      });
+
+      document.getElementById('formCekSaldo').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nas = ui.saldoSelectedNasabah;
+        const pin = str(document.getElementById('saldoPinInput').value);
+        if (!nas) { showToast('Cari & pilih nama Anda terlebih dahulu.', '⚠️'); return; }
+        if (pin !== str(nas.pin)) { showToast('PIN salah! Gunakan tombol Lupa PIN bila perlu reset.', '❌'); return; }
+
+        const myRows = state.setoran.filter((s) => s.id_nasabah === nas.id_nasabah).sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+        const totalSaldo = myRows.reduce((sum, s) => sum + s.bagian_nasabah, 0);
+        const totalGram = myRows.reduce((sum, s) => sum + s.berat_gram, 0);
+        document.getElementById('saldoOwnerName').textContent = nas.nama;
+        document.getElementById('saldoOwnerAddr').textContent = `${nas.alamat} • ${nas.rw}`;
+        document.getElementById('saldoCardStatusBadge').classList.toggle('hidden', nas.status !== 'Non Aktif');
+        document.getElementById('saldoTotalRupiah').textContent = formatRupiah(totalSaldo);
+        document.getElementById('saldoMetaText').textContent = `${myRows.length} transaksi • Total berat: ${formatBerat(totalGram)}`;
+        document.getElementById('saldoHistoryBody').innerHTML = myRows.length === 0
+          ? `<tr><td colspan="4" class="text-center" style="padding:16px;color:#64748B;">Belum ada riwayat setoran tercatat.</td></tr>`
+          : myRows.map((s) => `<tr><td style="white-space:nowrap;">${formatDateIndo(s.tanggal)}</td><td>${escapeHtml(s.jenis_sampah)}</td><td class="text-right">${formatBerat(s.berat_gram)}</td><td class="text-right" style="font-weight:900;color:var(--green-dark);">${formatRupiah(s.bagian_nasabah)}</td></tr>`).join('');
+        document.getElementById('saldoResultArea').classList.remove('hidden');
+        showToast(`Saldo ${nas.nama} berhasil dibuka.`, '🔓');
+      });
+
+      // =======================================================================
+      // 8. ADMIN: LOGIN, PRESENSI & CANVAS TTD
+      // =======================================================================
+      function refreshAdminViews() {
+        document.getElementById('adminLoginCard').classList.toggle('hidden', ui.isAdminLoggedIn);
+        document.getElementById('adminDashboard').classList.toggle('hidden', !ui.isAdminLoggedIn);
+        if (ui.isAdminLoggedIn) setAdminTab(ui.adminTab);
+      }
+      document.getElementById('formAdminLogin').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (str(document.getElementById('adminPasswordInput').value) === getAdminPassword()) {
+          ui.isAdminLoggedIn = true; document.getElementById('adminPasswordInput').value = ''; refreshAdminViews(); showToast('Selamat datang di Panel Admin!', '🔐');
+        } else { showToast('Password Admin salah!', '❌'); }
+      });
+      document.getElementById('btnAdminLogout').addEventListener('click', () => { ui.isAdminLoggedIn = false; refreshAdminViews(); });
+
+      function renderAdminPresensi() {
+        const nextSat = getNextSaturdayISO();
+        const regs = state.pendaftaran.filter((r) => normDate(r.tanggal_setor) === nextSat).sort((a, b) => a.no_urut - b.no_urut);
+        const pres = state.presensi.filter((p) => normDate(p.tanggal_setor) === nextSat).sort((a, b) => a.urutan_pelayanan - b.urutan_pelayanan);
+        const hadirIds = new Set(pres.map((p) => p.id_nasabah));
+        const q = str(document.getElementById('searchPresensiInput').value).toLowerCase();
+        const belum = regs.filter((r) => !hadirIds.has(r.id_nasabah) && (!q || `${r.nama} ${r.alamat} ${r.no_urut}`.toLowerCase().includes(q)));
+
+        document.getElementById('adminPresensiSubtitle').textContent = `Sesi: ${formatDateIndo(nextSat)} (09.00 – 12.00 WIB)`;
+        document.getElementById('presensiStatsBadge').textContent = `Hadir: ${pres.length} / ${regs.length} (Kuota ${getKuotaMaks()})`;
+        document.getElementById('hadirCountPill').textContent = `${pres.length} Hadir`;
+        document.getElementById('belumHadirCountPill').textContent = `${belum.length} Menunggu`;
+
+        document.getElementById('adminSudahHadirBody').innerHTML = pres.length === 0
+          ? `<tr><td colspan="5" class="text-center" style="padding:16px;color:#64748B;">Belum ada nasabah yang presensi hadir.</td></tr>`
+          : pres.map((p) => `
+            <tr>
+              <td><span class="service-badge">#${p.urutan_pelayanan}</span></td>
+              <td style="font-weight:800;color:var(--green-dark);white-space:nowrap;">${escapeHtml(p.jam_hadir_riil)}</td>
+              <td><div style="font-weight:800;">${escapeHtml(p.nama)}</div><div style="font-size:0.74rem;color:#64748B;">Daftar #${String(p.no_urut_daftar).padStart(2, '0')}</div></td>
+              <td>${p.ttd_url ? `<img src="${escapeHtml(p.ttd_url)}" alt="TTD" class="sig-thumb" loading="lazy" />` : '-'}</td>
+              <td><span class="pill ${p.status_timbang === 'Selesai' ? 'pill-green' : 'pill-amber'}">${escapeHtml(p.status_timbang)}</span></td>
+            </tr>
+          `).join('');
+
+        const bBody = document.getElementById('adminBelumHadirBody');
+        bBody.innerHTML = belum.length === 0
+          ? `<tr><td colspan="4" class="text-center" style="padding:16px;color:#64748B;">Tidak ada pendaftar menunggu.</td></tr>`
+          : belum.map((r) => `
+            <tr>
+              <td><strong>#${String(r.no_urut).padStart(2, '0')}</strong></td>
+              <td><div style="font-weight:800;">${escapeHtml(r.nama)}</div><div style="font-size:0.74rem;color:#64748B;">${escapeHtml(r.alamat)}</div></td>
+              <td style="font-weight:800;white-space:nowrap;">${escapeHtml(hitungJamPas(r.no_urut))}</td>
+              <td class="text-right"><button type="button" data-open-sig="${escapeHtml(r.id_nasabah)}" class="btn btn-primary btn-sm">✍️ Presensi &amp; TTD</button></td>
+            </tr>
+          `).join('');
+        bBody.querySelectorAll('[data-open-sig]').forEach((b) => b.addEventListener('click', () => {
+          const r = regs.find((x) => x.id_nasabah === b.dataset.openSig);
+          if (r) openSigModal(r);
+        }));
+      }
+      document.getElementById('searchPresensiInput').addEventListener('input', renderAdminPresensi);
+      document.getElementById('btnCopyRekapGrupWA').addEventListener('click', () => {
+        const nextSat = getNextSaturdayISO();
+        const regs = state.pendaftaran.filter((r) => normDate(r.tanggal_setor) === nextSat).sort((a, b) => a.no_urut - b.no_urut);
+        if (regs.length === 0) { showToast('Belum ada pendaftar.', '⚠️'); return; }
+        const text =
+          `*REKAP PENDAFTAR BANK SAMPAH SAWO KECIK RW 63*\n` +
+          `Pengumpulan Sampah: *${formatDateIndo(nextSat)}* (Mulai jam 09.00 – 12.00 WIB)\n` +
+          `Kuota: ${regs.length}/${getKuotaMaks()} Nasabah\n` +
+          `----------------------------------------\n` +
+          regs.map((r) => `${String(r.no_urut).padStart(2, '0')}. ${r.nama} (${r.alamat}) — *${hitungJamPas(r.no_urut)}*`).join('\n') +
+          `\n----------------------------------------\n_Mohon hadir 5 menit sebelumnya. Pelayanan mengikuti urutan presensi kedatangan._`;
+        copyText(text, 'Rekap daftar 1–30 disalin untuk Grup WA!');
+      });
+
+      // Canvas TTD
+      const sigCanvas = document.getElementById('sigCanvas');
+      const sigCtx = sigCanvas.getContext('2d');
+      let isDrawing = false, hasDrawn = false;
+      function resizeSigCanvas() {
+        const rect = sigCanvas.parentElement.getBoundingClientRect();
+        const dpr = Math.max(window.devicePixelRatio || 1, 1);
+        sigCanvas.width = Math.max(260, Math.floor(rect.width * dpr));
+        sigCanvas.height = Math.max(160, Math.floor(rect.height * dpr));
+        sigCtx.setTransform(1, 0, 0, 1, 0, 0); sigCtx.scale(dpr, dpr);
+        sigCtx.lineWidth = 3; sigCtx.lineCap = 'round'; sigCtx.lineJoin = 'round'; sigCtx.strokeStyle = '#0F172A';
+      }
+      const getPos = (ev) => { const r = sigCanvas.getBoundingClientRect(); const p = ev.touches?.[0] || ev; return { x: p.clientX - r.left, y: p.clientY - r.top }; };
+      const startDraw = (ev) => { if (ev.cancelable) ev.preventDefault(); isDrawing = true; hasDrawn = true; const p = getPos(ev); sigCtx.beginPath(); sigCtx.moveTo(p.x, p.y); };
+      const moveDraw = (ev) => { if (!isDrawing) return; if (ev.cancelable) ev.preventDefault(); const p = getPos(ev); sigCtx.lineTo(p.x, p.y); sigCtx.stroke(); };
+      const endDraw = () => { if (!isDrawing) return; isDrawing = false; sigCtx.closePath(); };
+      sigCanvas.addEventListener('mousedown', startDraw); sigCanvas.addEventListener('mousemove', moveDraw); window.addEventListener('mouseup', endDraw);
+      sigCanvas.addEventListener('touchstart', startDraw, { passive: false }); sigCanvas.addEventListener('touchmove', moveDraw, { passive: false }); sigCanvas.addEventListener('touchend', endDraw);
+      const clearSigPad = () => { sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height); hasDrawn = false; };
+      function openSigModal(reg) {
+        ui.activeSigReg = reg;
+        document.getElementById('sigModalSubtitle').textContent = `${reg.nama} — Daftar #${String(reg.no_urut).padStart(2, '0')}`;
+        document.getElementById('sigModal').classList.remove('hidden');
+        setTimeout(() => { resizeSigCanvas(); clearSigPad(); }, 40);
+      }
+      document.getElementById('btnCloseSigModal').addEventListener('click', () => { document.getElementById('sigModal').classList.add('hidden'); ui.activeSigReg = null; });
+      document.getElementById('btnClearSig').addEventListener('click', clearSigPad);
+      document.getElementById('btnSaveSig').addEventListener('click', async () => {
+        if (!hasDrawn || !ui.activeSigReg) { showToast('Bubuhkan tanda tangan terlebih dahulu.', '✍️'); return; }
+        const btn = document.getElementById('btnSaveSig'); btn.disabled = true; btn.textContent = '⏳ Menyimpan...';
+        const out = document.createElement('canvas'); out.width = 400; out.height = 160;
+        const octx = out.getContext('2d'); octx.fillStyle = '#FFFFFF'; octx.fillRect(0, 0, 400, 160); octx.drawImage(sigCanvas, 0, 0, 400, 160);
+        try {
+          const res = await postToGas({
+            action: 'presensi', tanggal_setor: normDate(ui.activeSigReg.tanggal_setor),
+            no_urut_daftar: ui.activeSigReg.no_urut, id_nasabah: ui.activeSigReg.id_nasabah,
+            nama: ui.activeSigReg.nama, ttd_base64: out.toDataURL('image/png')
+          });
+          if (res.status === 'ok' || res.status === 'duplicate') {
+            document.getElementById('sigModal').classList.add('hidden');
+            showToast(`${ui.activeSigReg.nama} tercatat HADIR!`, '✅');
+            await syncFromServer(false);
+          } else showToast(res.message || 'Gagal presensi.', '❌');
+        } catch (e) { showToast('Koneksi gagal.', '❌'); }
+        finally { btn.disabled = false; btn.textContent = '✅ Simpan Presensi'; }
+      });
+
+      // =======================================================================
+      // 9. ADMIN: CATAT SETORAN (GRAM)
+      // =======================================================================
+      function updateTimbangHarga() {
+        const cat = WASTE_CATEGORIES.find((c) => c.id === document.getElementById('timbangJenisSelect').value);
+        if (cat) document.getElementById('timbangHargaInput').value = Number(state.prices[cat.id] ?? cat.defaultPrice);
+      }
+      function renderAdminTimbang() {
+        const pN = getPersenNasabah();
+        document.getElementById('timbangShareBadge').textContent = `Bagi Hasil: ${pN}% Nasabah / ${100 - pN}% Kas`;
+        document.getElementById('cartNasabahLabel').textContent = `Bagian Nasabah (${pN}%)`;
+        document.getElementById('cartKasLabel').textContent = `Kas Kelompok (${100 - pN}%)`;
+        if (!document.getElementById('timbangTanggalInput').value) document.getElementById('timbangTanggalInput').value = formatDateISO(new Date());
+
+        const nextSat = getNextSaturdayISO();
+        const presHadir = state.presensi.filter((p) => normDate(p.tanggal_setor) === nextSat).sort((a, b) => (a.status_timbang === 'Selesai' ? 1 : 0) - (b.status_timbang === 'Selesai' ? 1 : 0) || a.urutan_pelayanan - b.urutan_pelayanan);
+        const hadirIds = new Set(presHadir.map((p) => p.id_nasabah));
+        const q = str(document.getElementById('timbangFilterNas').value);
+        const others = state.nasabah.filter((n) => n.status !== 'Non Aktif' && !hadirIds.has(n.id_nasabah) && matchNasabahQuery(n, q)).slice(0, 30);
+
+        const sel = document.getElementById('timbangNasabahSelect');
+        const prev = sel.value;
+        sel.innerHTML = `<option value="">-- Pilih Nasabah (Urutan Presensi di Atas) --</option>` +
+          presHadir.map((p) => `<option value="${escapeHtml(p.id_nasabah)}">#${p.urutan_pelayanan} ${p.status_timbang === 'Selesai' ? '✅' : '⏳'} ${escapeHtml(p.nama)} (${escapeHtml(p.jam_hadir_riil)})</option>`).join('') +
+          (others.length ? `<optgroup label="Nasabah Aktif Lainnya">${others.map((n) => `<option value="${escapeHtml(n.id_nasabah)}">${escapeHtml(n.nama)} — ${escapeHtml(n.alamat)}</option>`).join('')}</optgroup>` : '');
+        if (prev) sel.value = prev;
+
+        const jSel = document.getElementById('timbangJenisSelect');
+        if (jSel.options.length === 0) {
+          jSel.innerHTML = WASTE_CATEGORIES.map((c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+          updateTimbangHarga();
+        }
+        renderTimbangCart();
+      }
+      document.getElementById('timbangFilterNas').addEventListener('input', renderAdminTimbang);
+      document.getElementById('timbangJenisSelect').addEventListener('change', updateTimbangHarga);
+
+      function renderTimbangCart() {
+        const tbody = document.getElementById('timbangCartBody');
+        tbody.innerHTML = ui.timbangCart.length === 0
+          ? `<tr><td colspan="5" class="text-center" style="padding:16px;color:#64748B;">Belum ada item sampah ditambahkan.</td></tr>`
+          : ui.timbangCart.map((it, i) => `<tr><td style="font-weight:800;">${escapeHtml(it.jenis_sampah)}</td><td class="text-right">${it.berat_gram.toLocaleString('id-ID')} g</td><td class="text-right">${formatRupiah(it.harga_per_kg)}</td><td class="text-right" style="font-weight:800;">${formatRupiah(it.nilai_kotor)}</td><td class="text-right"><button type="button" data-dc="${i}" class="btn btn-danger-soft btn-sm">✕</button></td></tr>`).join('');
+        tbody.querySelectorAll('[data-dc]').forEach((b) => b.addEventListener('click', () => { ui.timbangCart.splice(Number(b.dataset.dc), 1); renderTimbangCart(); }));
+
+        const g = ui.timbangCart.reduce((s, i) => s + i.berat_gram, 0);
+        const k = ui.timbangCart.reduce((s, i) => s + i.nilai_kotor, 0);
+        const n = Math.round((k * getPersenNasabah()) / 100);
+        document.getElementById('cartTotalGram').textContent = formatBerat(g);
+        document.getElementById('cartTotalKotor').textContent = formatRupiah(k);
+        document.getElementById('cartTotalNasabah').textContent = formatRupiah(n);
+        document.getElementById('cartTotalKas').textContent = formatRupiah(k - n);
+      }
+
+      document.getElementById('btnAddTimbangItem').addEventListener('click', () => {
+        const cat = WASTE_CATEGORIES.find((c) => c.id === document.getElementById('timbangJenisSelect').value);
+        const gram = Math.round(Number(document.getElementById('timbangGramInput').value) || 0);
+        const harga = Math.max(0, Math.round(Number(document.getElementById('timbangHargaInput').value) || 0));
+        if (!cat || gram <= 0) { showToast('Masukkan berat dalam gram (> 0).', '⚠️'); return; }
+        const kotor = Math.round((gram / 1000) * harga);
+        const pN = getPersenNasabah();
+        const bagN = Math.round((kotor * pN) / 100);
+        ui.timbangCart.push({ jenis_sampah: cat.name, berat_gram: gram, harga_per_kg: harga, nilai_kotor: kotor, persen_nasabah: pN, bagian_nasabah: bagN, kas_kelompok: kotor - bagN });
+        document.getElementById('timbangGramInput').value = '';
+        renderTimbangCart();
+      });
+
+      document.getElementById('btnSaveSetoran').addEventListener('click', async () => {
+        const nas = state.nasabah.find((x) => x.id_nasabah === document.getElementById('timbangNasabahSelect').value);
+        if (!nas || ui.timbangCart.length === 0) { showToast('Pilih nasabah dan tambahkan minimal 1 item.', '⚠️'); return; }
+        const btn = document.getElementById('btnSaveSetoran'); btn.disabled = true; btn.textContent = '⏳ Menyimpan...';
+        const tanggal = document.getElementById('timbangTanggalInput').value || formatDateISO(new Date());
+        const items = ui.timbangCart.map((it, idx) => Object.assign({ id_setoran: `ST-${Date.now()}-${idx + 1}`, tanggal, id_nasabah: nas.id_nasabah, nama: nas.nama }, it));
+        try {
+          const res = await postToGas({ action: 'setoran', tanggal_setor: getNextSaturdayISO(), id_nasabah: nas.id_nasabah, items });
+          if (res.status === 'ok') { ui.timbangCart = []; showToast(`Setoran ${nas.nama} tersimpan!`, '💾'); await syncFromServer(false); }
+          else showToast(res.message || 'Gagal menyimpan.', '❌');
+        } catch (e) { showToast('Koneksi gagal.', '❌'); }
+        finally { btn.disabled = false; btn.textContent = '💾 Simpan Setoran ke GSheet'; }
+      });
+
+      // =======================================================================
+      // 10. ADMIN: BANK DATA 250+ NASABAH (FILTER, PAGINASI 25, STATUS, EDIT WA)
+      // =======================================================================
+      document.getElementById('btnToggleAddNasForm').addEventListener('click', () => {
+        document.getElementById('formAddNasabah').classList.toggle('hidden');
+        if (!document.getElementById('nasPinInput').value) document.getElementById('nasPinInput').value = PinEngine.generateOne();
+      });
+      document.getElementById('btnCloseAddNasForm').addEventListener('click', () => document.getElementById('formAddNasabah').classList.add('hidden'));
+      document.getElementById('btnAcakPinNasabah').addEventListener('click', () => { const p = PinEngine.generateOne(); document.getElementById('nasPinInput').value = p; showToast(`PIN acak: ${p}`, '🎲'); });
+      document.getElementById('btnToggleShowPins').addEventListener('click', () => {
+        ui.showPinsInTable = !ui.showPinsInTable;
+        document.getElementById('btnToggleShowPins').textContent = ui.showPinsInTable ? '🙈 Sembunyikan PIN' : '👁️ Tampilkan PIN';
+        renderAdminNasabah();
+      });
+      document.getElementById('btnCloseNewNasBox').addEventListener('click', () => document.getElementById('newNasabahConfirmBox').classList.add('hidden'));
+      document.getElementById('btnCloseResetPinModal').addEventListener('click', () => document.getElementById('resetPinModal').classList.add('hidden'));
+      document.getElementById('btnCloseEditNasModal').addEventListener('click', () => document.getElementById('editNasModal').classList.add('hidden'));
+
+      document.querySelectorAll('[data-nas-filter]').forEach((c) => c.addEventListener('click', () => {
+        ui.nasFilter = c.dataset.nasFilter; ui.nasPage = 1;
+        document.querySelectorAll('[data-nas-filter]').forEach((x) => x.classList.toggle('active', x === c));
+        renderAdminNasabah();
+      }));
+      document.getElementById('searchNasabahInput').addEventListener('input', () => { ui.nasPage = 1; renderAdminNasabah(); });
+      document.getElementById('btnNasPrev').addEventListener('click', () => { if (ui.nasPage > 1) { ui.nasPage--; renderAdminNasabah(); } });
+      document.getElementById('btnNasNext').addEventListener('click', () => { ui.nasPage++; renderAdminNasabah(); });
+
+      function renderAdminNasabah() {
+        const total = state.nasabah.length;
+        const aktif = state.nasabah.filter((n) => n.status !== 'Non Aktif').length;
+        const nonAktif = total - aktif;
+        const noWa = state.nasabah.filter((n) => !n.no_wa).length;
+        document.getElementById('statNasTotal').textContent = total;
+        document.getElementById('statNasAktif').textContent = aktif;
+        document.getElementById('statNasNonAktif').textContent = nonAktif;
+        document.getElementById('statNasNoWa').textContent = noWa;
+
+        const q = str(document.getElementById('searchNasabahInput').value);
+        const filtered = state.nasabah.filter((n) => {
+          if (ui.nasFilter === 'aktif' && n.status === 'Non Aktif') return false;
+          if (ui.nasFilter === 'nonaktif' && n.status !== 'Non Aktif') return false;
+          if (ui.nasFilter === 'nowa' && Boolean(n.no_wa)) return false;
+          return matchNasabahQuery(n, q);
+        });
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+        if (ui.nasPage > totalPages) ui.nasPage = totalPages;
+        const start = (ui.nasPage - 1) * PAGE_SIZE;
+        const pageItems = filtered.slice(start, start + PAGE_SIZE);
+
+        document.getElementById('nasPageInfo').textContent = `Hal ${ui.nasPage} / ${totalPages} (${filtered.length} data)`;
+        document.getElementById('btnNasPrev').disabled = ui.nasPage <= 1;
+        document.getElementById('btnNasNext').disabled = ui.nasPage >= totalPages;
+
+        const tbody = document.getElementById('adminNasabahBody');
+        if (pageItems.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="4" class="text-center" style="padding:16px;color:#64748B;">Tidak ada nasabah yang cocok.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = pageItems.map((n) => {
+          const isA = n.status !== 'Non Aktif';
+          return `
+            <tr>
+              <td>
+                <div style="font-weight:800;">${escapeHtml(n.nama)}</div>
+                <div style="font-size:0.74rem;color:#64748B;">${escapeHtml(n.alamat)} • ${escapeHtml(n.rw)}</div>
+                <div style="font-size:0.7rem;color:#94A3B8;"><code>${escapeHtml(n.id_nasabah)}</code></div>
+              </td>
+              <td style="white-space:nowrap;">
+                <span class="pill ${isA ? 'pill-green' : 'pill-red'}">${isA ? 'Aktif' : 'Non Aktif'}</span>
+                <div style="font-size:0.74rem;color:${n.no_wa ? '#475569' : '#B45309'};margin-top:4px;">${n.no_wa ? escapeHtml(n.no_wa) : '⚠️ Belum ada WA'}</div>
+              </td>
+              <td><span class="pin-badge">${ui.showPinsInTable ? escapeHtml(n.pin || '-') : '••••'}</span></td>
+              <td class="text-right" style="white-space:nowrap;">
+                <div class="row-wrap" style="justify-content:flex-end;gap:5px;">
+                  <button type="button" class="btn ${isA ? 'btn-danger-soft' : 'btn-soft'} btn-sm" data-toggle-st="${escapeHtml(n.id_nasabah)}">${isA ? 'Nonaktifkan' : 'Aktifkan'}</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-edit-nas="${escapeHtml(n.id_nasabah)}">✏️ Edit / WA</button>
+                  <button type="button" class="btn btn-gold btn-sm" data-reset-pin="${escapeHtml(n.id_nasabah)}">🔑 Reset PIN</button>
+                  <button type="button" class="btn btn-wa btn-sm" data-wa-nas="${escapeHtml(n.id_nasabah)}">💬 WA</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        // Bind row actions
+        tbody.querySelectorAll('[data-toggle-st]').forEach((b) => b.addEventListener('click', async () => {
+          const nas = state.nasabah.find((x) => x.id_nasabah === b.dataset.toggleSt);
+          if (!nas) return;
+          const nextStatus = nas.status === 'Non Aktif' ? 'Aktif' : 'Non Aktif';
+          b.disabled = true; b.textContent = '⏳...';
+          try {
+            const res = await postToGas({ action: 'update_status', id_nasabah: nas.id_nasabah, status: nextStatus });
+            if (res.status === 'ok') { nas.status = nextStatus; showToast(`${nas.nama} sekarang ${nextStatus}.`, '✅'); renderAdminNasabah(); }
+            else showToast(res.message || 'Gagal ubah status.', '⚠️');
+          } catch (e) { showToast('Koneksi gagal.', '❌'); }
+          finally { b.disabled = false; }
+        }));
+
+        tbody.querySelectorAll('[data-edit-nas]').forEach((b) => b.addEventListener('click', () => {
+          const nas = state.nasabah.find((x) => x.id_nasabah === b.dataset.editNas);
+          if (!nas) return;
+          document.getElementById('editNasId').value = nas.id_nasabah;
+          document.getElementById('editNasNama').value = nas.nama;
+          document.getElementById('editNasAlamat').value = nas.alamat;
+          document.getElementById('editNasRw').value = nas.rw;
+          document.getElementById('editNasWa').value = nas.no_wa;
+          document.getElementById('editNasStatus').value = nas.status;
+          document.getElementById('editNasModal').classList.remove('hidden');
+        }));
+
+        tbody.querySelectorAll('[data-reset-pin]').forEach((b) => b.addEventListener('click', async () => {
+          const nas = state.nasabah.find((x) => x.id_nasabah === b.dataset.resetPin);
+          if (!nas) return;
+          const newPin = PinEngine.generateOne();
+          b.disabled = true; b.textContent = '⏳...';
+          try {
+            const res = await postToGas({ action: 'update_pin', id_nasabah: nas.id_nasabah, pin: newPin });
+            if (res.status === 'ok') {
+              nas.pin = newPin; PinHistory.add(newPin, `Reset: ${nas.nama}`);
+              document.getElementById('resetPinOwnerLabel').textContent = `${nas.nama} (${nas.alamat})`;
+              document.getElementById('resetPinValueDisplay').textContent = newPin;
+              const msg = PinEngine.buildWaPinMessage(nas.nama, newPin, true);
+              document.getElementById('btnSendResetPinWA').href = nas.no_wa ? `https://wa.me/${nas.no_wa}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+              document.getElementById('btnCopyResetPin').onclick = () => copyText(newPin, `PIN ${newPin} disalin!`);
+              document.getElementById('resetPinModal').classList.remove('hidden');
+              renderAdminNasabah();
+            } else showToast(res.message || 'Gagal reset PIN.', '⚠️');
+          } catch (e) { showToast('Koneksi gagal.', '❌'); }
+          finally { b.disabled = false; b.textContent = '🔑 Reset PIN'; }
+        }));
+
+        tbody.querySelectorAll('[data-wa-nas]').forEach((b) => b.addEventListener('click', () => {
+          const nas = state.nasabah.find((x) => x.id_nasabah === b.dataset.waNas);
+          if (!nas) return;
+          const msg = PinEngine.buildWaPinMessage(nas.nama, nas.pin, false);
+          window.open(nas.no_wa ? `https://wa.me/${nas.no_wa}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        }));
+      }
+
+      document.getElementById('formEditNasabah').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('btnSaveEditNas'); btn.disabled = true; btn.textContent = '⏳ Menyimpan...';
+        const payload = {
+          action: 'update_nasabah',
+          id_nasabah: document.getElementById('editNasId').value,
+          nama: str(document.getElementById('editNasNama').value),
+          alamat: str(document.getElementById('editNasAlamat').value),
+          rw: str(document.getElementById('editNasRw').value),
+          no_wa: normalizeWa(document.getElementById('editNasWa').value),
+          status: document.getElementById('editNasStatus').value
+        };
+        try {
+          const res = await postToGas(payload);
+          if (res.status === 'ok') {
+            document.getElementById('editNasModal').classList.add('hidden');
+            showToast(`Data ${payload.nama} diperbarui!`, '✅');
+            await syncFromServer(false);
+          } else showToast(res.message || 'Gagal menyimpan.', '⚠️');
+        } catch (err) { showToast('Koneksi gagal.', '❌'); }
+        finally { btn.disabled = false; btn.textContent = '💾 Simpan Perubahan ke GSheet'; }
+      });
+
+      document.getElementById('formAddNasabah').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('btnSubmitNasabah'); btn.disabled = true; btn.textContent = '⏳ Menyimpan...';
+        const nama = str(document.getElementById('nasNamaInput').value);
+        const alamat = str(document.getElementById('nasAlamatInput').value);
+        const rw = str(document.getElementById('nasRwInput').value) || 'RW 63 (PCGP)';
+        const no_wa = normalizeWa(document.getElementById('nasWaInput').value);
+        const pin = str(document.getElementById('nasPinInput').value) || PinEngine.generateOne();
+        try {
+          const res = await postToGas({ action: 'tambah_nasabah', nama, alamat, rw, no_wa, pin, status: 'Aktif' });
+          if (res.status === 'ok') {
+            PinHistory.add(pin, `Baru: ${nama}`);
+            document.getElementById('formAddNasabah').reset();
+            document.getElementById('nasRwInput').value = 'RW 63 (PCGP)';
+            document.getElementById('nasPinInput').value = PinEngine.generateOne();
+            document.getElementById('newNasabahConfirmText').textContent = `✅ ${nama} tersimpan! PIN: ${pin}`;
+            const msg = PinEngine.buildWaPinMessage(nama, pin, false);
+            document.getElementById('btnSendNewNasWA').href = no_wa ? `https://wa.me/${no_wa}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+            document.getElementById('btnCopyNewNasPin').onclick = () => copyText(pin, `PIN ${pin} disalin!`);
+            document.getElementById('newNasabahConfirmBox').classList.remove('hidden');
+            showToast(`Nasabah ${nama} ditambahkan!`, '✅');
+            await syncFromServer(false);
+          } else showToast(res.message || 'Gagal menambah.', '❌');
+        } catch (err) { showToast('Koneksi gagal.', '❌'); }
+        finally { btn.disabled = false; btn.textContent = '💾 Simpan Nasabah ke GSheet'; }
+      });
+
+      // =======================================================================
+      // 11. ADMIN: GENERATOR PIN, WORO, LAPORAN & PENGATURAN
+      // =======================================================================
+      function animateSinglePin() {
+        const el = document.getElementById('singlePinDisplay');
+        const finalPin = PinEngine.generateOne();
+        ui.currentSinglePin = finalPin;
+        const start = performance.now();
+        (function frame(now) {
+          if (now - start < 250) {
+            let f = ''; for (let i = 0; i < ui.pinLength; i++) f += String(Math.floor(Math.random() * 10));
+            el.textContent = f; requestAnimationFrame(frame);
+          } else el.textContent = finalPin;
+        })(start);
+      }
+      function renderPinHistory() {
+        const list = PinHistory.load();
+        const tb = document.getElementById('pinHistoryBody');
+        tb.innerHTML = list.length === 0 ? `<tr><td colspan="4" class="text-center" style="padding:14px;color:#64748B;">Belum ada riwayat PIN.</td></tr>`
+          : list.map((it) => `<tr><td style="color:#64748B;">${escapeHtml(it.time)}</td><td>${escapeHtml(it.label)}</td><td><span class="pin-badge">${escapeHtml(it.pin)}</span></td><td class="text-right"><button type="button" class="btn btn-soft btn-sm" data-cph="${escapeHtml(it.pin)}">📋</button></td></tr>`).join('');
+        tb.querySelectorAll('[data-cph]').forEach((b) => b.addEventListener('click', () => copyText(b.dataset.cph, `PIN ${b.dataset.cph} disalin!`)));
+      }
+      function renderAdminGenPin() {
+        document.getElementById('pinConfigBadge').textContent = `${ui.pinLength} Digit • Crypto Aktif`;
+        if (!ui.currentSinglePin) animateSinglePin();
+        renderPinHistory();
+      }
+      document.querySelectorAll('[data-pin-len]').forEach((b) => b.addEventListener('click', () => { ui.pinLength = Number(b.dataset.pinLen); document.querySelectorAll('[data-pin-len]').forEach((x) => x.classList.toggle('active', x === b)); document.getElementById('pinConfigBadge').textContent = `${ui.pinLength} Digit • Crypto Aktif`; animateSinglePin(); }));
+      document.querySelectorAll('[data-genpin-mode]').forEach((b) => b.addEventListener('click', () => { ui.genpinMode = b.dataset.genpinMode; document.querySelectorAll('[data-genpin-mode]').forEach((x) => x.classList.toggle('active', x === b)); document.getElementById('genpin-mode-satuan').classList.toggle('hidden', ui.genpinMode !== 'satuan'); document.getElementById('genpin-mode-massal').classList.toggle('hidden', ui.genpinMode !== 'massal'); }));
+      document.querySelectorAll('[data-bulk-type]').forEach((b) => b.addEventListener('click', () => { ui.bulkType = b.dataset.bulkType; document.querySelectorAll('[data-bulk-type]').forEach((x) => x.classList.toggle('active', x === b)); document.getElementById('bulkBoxJumlah').classList.toggle('hidden', ui.bulkType !== 'jumlah'); document.getElementById('bulkBoxNama').classList.toggle('hidden', ui.bulkType !== 'nama'); }));
+      document.getElementById('btnGenerateSingle').addEventListener('click', animateSinglePin);
+      document.getElementById('btnCopySingle').addEventListener('click', () => { if (ui.currentSinglePin && copyText(ui.currentSinglePin, `PIN ${ui.currentSinglePin} disalin!`)) { PinHistory.add(ui.currentSinglePin, str(document.getElementById('gpWaNama').value) || 'PIN Satuan'); renderPinHistory(); } });
+      document.getElementById('btnSendSingleWA').addEventListener('click', () => {
+        if (!ui.currentSinglePin) return;
+        const nama = str(document.getElementById('gpWaNama').value), wa = normalizeWa(document.getElementById('gpWaNomor').value);
+        const msg = PinEngine.buildWaPinMessage(nama, ui.currentSinglePin, false);
+        PinHistory.add(ui.currentSinglePin, nama || 'Kirim WA'); renderPinHistory();
+        window.open(wa ? `https://wa.me/${wa}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      });
+      document.getElementById('btnClearPinHistory').addEventListener('click', () => { PinHistory.clear(); renderPinHistory(); });
+      document.getElementById('btnGenerateBulk').addEventListener('click', () => {
+        if (ui.bulkType === 'jumlah') {
+          const c = Math.min(500, Math.max(1, Number(document.getElementById('bulkCountInput').value) || 30));
+          const sid = str(document.getElementById('bulkStartIdInput').value) || 'NSB-001';
+          const pins = PinEngine.generateUniqueBatch(c);
+          ui.bulkRows = pins.map((p, i) => ({ id: `${sid}-${i + 1}`, nama: `Nasabah #${i + 1}`, pin: p }));
+        } else {
+          const names = str(document.getElementById('bulkNamesTextarea').value).split(/\r?\n/).map((l) => l.replace(/^\s*(?:\d+[\.\)\-\s]+|[\-\*\•]\s+)/, '').trim()).filter(Boolean).slice(0, 500);
+          if (!names.length) { showToast('Tempel minimal 1 nama.', '⚠️'); return; }
+          const pins = PinEngine.generateUniqueBatch(names.length);
+          ui.bulkRows = names.map((nm, i) => ({ id: `NSB-${String(i + 1).padStart(3, '0')}`, nama: nm, pin: pins[i] }));
+        }
+        document.getElementById('bulkResultTitle').textContent = `✅ ${ui.bulkRows.length} PIN Unik`;
+        document.getElementById('bulkTableBody').innerHTML = ui.bulkRows.map((r, i) => `<tr><td>${i + 1}</td><td><b>${escapeHtml(r.nama)}</b><div style="font-size:0.72rem;color:#64748B;">${escapeHtml(r.id)}</div></td><td><span class="pin-badge">${escapeHtml(r.pin)}</span></td><td class="text-right"><button type="button" class="btn btn-soft btn-sm" data-cbp="${escapeHtml(r.pin)}">📋</button></td></tr>`).join('');
+        document.getElementById('bulkTableBody').querySelectorAll('[data-cbp]').forEach((b) => b.addEventListener('click', () => copyText(b.dataset.cbp, `PIN ${b.dataset.cbp} disalin!`)));
+        document.getElementById('bulkResultCard').classList.remove('hidden');
+      });
+      document.getElementById('btnCopyPinCol').addEventListener('click', () => copyText(ui.bulkRows.map((r) => r.pin).join('\n'), 'Kolom PIN disalin!'));
+      document.getElementById('btnCopyTsv').addEventListener('click', () => copyText(ui.bulkRows.map((r) => `${r.id}\t${r.nama}\t${r.pin}`).join('\n'), 'Tabel TSV disalin!'));
+      document.getElementById('btnDownloadPinCsv').addEventListener('click', () => {
+        const csv = '\uFEFF' + [['No', 'ID', 'Nama', 'PIN']].concat(ui.bulkRows.map((r, i) => [i + 1, r.id, r.nama, r.pin])).map((l) => l.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = 'pin-sawokecik-rw63.csv'; a.click();
+      });
+
+      // Woro & Laporan
+      document.getElementById('formAddWoro').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('btnSubmitWoro'); btn.disabled = true; btn.textContent = '⏳ Menerbitkan...';
+        try {
+          const res = await postToGas({ action: 'tambah_woroworo', judul: str(document.getElementById('woroJudulInput').value), isi: str(document.getElementById('woroIsiInput').value) });
+          if (res.status === 'ok') { document.getElementById('formAddWoro').reset(); showToast('Woro-woro diterbitkan!', '📢'); await syncFromServer(false); }
+        } catch (err) { showToast('Koneksi gagal.', '❌'); }
+        finally { btn.disabled = false; btn.textContent = '📢 Terbitkan Woro-Woro ke GSheet'; }
+      });
+
+      function syncRepInput() {
+        const t = document.getElementById('repTypeSelect').value;
+        const inp = document.getElementById('repDateValue'); const now = new Date();
+        if (t === 'harian') { inp.type = 'date'; inp.value = formatDateISO(now); }
+        else if (t === 'bulanan') { inp.type = 'month'; inp.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`; }
+        else { inp.type = 'number'; inp.value = String(now.getFullYear()); }
+      }
+      function getRepRows() {
+        const t = document.getElementById('repTypeSelect').value, val = str(document.getElementById('repDateValue').value);
+        const rows = state.setoran.filter((s) => { const d = normDate(s.tanggal); return d && (t === 'harian' ? d === val : d.startsWith(val)); });
+        return { rows, label: t === 'harian' ? `Harian (${formatDateIndo(val)})` : `${t.toUpperCase()} (${val})` };
+      }
+      function renderAdminLaporan() {
+        if (!document.getElementById('repDateValue').value) syncRepInput();
+        const { rows, label } = getRepRows();
+        document.getElementById('laporanPeriodeText').textContent = `Periode: ${label}`;
+        document.getElementById('printPeriodeLabel').textContent = `Periode: ${label}`;
+        document.getElementById('printSignDate').textContent = formatDateIndo(formatDateISO(new Date()));
+        document.getElementById('repTotalBerat').textContent = `${rows.length} item • ${formatBerat(rows.reduce((s, r) => s + r.berat_gram, 0))}`;
+        document.getElementById('repNilaiKotor').textContent = formatRupiah(rows.reduce((s, r) => s + r.nilai_kotor, 0));
+        document.getElementById('repBagianNasabah').textContent = formatRupiah(rows.reduce((s, r) => s + r.bagian_nasabah, 0));
+        document.getElementById('repBagianKas').textContent = formatRupiah(rows.reduce((s, r) => s + r.kas_kelompok, 0));
+        document.getElementById('repTransaksiBody').innerHTML = rows.length === 0
+          ? `<tr><td colspan="5" class="text-center" style="padding:14px;color:#64748B;">Belum ada data transaksi pada periode ini.</td></tr>`
+          : rows.map((r) => `<tr><td>${formatDateIndo(r.tanggal)}</td><td><b>${escapeHtml(r.nama)}</b></td><td>${escapeHtml(r.jenis_sampah)}</td><td class="text-right">${formatBerat(r.berat_gram)}</td><td class="text-right" style="font-weight:800;color:var(--green-dark);">${formatRupiah(r.bagian_nasabah)}</td></tr>`).join('');
+      }
+      document.getElementById('repTypeSelect').addEventListener('change', () => { syncRepInput(); renderAdminLaporan(); });
+      document.getElementById('repDateValue').addEventListener('change', renderAdminLaporan);
+      document.getElementById('btnPrintLaporan').addEventListener('click', () => window.print());
+      document.getElementById('btnExportCsv').addEventListener('click', () => {
+        const { rows, label } = getRepRows();
+        if (!rows.length) { showToast('Tidak ada data untuk diekspor.', '⚠️'); return; }
+        const csv = '\uFEFF' + [['Tanggal', 'ID', 'Nasabah', 'Jenis', 'Gram', 'Kotor', 'Bagian Nasabah', 'Kas']].concat(rows.map((r) => [r.tanggal, r.id_nasabah, r.nama, r.jenis_sampah, r.berat_gram, r.nilai_kotor, r.bagian_nasabah, r.kas_kelompok])).map((l) => l.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = `Laporan-SawoKecik-${label.replace(/[^a-zA-Z0-9_-]/g, '_')}.csv`; a.click();
+      });
+
+      // Pengaturan
+      function renderAdminPengaturan() {
+        const pN = getPersenNasabah();
+        document.getElementById('settingPersenNasabah').value = pN;
+        document.getElementById('settingPersenKas').value = 100 - pN;
+        document.getElementById('settingKuotaMaks').value = getKuotaMaks();
+        document.getElementById('settingWaAdmin').value = str(state.pengaturan.wa_admin);
+        document.getElementById('settingAdminPass').value = getAdminPassword();
+        document.getElementById('adminPricesGrid').innerHTML = WASTE_CATEGORIES.map((c) => `
+          <div class="form-group">
+            <label class="form-label" for="pr-${c.id}">${escapeHtml(c.name)}</label>
+            <input id="pr-${c.id}" data-price-id="${c.id}" type="number" min="0" step="100" class="input" value="${Number(state.prices[c.id] ?? c.defaultPrice)}" />
+          </div>
+        `).join('');
+      }
+      document.getElementById('settingPersenNasabah').addEventListener('input', (e) => { document.getElementById('settingPersenKas').value = 100 - Math.min(100, Math.max(1, Number(e.target.value) || 80)); });
+      document.getElementById('btnSavePengaturanGS').addEventListener('click', async () => {
+        const btn = document.getElementById('btnSavePengaturanGS'); btn.disabled = true; btn.textContent = '⏳ Menyimpan...';
+        const prices = {}; document.querySelectorAll('[data-price-id]').forEach((i) => { prices[i.dataset.priceId] = Math.max(0, Number(i.value) || 0); });
+        try {
+          const res = await postToGas({
+            action: 'simpan_pengaturan',
+            pengaturan: {
+              persen_nasabah: String(Math.min(100, Math.max(1, Number(document.getElementById('settingPersenNasabah').value) || 80))),
+              password_admin: str(document.getElementById('settingAdminPass').value) || 'admin63',
+              kuota_maksimal: String(Math.max(1, Number(document.getElementById('settingKuotaMaks').value) || MAX_KUOTA)),
+              wa_admin: normalizeWa(document.getElementById('settingWaAdmin').value),
+              harga_sampah_json: JSON.stringify(prices)
+            }
+          });
+          if (res.status === 'ok') { showToast('Pengaturan tersimpan ke Google Sheet!', '⚙️'); await syncFromServer(false); }
+        } catch (e) { showToast('Koneksi gagal.', '❌'); }
+        finally { btn.disabled = false; btn.textContent = '💾 Simpan Pengaturan ke GSheet'; }
+      });
+
+      // Modal Baca Saya & Init
+      document.getElementById('btnOpenReadme').addEventListener('click', () => document.getElementById('readmeModal').classList.remove('hidden'));
+      document.getElementById('btnCloseReadme').addEventListener('click', () => document.getElementById('readmeModal').classList.add('hidden'));
+
+      applyFontScale();
+      loadCache();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      renderAllActiveViews();
+      syncFromServer(false);
+    })();
+  </script>
+</body>
+</html>
