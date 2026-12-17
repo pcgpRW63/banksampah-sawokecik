@@ -1174,7 +1174,8 @@
           <div class="card">
             <div class="card-title">
               <span>👥 Data Nasabah</span>
-              <div style="display:flex; gap:6px;">
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button class="btn btn-xs btn-green" onclick="openSaldoAwalModal()">💰 Saldo Awal</button>
                 <button class="btn btn-xs btn-outline" onclick="exportNasabahCSV()">⬇ CSV</button>
                 <button class="btn btn-xs btn-primary" onclick="openAddNasabahModal()">+ Baru</button>
               </div>
@@ -1188,6 +1189,7 @@
               <button class="fchip active" onclick="setNasabahFilter('all', this)">Semua</button>
               <button class="fchip" onclick="setNasabahFilter('aktif', this)">Aktif</button>
               <button class="fchip" onclick="setNasabahFilter('nonaktif', this)">Non Aktif</button>
+              <button class="fchip" onclick="setNasabahFilter('bersaldo', this)">Bersaldo &gt; 0</button>
               <button class="fchip" onclick="setNasabahFilter('nowa', this)">Belum Ada WA</button>
             </div>
 
@@ -1215,7 +1217,7 @@
           <div class="card">
             <div class="card-title">
               <span>📑 Daftar Pembagian Tabungan</span>
-              <span class="pill pill-green">Saldo &gt; Rp 0</span>
+              <button type="button" class="btn btn-xs btn-green" onclick="openSaldoAwalModal()">💰 + Saldo Awal</button>
             </div>
             <p style="margin:0 0 12px; font-size:12.5px; color:var(--muted-dark); line-height:1.45;">
               Menampilkan daftar lengkap khusus nasabah yang <strong>memiliki saldo tabungan</strong> hingga batas periode terpilih, lengkap dengan <strong>No. Anggota</strong> dan <strong>kolom tanda tangan</strong>.
@@ -1569,6 +1571,56 @@
     </div>
   </div>
 
+  <!-- MODAL: INPUT SALDO AWAL TABUNGAN (ADMIN) -->
+  <div id="modalSaldoAwal" class="modal-bg" onclick="if(event.target===this) closeModal('modalSaldoAwal')">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>💰 Input Saldo Awal Nasabah</h3>
+        <button class="close-btn" onclick="closeModal('modalSaldoAwal')">&times;</button>
+      </div>
+      <p style="margin:0 0 12px; font-size:12.5px; color:var(--muted-dark); line-height:1.45;">
+        Gunakan menu ini untuk memindahkan <strong>saldo tabungan lama</strong> dari buku catatan manual ke aplikasi. Berat otomatis dicatat <strong>0</strong> agar tidak memengaruhi total kg sampah.
+      </p>
+
+      <div id="saLastSavedBanner" style="display:none;"></div>
+
+      <div class="form-group">
+        <label class="form-label">1. Pilih Nasabah (Ketik Nama / No. Buku)</label>
+        <div class="ls-wrap">
+          <input id="saNasabahInput" class="input" type="text" placeholder="Ketik nama atau nomor buku 3 digit..." autocomplete="off" oninput="searchNasabahField('sa')" onfocus="searchNasabahField('sa')" />
+          <input type="hidden" id="saNasabahId" value="" />
+          <div id="saNasabahList" class="ls-list"></div>
+        </div>
+      </div>
+
+      <div id="saNasabahStatusBox"></div>
+
+      <div class="form-group">
+        <label class="form-label">2. Tanggal Pencatatan Saldo Awal</label>
+        <input id="saTanggal" type="date" class="input" />
+        <div style="font-size:11px; color:var(--muted); margin-top:4px;">Tips: sesuaikan tanggal agar masuk dalam rentang periode pembagian tabungan.</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">3. Nominal Saldo Awal (Rupiah)</label>
+        <input id="saNominal" class="input" type="text" inputmode="numeric" placeholder="Contoh: 125000 atau 125.000" oninput="updateSaldoAwalPreview()" onkeydown="if(event.key==='Enter') submitSaldoAwal()" />
+        <div id="saNominalPreview" style="margin-top:6px; padding:8px 11px; border-radius:10px; background:#ECFDF5; border:1px solid #A7F3D0; font-size:13px; font-weight:800; color:#065F46; display:flex; justify-content:space-between; align-items:center;">
+          <span>Nominal terbaca:</span>
+          <strong id="saNominalText" style="font-size:16px;">Rp 0</strong>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">4. Keterangan (opsional)</label>
+        <input id="saCatatan" class="input" type="text" placeholder="Contoh: Pindahan saldo buku tabungan lama" />
+      </div>
+
+      <button id="btnSimpanSaldoAwal" class="btn btn-primary btn-block" onclick="submitSaldoAwal()">
+        💾 Simpan Saldo Awal ke Google Sheet
+      </button>
+    </div>
+  </div>
+
   <!-- MODAL: STRUK SETORAN BERHASIL -->
   <div id="modalStruk" class="modal-bg" onclick="if(event.target===this) closeModal('modalStruk')">
     <div class="modal-sheet">
@@ -1600,7 +1652,7 @@
       <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:14px; padding:12px; font-size:12px; color:var(--muted-dark); line-height:1.6;">
         <strong>Bank Sampah "Sawo Kecik" RW 63</strong><br>
         Perum Candi Gebang Permai, Wedomartani, Ngemplak, Sleman, Yogyakarta.<br>
-        <strong>Tampilan:</strong> Versi 2 — Cerah &amp; Ramah (Fitur Pembagian Tabungan PDF/XLS) • <strong>Developer:</strong> fatur62<br>
+        <strong>Tampilan:</strong> Versi 2 — Cerah &amp; Ramah (Input Saldo Awal &amp; Pembagian Tabungan PDF/XLS) • <strong>Developer:</strong> fatur62<br>
         <strong>Lisensi:</strong> MIT License — Bebas dimanfaatkan untuk kegiatan warga &amp; lingkungan.
       </div>
     </div>
@@ -1613,7 +1665,7 @@
     // TEMPEL LINK WEB APP (/exec) GOOGLE APPS SCRIPT ANDA DI BAWAH INI:
     // Contoh: 'https://script.google.com/macros/s/AKfycb.../exec'
     // =========================================================================
-    const DEFAULT_GAS_URL = 'TEMPEL_URL_EXEC_BARU_DISINI';
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbznkdHAiXAZO_c9ufjbKAQtiCOITMkTCo48iC9cOSy85BjEwi2arxpfSsnwFaEoOTE5fQ/exec';
 
     // (Opsional) Jika ingin memunculkan tombol pindah ke Repo Versi 1,
     // isi dengan link lengkap Repo 1, misal: 'https://pcgprw63.github.io/bank-sampah-rw63/'
@@ -1737,9 +1789,15 @@
       return 'kg';
     }
 
+    function isSaldoAwalTrx(t) {
+      const j = String((t && t.jenis_sampah) || '').toLowerCase();
+      return j.includes('saldo awal');
+    }
+
     function formatTrxQty(t) {
-      const st = detectTrxSatuan(t);
       const val = Number(t.berat_gram) || 0;
+      if (isSaldoAwalTrx(t) && val === 0) return 'Saldo pindahan';
+      const st = detectTrxSatuan(t);
       if (st === 'bh') return `${formatAngkaId(val)} bh`;
       if (st === 'gr') return `${formatAngkaId(val)} gr`;
       return formatBeratKg(val);
@@ -2268,6 +2326,8 @@
         document.getElementById('setorNasabahSelected').textContent = `✓ Terpilih: ${nsb.nama} (${nsb.alamat || '-'})`;
       } else if (prefix === 'wa') {
         document.getElementById('waBaruInput').value = nsb.no_wa || '';
+      } else if (prefix === 'sa') {
+        renderSaldoAwalNasabahInfo(nsb);
       }
     }
 
@@ -3167,12 +3227,24 @@
       renderAdminNasabah();
     }
 
-    function getFilteredNasabah() {
+    function buildSaldoMapAll() {
+      const map = {};
+      STATE.transaksi.forEach(t => {
+        const id = String(t.id_nasabah || '').trim();
+        if (!id) return;
+        map[id] = (map[id] || 0) + Math.round(parseRupiahSafe(t.total_rp));
+      });
+      return map;
+    }
+
+    function getFilteredNasabah(saldoMap) {
+      const sMap = saldoMap || buildSaldoMapAll();
       const q = String(document.getElementById('admNasabahSearch').value || '').trim().toLowerCase();
       return STATE.nasabah.filter(n => {
         const st = getStatusNasabah(n);
         if (adminNasabahFilter === 'aktif' && st !== 'Aktif') return false;
         if (adminNasabahFilter === 'nonaktif' && st !== 'Non Aktif') return false;
+        if (adminNasabahFilter === 'bersaldo' && (sMap[String(n.id_nasabah || '').trim()] || 0) <= 0) return false;
         if (adminNasabahFilter === 'nowa' && String(n.no_wa || '').trim() !== '') return false;
         if (!q) return true;
         return (n.nama + ' ' + n.alamat + ' ' + n.id_nasabah + ' ' + (n.no_wa || '')).toLowerCase().includes(q);
@@ -3185,7 +3257,8 @@
     }
 
     function renderAdminNasabah() {
-      const filtered = getFilteredNasabah();
+      const saldoMap = buildSaldoMapAll();
+      const filtered = getFilteredNasabah(saldoMap);
       const pageSize = parseInt(document.getElementById('admPageSize').value, 10) || 25;
       const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
       if (adminNasabahPage > totalPages) adminNasabahPage = totalPages;
@@ -3209,22 +3282,24 @@
       listEl.innerHTML = slice.map(n => {
         const st = getStatusNasabah(n);
         const nextSt = st === 'Aktif' ? 'Non Aktif' : 'Aktif';
+        const curSaldo = saldoMap[String(n.id_nasabah || '').trim()] || 0;
         return `
           <div style="border:1px solid var(--border); border-radius:14px; padding:11px 12px; margin-bottom:8px; background:#fff;">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;">
               <div>
                 <div style="font-size:14px; font-weight:800;">${escapeHtml(n.nama)}</div>
                 <div style="font-size:11.5px; color:var(--muted);">${escapeHtml(n.alamat || '-')} • PIN: <strong>${escapeHtml(n.pin || '-')}</strong></div>
-                <div style="font-size:11.5px; color:${n.no_wa ? 'var(--green-deep)' : 'var(--amber)'};">WA: ${n.no_wa ? escapeHtml(n.no_wa) : 'Belum ada No. WA'}</div>
+                <div style="font-size:11.5px; color:${n.no_wa ? 'var(--green-deep)' : 'var(--amber)'};">WA: ${n.no_wa ? escapeHtml(n.no_wa) : 'Belum ada No. WA'} • <strong style="color:${curSaldo > 0 ? 'var(--green-deep)' : 'var(--muted)'};">Saldo: ${formatRp(curSaldo)}</strong></div>
               </div>
               <span class="pill ${st === 'Aktif' ? 'pill-green' : 'pill-red'}">${st}</span>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button class="btn btn-xs btn-green" onclick="openSaldoAwalModal('${escapeHtml(n.id_nasabah)}')">💰 Saldo Awal</button>
+              <button class="btn btn-xs btn-blue" onclick="openEditNasabahModal('${escapeHtml(n.id_nasabah)}')">✏️ Edit / WA</button>
+              <button class="btn btn-xs btn-amber" onclick="resetPinNasabah('${escapeHtml(n.id_nasabah)}')">🔑 Reset PIN</button>
               <button class="btn btn-xs ${st === 'Aktif' ? 'btn-outline' : 'btn-green'}" onclick="toggleStatusNasabah('${escapeHtml(n.id_nasabah)}', '${nextSt}')">
                 ${st === 'Aktif' ? '⛔ Non Aktifkan' : '✅ Aktifkan'}
               </button>
-              <button class="btn btn-xs btn-blue" onclick="openEditNasabahModal('${escapeHtml(n.id_nasabah)}')">✏️ Edit / WA</button>
-              <button class="btn btn-xs btn-amber" onclick="resetPinNasabah('${escapeHtml(n.id_nasabah)}')">🔑 Reset PIN</button>
             </div>
           </div>
         `;
@@ -3348,6 +3423,163 @@
         showToast('Gagal: ' + err.message);
       } finally {
         btn.disabled = false; btn.textContent = '💾 Simpan Data Nasabah';
+      }
+    }
+
+    // --- INPUT SALDO AWAL NASABAH (ADMIN) ---
+    function parseNominalSaldoAwal(raw) {
+      const digits = String(raw || '').replace(/[^\d]/g, '');
+      if (!digits) return 0;
+      return parseInt(digits, 10) || 0;
+    }
+
+    function openSaldoAwalModal(preselectId) {
+      const banner = document.getElementById('saLastSavedBanner');
+      if (banner) { banner.style.display = 'none'; banner.innerHTML = ''; }
+      document.getElementById('saTanggal').value = getTodayISO();
+      document.getElementById('saNominal').value = '';
+      document.getElementById('saCatatan').value = '';
+      updateSaldoAwalPreview();
+
+      if (preselectId) {
+        const nsb = STATE.nasabah.find(n => String(n.id_nasabah).trim() === String(preselectId).trim());
+        if (nsb) {
+          document.getElementById('saNasabahInput').value = nsb.nama;
+          document.getElementById('saNasabahId').value = nsb.id_nasabah;
+          renderSaldoAwalNasabahInfo(nsb);
+        }
+      } else {
+        document.getElementById('saNasabahInput').value = '';
+        document.getElementById('saNasabahId').value = '';
+        document.getElementById('saNasabahStatusBox').innerHTML = '';
+      }
+      openModal('modalSaldoAwal');
+      setTimeout(() => {
+        if (preselectId) {
+          document.getElementById('saNominal').focus();
+        } else {
+          document.getElementById('saNasabahInput').focus();
+        }
+      }, 140);
+    }
+
+    function renderSaldoAwalNasabahInfo(nsb) {
+      const box = document.getElementById('saNasabahStatusBox');
+      if (!nsb) { box.innerHTML = ''; return; }
+      const trxUser = STATE.transaksi.filter(t => String(t.id_nasabah || '').trim() === String(nsb.id_nasabah).trim());
+      const curSaldo = trxUser.reduce((s, t) => s + Math.round(parseRupiahSafe(t.total_rp)), 0);
+      const prevSaldoAwal = trxUser.filter(t => isSaldoAwalTrx(t));
+
+      if (prevSaldoAwal.length > 0) {
+        const lastSa = prevSaldoAwal[prevSaldoAwal.length - 1];
+        const totSa = prevSaldoAwal.reduce((s, t) => s + Math.round(parseRupiahSafe(t.total_rp)), 0);
+        box.innerHTML = `
+          <div class="alert alert-amber" style="margin-bottom:12px;">
+            <strong>⚠️ Perhatian — Sudah Ada Saldo Awal!</strong><br>
+            <strong>${escapeHtml(nsb.nama)}</strong> sudah memiliki catatan Saldo Awal sebesar <strong>${formatRp(totSa)}</strong> (terakhir ${formatDateIndo(lastSa.tanggal)}). Total saldo saat ini: <strong>${formatRp(curSaldo)}</strong>.<br>
+            <small>Lanjutkan hanya jika memang ingin menambah saldo tambahan.</small>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="alert alert-blue" style="margin-bottom:12px;">
+            👤 <strong>${escapeHtml(nsb.nama)}</strong> (${escapeHtml(nsb.alamat || '-')})<br>
+            Total saldo tercatat saat ini: <strong>${formatRp(curSaldo)}</strong>
+          </div>
+        `;
+      }
+    }
+
+    function updateSaldoAwalPreview() {
+      const val = parseNominalSaldoAwal(document.getElementById('saNominal').value);
+      document.getElementById('saNominalText').textContent = formatRp(val);
+    }
+
+    async function submitSaldoAwal() {
+      const idNsb = String(document.getElementById('saNasabahId').value || '').trim();
+      const nsb = STATE.nasabah.find(n => String(n.id_nasabah).trim() === idNsb);
+      const tgl = document.getElementById('saTanggal').value || getTodayISO();
+      const nominal = parseNominalSaldoAwal(document.getElementById('saNominal').value);
+      const catatanRaw = String(document.getElementById('saCatatan').value || '').trim();
+      const catatan = catatanRaw || 'Pindahan saldo buku tabungan lama';
+
+      if (!nsb) return showToast('Pilih nama nasabah terlebih dahulu.');
+      if (nominal <= 0) return showToast('Masukkan nominal saldo awal lebih dari Rp 0.');
+
+      const hasPrevSa = STATE.transaksi.some(t =>
+        String(t.id_nasabah || '').trim() === nsb.id_nasabah && isSaldoAwalTrx(t)
+      );
+      if (hasPrevSa) {
+        const ok = confirm(`"${nsb.nama}" sudah pernah diinput Saldo Awal sebelumnya.\nTetap tambahkan saldo awal sebesar ${formatRp(nominal)}?`);
+        if (!ok) return;
+      }
+
+      const btn = document.getElementById('btnSimpanSaldoAwal');
+      btn.disabled = true;
+      btn.textContent = '⏳ Menyimpan ke Google Sheet...';
+
+      const itemPayload = {
+        id_nasabah: nsb.id_nasabah,
+        nama: nsb.nama,
+        jenis_sampah: 'Saldo Awal Tabungan',
+        berat_gram: 0,
+        harga_per_kg: 0,
+        total_rp: nominal,
+        catatan: catatan
+      };
+
+      try {
+        const res = await postToGas({
+          action: 'catat_setoran',
+          tanggal: tgl,
+          id_nasabah: nsb.id_nasabah,
+          nama: nsb.nama,
+          items: [itemPayload]
+        });
+
+        if (res.status === 'ok' || res.status === 'local_only') {
+          STATE.transaksi.push({
+            id_transaksi: 'SALDO-AWAL-' + Date.now(),
+            tanggal: tgl,
+            ...itemPayload
+          });
+          saveCache();
+          refreshAllUI();
+
+          const totalBaru = STATE.transaksi
+            .filter(t => String(t.id_nasabah || '').trim() === nsb.id_nasabah)
+            .reduce((s, t) => s + Math.round(parseRupiahSafe(t.total_rp)), 0);
+
+          const waText = `💰 *INFO SALDO AWAL BANK SAMPAH "SAWO KECIK" RW 63*\n\n` +
+            `Halo Ibu/Bapak *${nsb.nama}*,\n` +
+            `Saldo tabungan lama Anda sebesar *${formatRp(nominal)}* telah dicatat ke aplikasi pada ${formatDateIndo(tgl)}.\n` +
+            `Total saldo tabungan Anda saat ini: *${formatRp(totalBaru)}*.\n\n` +
+            `Silakan cek sewaktu-waktu lewat menu Cek Saldo memakai PIN 4 digit Anda. Terima kasih 🌿`;
+          const waBtnHtml = nsb.no_wa
+            ? `<div style="margin-top:6px;"><a class="btn btn-xs btn-green" href="https://wa.me/${cleanPhone(nsb.no_wa)}?text=${encodeURIComponent(waText)}" target="_blank">📲 Kirim Info Saldo ke WA Nasabah</a></div>`
+            : '';
+
+          const banner = document.getElementById('saLastSavedBanner');
+          banner.className = 'alert alert-green';
+          banner.style.display = 'block';
+          banner.innerHTML = `✅ <strong>Tersimpan!</strong> Saldo Awal <strong>${escapeHtml(nsb.nama)}</strong> sebesar <strong>${formatRp(nominal)}</strong> sudah masuk GSheet (Total saldo: <strong>${formatRp(totalBaru)}</strong>).${waBtnHtml}<div style="margin-top:4px; font-size:11.5px;">Silakan ketik nama nasabah berikutnya atau tutup jendela ini.</div>`;
+
+          // Siap lanjut input nasabah berikutnya
+          document.getElementById('saNasabahInput').value = '';
+          document.getElementById('saNasabahId').value = '';
+          document.getElementById('saNasabahStatusBox').innerHTML = '';
+          document.getElementById('saNominal').value = '';
+          document.getElementById('saCatatan').value = '';
+          updateSaldoAwalPreview();
+          showToast(`Saldo awal ${nsb.nama} (${formatRp(nominal)}) tersimpan!`);
+        } else {
+          throw new Error(res.message || 'Gagal menyimpan saldo awal');
+        }
+      } catch (err) {
+        showToast('Gagal: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '💾 Simpan Saldo Awal ke Google Sheet';
       }
     }
 
